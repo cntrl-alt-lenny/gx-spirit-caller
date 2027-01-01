@@ -17,10 +17,7 @@ int Ov002_AiRepliesWithDiceReRoll(Ov002Effect *effect, Ov002Effect *previous) {
         if (player == effect->player && slot <= FIELD_SLOT) {
             int cardId = Ov002_GetSlotCardId(player, slot);
             if (Card_IsNormalMonster(cardId) == 0 && Card_IsArchfiend(cardId) != 0) {
-                if ((DUEL.players[player & 1].slots[slot].faceUp & ~((DUEL.players[player &
-                        1].slots[slot].flags >> 6) & 1)) & ~(((DUEL.players[player &
-                        1].slots[slot].flags >> 1) | (DUEL.players[player & 1].slots[slot].flags >>
-                        2)) & 1)) {
+                if (SLOT_EFFECT_ACTIVE(player, slot)) {
                     return 1;
                 }
             }

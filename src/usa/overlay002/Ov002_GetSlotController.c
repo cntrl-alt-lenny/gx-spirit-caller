@@ -1,14 +1,10 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_effects.h"
 #include "../game/card_data.h"
 #include "../game/ov002_field_counts.h"
 #include "../game/ov002_slot_stats.h"
 
-enum {
-    OWNERS_SEAL = 0x1857
-};
 
 extern u32 Card_GetType(int id);
 extern int Card_GetFlipKind(int id);

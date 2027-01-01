@@ -32,9 +32,7 @@ void Ov002_CommandShowActiveCardEffects(void) {
             if (bothPlayers != 0 || side == player) {
                 for (i = start; i <= end; i++) {
                     if (cardId == SLOT(side, i).card.id &&
-                            (SLOT(side, i).faceUp & ~((SLOT(side, i).flags >> 6) & 1) &
-                                    ~(((SLOT(side, i).flags >> 1) | (SLOT(side, i).flags >> 2)) &
-                                            1))) {
+                            SLOT_EFFECT_ACTIVE(side, i)) {
                         Ov002_StartScreenCommand(0x20, (u16)((side & 1) | ((i & 31) << 1)), cardId,
                                 COPY(SLOT(side, i).card));
                         count++;

@@ -1,6 +1,6 @@
 ﻿#include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_core.h"
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
@@ -93,7 +93,8 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
         case FIRST_ATTACHMENT_KIND:
             if (baseOnly == 0) {
                 sourceId = SLOT(source, sourceSlot).card.id;
-                if (sourceId != 0 && ((SLOT(source, sourceSlot).flags >> 6) & 1) == 0) {
+                if (sourceId != 0 &&
+                        ((SLOT(source, sourceSlot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0) {
                     if (Card_GetType(sourceId) == CARD_TYPE_TRAP) {
                         if ((trapImmunity & ((player != source) + 1)) <= 0) {
                             /* The Trap works on this monster. */

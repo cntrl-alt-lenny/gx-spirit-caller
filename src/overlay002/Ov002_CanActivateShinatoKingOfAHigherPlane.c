@@ -1,9 +1,10 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_battle.h"
 #include "game/ov002_duel.h"
 #include "game/card_text.h"
 
 int Ov002_CanActivateShinatoKingOfAHigherPlane(Ov002Effect *self) {
-    if (self->event == 0x16) {
+    if (self->event == EVENT_DESTROYED) {
         if (self->eventPlayer == self->player) {
             return 0;
         }

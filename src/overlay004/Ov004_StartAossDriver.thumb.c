@@ -28,15 +28,15 @@ int Ov004_StartAossDriver(void *(*alloc)(int size), void (*release)(void *p)) {
     while (running) {
         OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
         switch ((u32)message) {
-        case 4:
-        case 5:
+        case DRIVER_MESSAGE_SCAN_ROUND:
+        case DRIVER_MESSAGE_FOUND:
             break;
-        case 6:
+        case DRIVER_MESSAGE_STARTED:
             return 0;
         /* These end it like any other; they are listed for the jump table. */
-        case 1:
-        case 2:
-        case 15:
+        case DRIVER_MESSAGE_UNKNOWN:
+        case DRIVER_MESSAGE_REQUEST_FAILED:
+        case DRIVER_MESSAGE_NOT_LEFT:
         default:
             running = 0;
             break;

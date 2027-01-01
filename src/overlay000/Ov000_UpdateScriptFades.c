@@ -17,20 +17,20 @@ int Ov000_UpdateScriptFades(void) {
         switch (script->state.fadeKind) {
         case SCRIPT_FADE_BRIGHTNESS:
             value = FADE_VALUE(script->state.brightFrom, script->state.brightTo, left);
-            if (script->state.fadeScreens & SCREEN_SUB) {
-                Ov000_SetBrightness(1, value);
+            if (script->state.fadeScreens & ENGINE_SUB) {
+                Ov000_SetBrightness(SCREEN_SUB, value);
             }
-            if (script->state.fadeScreens & SCREEN_MAIN) {
-                Ov000_SetBrightness(0, value);
+            if (script->state.fadeScreens & ENGINE_MAIN) {
+                Ov000_SetBrightness(SCREEN_MAIN, value);
             }
             break;
         case SCRIPT_FADE_BLEND:
             value = FADE_VALUE(script->state.blendFrom, script->state.blendTo, left);
-            if (script->state.fadeScreens & SCREEN_SUB) {
-                Ov000_SetBlendWeights(1, value, 16 - value);
+            if (script->state.fadeScreens & ENGINE_SUB) {
+                Ov000_SetBlendWeights(SCREEN_SUB, value, 16 - value);
             }
-            if (script->state.fadeScreens & SCREEN_MAIN) {
-                Ov000_SetBlendWeights(0, value, 16 - value);
+            if (script->state.fadeScreens & ENGINE_MAIN) {
+                Ov000_SetBlendWeights(SCREEN_MAIN, value, 16 - value);
             }
             break;
         }

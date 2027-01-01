@@ -17,7 +17,11 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int ki
         u16 value);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 
-/* Most scans start with the turn player. Some effects process one stored copy per call. */
+/* Ends the Battle Phase, one step of DUEL.battleStepState per call; 1 when it is over.
+ * 0: the event. 1: monsters that turn to Defence Position after an attack, or lose marks or counters.
+ * 2: Sword of Dragon's Soul. 3: 0x12a6 takes a destroyed monster from the Graveyard as an equip, one
+ * per call. 4: 0x1415. 5: 0x1a95. 6-7: Magical Arm Shield and Magical Hats end.
+ * 8: After the Struggle. 9: Helpoemer. Then Weather Report may start a second Battle Phase. */
 int Ov002_EndBattlePhase(int player) {
     switch (DUEL.battleStepState) {
     case 0:

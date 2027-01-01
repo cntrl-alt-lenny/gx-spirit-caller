@@ -68,6 +68,20 @@ enum {
     SCREEN_TIME_NOTICE = 61
 };
 
+/* Numbers past the last screen. Ov002_StartScreenCommand has no case for them and shows nothing;
+ * the busy test answers for the board. Each is named after what its sender reports. 62, 71, 72
+ * and 74 are sent too and have no name yet. */
+enum {
+    SCREEN_NOTICE_DRAW = 63,
+    SCREEN_NOTICE_SUMMON = 64,
+    SCREEN_NOTICE_FUSION = 65,
+    SCREEN_NOTICE_CHAIN_SIDE = 66,
+    SCREEN_NOTICE_CARD_EFFECT = 67,
+    SCREEN_NOTICE_PLACEMENT = 68,
+    SCREEN_NOTICE_FLIP = 69,
+    SCREEN_NOTICE_POSITION = 70
+};
+
 /* Negative dialogue modes carry the negated card list kind. */
 enum {
     PROMPT_MESSAGE = 0,

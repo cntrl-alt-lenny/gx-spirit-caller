@@ -1,16 +1,17 @@
 #include "game/pxi_callbacks.h"
+#include "game/shared_work.h"
 #include <nitro/os_irq.h>
 
-
-void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int)) {
-
-    volatile int *block = (volatile int *)0x027ffc00;
-    int mask = OS_DisableIrq();
-    gPxiFifoCallbacks[slot] = value;
-    if (value != 0) {
-        block[226] = block[226] | (1U << slot);   /* 226 * 4 = 0x388 */
+/* Sets the function that gets the words of a channel, or none with 0. A bit in the shared memory
+ * tells the other processor whether there is one. */
+void PXI_SetFifoRecvCallback(int tag, void (*callback)(int, unsigned int, int)) {
+    volatile SharedWork *work = SHARED_WORK;
+    int irq = OS_DisableIrq();
+    gPxiFifoCallbacks[tag] = callback;
+    if (callback != 0) {
+        work->ready[0] = work->ready[0] | (1U << tag);
     } else {
-        block[226] = block[226] & ~(1U << slot);
+        work->ready[0] = work->ready[0] & ~(1U << tag);
     }
-    OS_RestoreIrq(mask);
+    OS_RestoreIrq(irq);
 }

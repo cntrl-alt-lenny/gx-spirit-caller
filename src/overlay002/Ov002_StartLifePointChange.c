@@ -33,7 +33,7 @@ void Ov002_StartLifePointChange(Ov002StatusPanel *self, signed long side, int de
         GraphicsLoad_Run(&load);
         Memory_Free(file);
     }
-    /* The slot -1 is worked out from the sound number to match. */
+    /* Each slot is -1, worked out from the sound number as in the original. */
     switch (self->changeMode) {
     case 1:
     case 2: {

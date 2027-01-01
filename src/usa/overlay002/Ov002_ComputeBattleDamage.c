@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_attack.h"
 #include "../game/ov002_counters.h"
@@ -9,10 +8,6 @@
 #include "../game/ov002_slot_effects.h"
 #include "../game/ov002_slot_stats.h"
 
-enum {
-    KISHIDO_SPIRIT = 0x15ec,
-    ROD_OF_THE_MIND_S_EYE = 0x1663
-};
 
 extern int Card_IsUnion(int id);
 extern int Card_IsGravekeeper(int id);
@@ -230,7 +225,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         }
         if (BATTLE.damage[0].amount &&
                 Ov002_CountEffectiveLinksFromPlayer(
-                        attackingPlayer, BATTLE.slot, ROD_OF_THE_MIND_S_EYE, attackingPlayer)) {
+                        attackingPlayer, BATTLE.slot, ROD_OF_THE_MINDS_EYE, attackingPlayer)) {
             BATTLE.damage[0].amount = 1000;
         }
         if (BATTLE.damage[0].amount &&
@@ -462,7 +457,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             if (attackingPlayer == BATTLE.damage[i].source &&
                     attacker->slot == BATTLE.damage[i].slot && BATTLE.damage[i].amount) {
                 if (Ov002_CountEffectiveLinksFromPlayer(attackingPlayer, attacker->slot,
-                            ROD_OF_THE_MIND_S_EYE, 1 - BATTLE.damage[i].target)) {
+                            ROD_OF_THE_MINDS_EYE, 1 - BATTLE.damage[i].target)) {
                     BATTLE.damage[i].amount = 1000;
                 }
                 if (attackingPlayer != BATTLE.damage[i].target &&
@@ -773,7 +768,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             if (defendingPlayer == BATTLE.damage[i].source &&
                     defender->slot == BATTLE.damage[i].slot && BATTLE.damage[i].amount) {
                 if (Ov002_CountEffectiveLinksFromPlayer(defendingPlayer, defender->slot,
-                            ROD_OF_THE_MIND_S_EYE, 1 - BATTLE.damage[i].target)) {
+                            ROD_OF_THE_MINDS_EYE, 1 - BATTLE.damage[i].target)) {
                     BATTLE.damage[i].amount = 1000;
                 }
                 if (defendingPlayer != BATTLE.damage[i].target &&

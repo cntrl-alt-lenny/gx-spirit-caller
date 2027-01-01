@@ -9,50 +9,15 @@
 #ifndef GAME_SOUND_H_
 #define GAME_SOUND_H_
 
-/* ---- Sound numbers ---- */
+/* ---- Identifiers, definitions (gSoundDefs) and the playing sounds (gSoundEntries) ---- */
 
-/* A built sound number: the index in SoundDef, the kind in bits 20 to 23, and these bits. */
-#define SOUND_ID_EFFECT       0x1000000
-#define SOUND_ID_BUILT        0x8000000
-#define SOUND_ID_KIND(id)     (((id) >> 20) & 0xf)
-enum {
-    SOUND_KIND_SEQ = 1,
-    SOUND_KIND_SEQARC = 3,
-    SOUND_KIND_STREAM = 4,
-    SOUND_KIND_WAVE_OUT = 5,
-    SOUND_KIND_BANK = 8,
-    SOUND_KIND_GROUP = 10
-};
-
-/* One sound of the game's own table (gSoundDefs). */
-typedef struct {
-    unsigned char priority;
-    unsigned char kind;             /* 0x1: low 4 bits SOUND_KIND_... */
-    unsigned short arcNo;           /* 0x2: number in the archive, by kind */
-    unsigned short bankNo;          /* 0x4 */
-    unsigned char param;
-    unsigned char attr;             /* 0x7 */
-    unsigned char limit, variations, group, unk0b;
-} SoundDef;                         /* 0xc bytes */
+#include "game/sound_state.h"
 
 /* ---- Ramps: values that move to a target, one step each update ---- */
 
 #include "sound_ramp.h"
 
 #include "game/track_ramps.h"
-
-/* ---- The playing sounds (gSoundEntries) ---- */
-
-#include "sound_entry.h"
-
-enum {
-    SOUND_ENTRY_PAUSED = 0x1,
-    SOUND_ENTRY_PAUSING = 0x4,          /* the pause or resume steps are running */
-    SOUND_ENTRY_RESUME_REQUEST = 0x8,
-    SOUND_ENTRY_PAUSE_REQUEST = 0x10,
-    SOUND_ENTRY_STOPPING = 0x400,
-    SOUND_ENTRY_NOT_STARTED = 0x4000
-};
 
 #define SOUND_PAUSE 0x1             /* mode of Sound_SetEntryPause: without it, resume */
 
@@ -111,7 +76,7 @@ typedef struct SoundArcBlock {
     struct SoundReadSlot *slot;     /* 0x08: while it is being read */
     int size;                       /* 0x0c: bytes of data; a SoundBankWork: with this head */
     int remaining;                  /* 0x10: still to read */
-    unsigned int id;                /* 0x14: file number, or a number with SOUND_ID_BUILT */
+    unsigned int id;                /* 0x14: file number, or an identifier with SOUND_ID_FULL */
     int fileOffset;                 /* 0x18: of a part of a file */
     unsigned char refs;             /* 0x1c */
     signed char state;              /* 0x1d: SOUND_BLOCK_... */
@@ -157,9 +122,17 @@ typedef struct SoundBankWork {
 typedef struct SoundReadSlot {
     int romBase;                    /* of the sound archive */
     SoundArcBlock *owner;           /* 0: free */
-    short state;                    /* 1: read on, 0: done, -1: failed */
+    short state;                    /* SOUND_READ_... */
     unsigned short priority;
 } SoundReadSlot;                    /* 0xc bytes */
+
+enum {
+    SOUND_READ_FAILED = -1,
+    SOUND_READ_DONE = 0,
+    SOUND_READ_ACTIVE = 1
+};
+
+#define SOUND_READ_CHUNK 512        /* bytes read at once */
 
 #define SOUND_READ_SLOT_COUNT 6
 
@@ -167,23 +140,11 @@ typedef struct SoundReadSlot {
 
 #define SOUND_LOAD_REQUEST_COUNT 32
 
-enum {
-    SOUND_REQUEST_READY = 1,
-    SOUND_REQUEST_READING = 2,
-    SOUND_REQUEST_BANK = 3,         /* sets up the bank's waves */
-    SOUND_REQUEST_FAILED = 4
-};
 enum {                              /* steps of Sound_LoadInstrumentWaves that are done */
     SOUND_BANK_DONE = 0x10,         /* set together with LINKED (guess) */
     SOUND_BANK_LINKED = 0x20,
     SOUND_BANK_WAVES_LISTED = 0x40,
     SOUND_BANK_TABLE_MOVED = 0x80
-};
-enum {
-    SOUND_LOAD_PRIORITY_LOW = 0x200,    /* with PRIORITY: 1 instead of 2 */
-    SOUND_LOAD_PRIORITY = 0x400,
-    SOUND_LOAD_IF_SPACE = 0x1000,       /* asks for the largest free space, not the total */
-    SOUND_LOAD_NOW = 0x8000             /* the caller reads new blocks, not the load thread */
 };
 
 /* gSoundLoadState */

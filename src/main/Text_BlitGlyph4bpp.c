@@ -1,5 +1,5 @@
 #include "game/glyph_tiles.h"
-typedef unsigned int u32;
+#include "game/types.h"
 
 static inline u32 blend(u32 pixels, u32 bg) {
     u32 mask = pixels | ((pixels & 0x77777777) + 0x77777777);

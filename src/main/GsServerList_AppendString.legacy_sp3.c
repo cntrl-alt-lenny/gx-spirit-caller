@@ -1,8 +1,5 @@
-/* GsServerList_AppendString -> route as GsServerList_AppendString.legacy_sp3.c (mwcc 1.2/sp4).
- * Copy a NUL-terminated string and advance two cursors: if src is null use
- * the default string gGsServerEmptyString; n = strlen(src)+1; memcpy(*pdst, src, n);
- * *padv += n; *pdst += n. VERIFIED byte-exact under sp3, incl. the
- * movs r7,r1 / ldreq r7,=data idiom and the literal pool. */
+/* Copies a string with its end to the cursor *pdst, and moves the cursor and the length *padv on.
+ * NULL counts as an empty string. */
 #include "game/gs_availability.h"
 #include <runtime/string.h>
 

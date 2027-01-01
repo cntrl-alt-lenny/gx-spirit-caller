@@ -2,7 +2,7 @@
 #include "game/ov002_battle.h"
 
 int Ov002_CanActivateZeroAttackerOnce(Ov002Effect *effect) {
-    if (effect->event != 0xd) {
+    if (effect->event != EVENT_CALCULATE_DAMAGE) {
         return 0;
     }
     if (Ov002_SlotHasEffectKind(effect->player, effect->slot, EFFECT_KEY_ONCE_FACE_UP, 3) != 0) {

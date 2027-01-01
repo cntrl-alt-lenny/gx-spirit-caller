@@ -1,4 +1,4 @@
-/* The inverse of the camera and scale matrix. It is worked out on first use; bit 7 of the word at 0xfc of
+/* The inverse of the camera and scale matrix. It is worked out on first use; the flag 0x80 of
  * gG3dGlobal says that it is up to date. */
 
 #include "game/model_globals.h"

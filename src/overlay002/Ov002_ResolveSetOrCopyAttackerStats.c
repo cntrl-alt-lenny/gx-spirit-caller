@@ -1,4 +1,5 @@
 #include "game/ov002_battle.h"
+#include "game/ov002_turn.h"
 #include "game/card_ids.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_core.h"
@@ -18,7 +19,7 @@ int Ov002_ResolveSetOrCopyAttackerStats(Ov002Effect *effect) {
     if (gOv002_Duel.players[effect->player & 1].slots[effect->slot].active == 0) {
         return 0;
     }
-    if (effect->event == 5) {
+    if (effect->event == EVENT_END_PHASE) {
         value = Ov002_GetSlotEffectValue(effect->player, effect->slot,
                                          EFFECT_KEY_TRAP_MONSTER_RESERVATION);
         side = effect->player;

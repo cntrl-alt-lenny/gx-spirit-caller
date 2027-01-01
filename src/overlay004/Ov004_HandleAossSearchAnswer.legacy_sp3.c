@@ -2,7 +2,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_HandleAossSearchAnswer(void) {
-    if (Ov004_GetBarResult() != 0) {
+    if (Ov004_GetBarResult() != UI_BAR_LEFT) {
         return;
     }
     if (gOv004_AossSearchTask == 0) {

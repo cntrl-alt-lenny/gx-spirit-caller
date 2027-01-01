@@ -1,6 +1,6 @@
 #include "../game/ov002_player_fields.h"
 #include "../game/ov002_slot_rows.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_screen.h"
 #include "../game/ov002_chain.h"
 #include "game/ov002_ai_filter.h"
@@ -37,23 +37,6 @@ typedef struct {
 
 #define FACE_UP_ROW(side) ((Ov002FaceUpRow *)gOv002_Duel_SlotActive)[(side) & 1]
 
-enum {
-    ZERA_THE_MANT = 0x110e,
-    BLACK_LUSTER_SOLDIER = 0x1112,
-    BLACK_LUSTER_RITUAL = 0x1244,
-    ZERA_RITUAL = 0x1245,
-    FORTRESS_WHALE_S_OATH = 0x1262,
-    FORTRESS_WHALE = 0x1274,
-    DARK_MAGIC_RITUAL = 0x1277,
-    BLACK_ILLUSION_RITUAL = 0x12c2,
-    THE_MASKED_BEAST = 0x13e6,
-    CURSE_OF_THE_MASKED_BEAST = 0x13ef,
-    SHINATO_S_ARK = 0x1659,
-    CONTRACT_WITH_THE_ABYSS = 0x1698,
-    EARTH_CHANT = 0x1716,
-    DORIADO_S_BLESSING = 0x18ce,
-    END_OF_THE_WORLD = 0x19d9,
-};
 
 Ritual gOv002_Rituals[29] = {
         {0x110a, 0x1247, 7},
@@ -67,7 +50,7 @@ Ritual gOv002_Rituals[29] = {
         {0x126c, 0x125a, 8},
         {0x1272, 0x125f, 7},
         {0x1273, 0x125e, 8},
-        {FORTRESS_WHALE, FORTRESS_WHALE_S_OATH, 7},
+        {FORTRESS_WHALE, FORTRESS_WHALES_OATH, 7},
         {0x1275, 0x1261, 6},
         {MAGICIAN_OF_BLACK_CHAOS, DARK_MAGIC_RITUAL, 8},
         {RELINQUISHED, BLACK_ILLUSION_RITUAL, 1},
@@ -75,11 +58,11 @@ Ritual gOv002_Rituals[29] = {
         {0x1437, 0x1438, 8},
         {0x1441, 0x1442, 6},
         {0x15e0, 0x15e1, 4},
-        {SHINATO_KING_OF_A_HIGHER_PLANE, SHINATO_S_ARK, 8},
+        {SHINATO_KING_OF_A_HIGHER_PLANE, SHINATOS_ARK, 8},
         {0x1695, 0x1697, 7},
         {0x1696, 0x1699, 8},
         {0x18c6, 0x18cf, 8},
-        {ELEMENTAL_MISTRESS_DORIADO, DORIADO_S_BLESSING, 3},
+        {ELEMENTAL_MISTRESS_DORIADO, DORIADOS_BLESSING, 3},
         {RUIN_QUEEN_OF_OBLIVION, END_OF_THE_WORLD, 8},
         {DEMISE_KING_OF_ARMAGEDDON, END_OF_THE_WORLD, 8},
         {0x1b4f, 0x1b55, 6},

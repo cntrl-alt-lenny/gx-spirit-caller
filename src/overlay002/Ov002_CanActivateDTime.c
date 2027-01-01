@@ -16,7 +16,7 @@ int Ov002_CanActivateDTime(Ov002Effect *effect) {
     Ov002EventDetail *event;
     int highestLevel = 0;
 
-    if (effect->event != 27) {
+    if (effect->event != EVENT_SLOT_DEPARTURE) {
         return 0;
     }
     if (DUEL.players[effect->player & 1].deckCount == 0) {

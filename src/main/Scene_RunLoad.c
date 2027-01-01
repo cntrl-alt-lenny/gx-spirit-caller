@@ -7,7 +7,7 @@ int Scene_RunLoad(void) {
         Save_Read();
         return 1;
     }
-    if (gKeys.pressed & 0x2f07) {
+    if (gKeys.pressed & CONFIRM_LEAVE_KEYS) {
         return 1;
     }
     Scene_DrawConfirmHint();

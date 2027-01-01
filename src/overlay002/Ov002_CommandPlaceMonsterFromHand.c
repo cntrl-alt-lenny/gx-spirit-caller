@@ -52,7 +52,7 @@ void Ov002_CommandPlaceMonsterFromHand(void) {
         Ov002_RemoveCardAt(from.player, from.area, from.index);
         Ov002_InitMonsterSlot(player, slot, &gOv002_MovingCard, battlePosition, faceUp);
         if (faceUp) {
-            Ov002_WriteSlotFlag(player, slot, 2, 1);
+            Ov002_WriteSlotFlag(player, slot, SLOT_SUMMON_PENDING_BIT, 1);
         }
         Ov002_StartScreenCommand(
                 0x18, word((u16)(faceUp ? 1 : 4), (u16)copy), *(u16 *)&from, *(u16 *)&to);

@@ -71,8 +71,8 @@ int Ov005_InitKeyboard(void) {
     MAKE_PALETTE(1, 0x3c00, 0x7fff);
     MAKE_PALETTE(4, 0x248b, 0x563f);
     MAKE_PALETTE(3, 0x248b, 0x7f3f);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     REG_BLDCNT = 0;
     REG_DB_BLDCNT = 0;
     Ov005_OpenKeyboard(&gOv005_Keyboard);

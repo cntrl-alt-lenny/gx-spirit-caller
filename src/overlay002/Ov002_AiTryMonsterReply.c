@@ -6,7 +6,7 @@
 int Ov002_AiTryMonsterReply(int player) {
     unsigned int i;
 
-    for (i = 0; i < 276; i++) {
+    for (i = 0; i < AI_CARD_RULES; i++) {
         if (Card_IsMonster(gOv002_AiCardRules[i].card)) {
             if (Ov002_AiTryReplyCard(player, (const Ov002AiRule *)&gOv002_AiCardRules[i], 0)) {
                 return 1;

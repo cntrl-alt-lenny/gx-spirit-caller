@@ -1,5 +1,4 @@
-/* Pm_ReadLedPattern: StyleA dispatch -> r=helperA(.., cb, &out); if r return r;
- * tail PMi_WaitBusy(); return out. cb = PMi_DummyCallback. */
+/* Reads the pattern of the power light and waits for the answer. 0 or an error number. */
 #include "game/power.h"
 #include <nitro/pm.h>
 

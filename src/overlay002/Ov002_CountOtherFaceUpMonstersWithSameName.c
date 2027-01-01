@@ -32,7 +32,7 @@ int Ov002_CountOtherFaceUpMonstersWithSameName(int player, int slot) {
                 continue;
             }
             flags = CURSOR_SLOT(row).flags;
-            if ((((flags >> 1) | (flags >> 2)) & 1) != 0) {
+            if (SLOT_PENDING(flags) != 0) {
                 continue;
             }
             if (Ov002_SlotMatchesCardName(i, j, id) != 0) {

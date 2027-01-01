@@ -30,21 +30,21 @@ void Ov002_StartOpeningBanner(void) {
         firstFile = File_Load(gOv002_DuelStartBannerPath1, 4, 0);
         secondFile = File_Load(gOv002_OpeningBg3Path, 4, 0);
     }
-    G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x33, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x33, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x33, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x33, -16);
     {
-        u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
-        *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits | 1) << 8);
+        u32 bits = (REG_DISPCNT & 0x1f00) >> 8;
+        REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((bits | 1) << 8);
     }
     Vram_ResetBgBanks();
     Vram_ResetObjBanks();
     GX_SetBankForBG(0x60);
     GX_SetGraphicsMode(1, 5, 1);
-    *(volatile u16 *)0x0400000c &= ~3;
-    *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & 0x43) | 0x4700;
+    REG_BG2CNT &= ~3;
+    REG_BG2CNT = (REG_BG2CNT & 0x43) | 0x4700;
     MIi_CpuClearFast(0, G2_GetBG2ScrPtr(), 0x800);
-    *(volatile u16 *)0x0400000e &= ~3;
-    *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x4f04;
+    REG_BG3CNT &= ~3;
+    REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x4f04;
     MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), 0x800);
     GraphicsLoad_Init(&mainLoad);
     flags = mainLoad.flags;
@@ -63,11 +63,11 @@ void Ov002_StartOpeningBanner(void) {
     mainLoad.paletteOffset = -1;
     GraphicsLoad_Run(&mainLoad);
     GXS_SetGraphicsMode(5);
-    *(volatile u16 *)0x0400100c &= ~3;
-    *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5e10;
+    REG_DB_BG2CNT &= ~3;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x5e10;
     MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
-    *(volatile u16 *)0x0400100e &= ~3;
-    *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x5f18;
+    REG_DB_BG3CNT &= ~3;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x5f18;
     MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
     GraphicsLoad_Init(&subLoad);
     flags = subLoad.flags;

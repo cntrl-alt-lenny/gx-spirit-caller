@@ -1,5 +1,6 @@
 #include "ov004_card.h"
 
+/* The same as IsDialogOpen of ov004_core.h. */
 static inline int IsTradeDialogOpen(void) {
     int isOpen = 0;
 
@@ -65,6 +66,7 @@ int Ov004_RunTrade(void) {
                 break;
             case STEP_TRADE_AGREE:
                 if ((u32)(gOv004_Dialog.state != DIALOG_CLOSED) == 0) {
+                    /* Not CHOICE_NO; a comparison does not match. */
                     if (CHOICE_NO - gOv004_Dialog.choice) {
                         price = OLD_GAME_PRICE(
                             scene->cards[PLAYER_OPPONENT][scene->selectedCard[PLAYER_OPPONENT]]);

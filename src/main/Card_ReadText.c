@@ -19,7 +19,7 @@ void *Card_ReadText(int card) {
     FS_InitFile(&file);
     LocalizedFile_Open(&file, gCardDescPath);
     FS_SeekFile(&file, start, 0);
-    DC_FlushRange(gTextReadBuffer, 0x400);
+    DC_FlushRange(gTextReadBuffer, sizeof(gTextReadBuffer));
     File_Read(&file, gTextReadBuffer, length);
     FS_CloseFile(&file);
 

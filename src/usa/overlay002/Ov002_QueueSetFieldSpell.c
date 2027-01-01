@@ -1,4 +1,4 @@
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_leave_field.h"
 #include "../game/ov002_queue.h"

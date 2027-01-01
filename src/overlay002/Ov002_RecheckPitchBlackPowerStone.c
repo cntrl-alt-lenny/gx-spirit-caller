@@ -22,8 +22,8 @@ int Ov002_RecheckPitchBlackPowerStone(void) {
                 slot++, card++, cursor += sizeof(Ov002Slot)) {
             if (card->card.id == PITCH_BLACK_POWER_STONE && CURSOR_SLOT(cursor).faceUp != 0) {
                 u32 flags = CURSOR_SLOT(cursor).flags;
-                if (((flags >> 6) & 1) == 0 &&
-                        ((((flags >> 1) | (flags >> 2)) & 1) == 0 || EFFECTS.current != 0)) {
+                if (((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0 &&
+                        (SLOT_PENDING(flags) == 0 || EFFECTS.current != 0)) {
                     if (Ov002_GetSlotSpellCounterCount(player, slot) == 0) {
                         Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                         return 1;

@@ -1,5 +1,5 @@
-/* DWCi_Acc_SetMaskBits: validated bitfield insert — reject if a1 has bits outside the
- * a3 mask; else *a0 = (*a0 & ~(a3<<a2)) | (a1<<a2); return 1. Legacy 1.2/sp2p3. */
+/* Puts `value` into the bits `mask << shift` of the word. Returns 0 and changes nothing if the
+ * value does not fit. */
 #include "game/dwc_account.h"
 
 int DWCi_Acc_SetMaskBits(int *word, int value, int shift, int mask) {

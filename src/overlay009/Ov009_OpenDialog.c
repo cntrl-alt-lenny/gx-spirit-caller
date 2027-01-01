@@ -3,8 +3,8 @@
 /* Opens the dialog with one of its messages, DIALOG_PRICE and so on. */
 int Ov009_OpenDialog(Dialog *dialog, u32 message) {
     MIi_CpuClearFast(0, &gOv009_Dialog, sizeof(Dialog));
-    MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x400);
-    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x400);
+    MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), MAP_SIZE / 2);
+    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), MAP_SIZE / 2);
     dialog->answer = 0;
     dialog->choice = CHOICE_YES;
     switch (message) {

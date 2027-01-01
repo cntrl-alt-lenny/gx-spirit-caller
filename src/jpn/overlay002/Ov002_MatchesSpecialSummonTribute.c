@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
 #include "../game/ov002_slot_effects.h"
@@ -7,9 +6,6 @@
 #include "../game/ov002_summon_materials.h"
 #include "../game/ov002_summon_rules.h"
 
-enum {
-    BLUE_EYES_ULTIMATE_DRAGON = 0x1122
-};
 
 extern int Card_HasSameName(int first, int second);
 extern int Card_IsInSet152E_17C7_17C8_17C9_18B1_18B2(int card);

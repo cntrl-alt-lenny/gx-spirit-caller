@@ -1,4 +1,4 @@
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_leave_field.h"
 #include "game/ov002_queue.h"
@@ -22,7 +22,7 @@ void Ov002_QueueSetFieldSpell(int cardId) {
         player = DUEL.turnPlayer ^ i;
         for (slot = FIRST_BACK_ROW; slot <= FIELD_SLOT; slot++) {
             if (SLOT(player, slot).card.id == TORNADO_WALL && SLOT(player, slot).active != 0 &&
-                    !((SLOT(player, slot).flags >> 6) & 1)) {
+                    !((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                 Ov002_DestroySlotBySourceId(player, slot, 0, 0);
             }
         }

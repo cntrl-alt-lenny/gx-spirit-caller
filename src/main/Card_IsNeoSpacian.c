@@ -1,5 +1,4 @@
-/* Card_IsNeoSpacian — contiguous-range membership via addls jump-table */
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/card_tests.h"
 
 int Card_IsNeoSpacian(int card) {

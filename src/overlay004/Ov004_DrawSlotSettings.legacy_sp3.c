@@ -2,7 +2,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_DrawSlotSettings(void) {
-    int first = FX_DivS32(gOv004_SlotSettingsScroll, 0x1d);
+    int first = FX_DivS32(gOv004_SlotSettingsScroll, SLOT_ROW_HEIGHT);
     int index;
     int i;
 

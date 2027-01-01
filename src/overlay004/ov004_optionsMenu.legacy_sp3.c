@@ -1,3 +1,4 @@
+#include "game/ov004_cursor_moves.h"
 #include "game/ov004_setup_geometry.h"
 #include "game/ov004_setup_state.h"
 #include "game/ov004_strings.h"
@@ -21,7 +22,7 @@ void Ov004_OpenOptionsMenu(void) {
     gOv004_OptionsMenuChosen = 0;
     Ov004_LoadOptionsMenu();
     Ov004_ShowTitle(UI_TITLE_OPTIONS);
-    Ov004_ShowTopPicture(3);
+    Ov004_ShowTopPicture(UI_PICTURE_OPTIONS);
     Ov004_OpenTopMessage(MSG_OPTIONS_MENU, -1, 0);
     gOv004_OptionsMenuPicture = Ov004_CreateCellEntry(UI_BOTTOM, 0x5b);
     UiOam_SetPosition(gOv004_OptionsMenuPicture, gOv004_OptionsMenuPicturePosition.x,
@@ -71,7 +72,7 @@ void Ov004_FadeInOptionsMenu(void) {
     Ov004_StartFade(UI_FADE_FROM_WHITE, UI_TOP, UI_BG0, 8);
     Ov004_StartFade(UI_FADE_FROM_WHITE, UI_BOTTOM, UI_BG2 | UI_OBJ, 8);
     Ov004_ShowLayers(UI_TOP, UI_BG0);
-    Ov004_ShowLayers(UI_BOTTOM, 0x14);
+    Ov004_ShowLayers(UI_BOTTOM, UI_BG2 | UI_OBJ);
     Ov004_SetScreen(Ov004_WaitForOptionsMenuFade);
 }
 
@@ -87,7 +88,7 @@ void Ov004_WaitForOptionsMenuFade(void) {
 }
 
 void Ov004_WaitForOptionsMenuBar(void) {
-    if (Ov004_GetBarResult() == -2) {
+    if (Ov004_GetBarResult() == UI_BAR_SLIDING) {
         return;
     }
     Ov004_UnlockButtonBar();
@@ -105,7 +106,7 @@ void Ov004_ReadOptionsMenuInput(void) {
 
     for (i = 0; i < 3U; i++) {
         if (Ov004_IsRectTouched(&gOv004_OptionsMenuButtons[i])) {
-            Ov004_AnswerButtonBar(1);
+            Ov004_AnswerButtonBar(UI_BAR_RIGHT);
             gOv004_OptionsMenuChoice = i;
             Ov004_ShowCursor(gOv004_OptionsMenuCursorRects[gOv004_OptionsMenuChoice].left,
                              gOv004_OptionsMenuCursorRects[gOv004_OptionsMenuChoice].right,
@@ -115,13 +116,13 @@ void Ov004_ReadOptionsMenuInput(void) {
         }
     }
     if (Ov004_IsKeyPressed(UI_KEY_A)) {
-        Ov004_AnswerButtonBar(1);
+        Ov004_AnswerButtonBar(UI_BAR_RIGHT);
     } else if (Ov004_IsKeyPressed(UI_KEY_B)) {
-        Ov004_AnswerButtonBar(0);
+        Ov004_AnswerButtonBar(UI_BAR_LEFT);
     } else if (Ov004_IsKeyRepeated(UI_KEY_UP)) {
-        Ov004_MoveOptionsMenuCursor(1);
+        Ov004_MoveOptionsMenuCursor(UI_MOVE_UP);
     } else if (Ov004_IsKeyRepeated(UI_KEY_DOWN)) {
-        Ov004_MoveOptionsMenuCursor(3);
+        Ov004_MoveOptionsMenuCursor(UI_MOVE_DOWN);
     }
 }
 
@@ -132,14 +133,14 @@ void Ov004_HandleOptionsMenuAnswer(void) {
     ConsoleIdentity rec;
 
     switch (Ov004_GetBarResult()) {
-    case 0:
+    case UI_BAR_LEFT:
         Ov004_PlaySound(UI_SOUND_BACK);
         break;
-    case 1:
+    case UI_BAR_RIGHT:
         DWCi_BM_GetWiFiInfo(&rec);
         if (gOv004_OptionsMenuChoice != 0 && rec.userId == 0) {
             Ov004_PlaySound(UI_SOUND_REFUSED);
-            Ov004_SetBarResult(-1);
+            Ov004_SetBarResult(UI_BAR_NONE);
             return;
         }
         Ov004_PlaySound(UI_SOUND_DECIDE);
@@ -210,7 +211,7 @@ void Ov004_LeaveOptionsMenu(void) {
 }
 
 void Ov004_MoveOptionsMenuCursor(int dir) {
-    if (dir == 1) {
+    if (dir == UI_MOVE_UP) {
         gOv004_OptionsMenuChoice = FX_ModS32(gOv004_OptionsMenuChoice + 2, 3);
     } else {
         gOv004_OptionsMenuChoice = FX_ModS32(gOv004_OptionsMenuChoice + 1, 3);

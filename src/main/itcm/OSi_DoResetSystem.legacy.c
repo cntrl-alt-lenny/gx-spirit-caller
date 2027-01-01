@@ -3,6 +3,7 @@
 
 /* volatile because OSi_CommonCallback sets it while the loop below waits: OS_InitReset registers that
  * callback for messages of the other processor, which arrive by interrupt. */
+#include "game/hw_registers.h"
 #include "game/os_state.h"
 #include "game/system_start.h"
 
@@ -10,7 +11,7 @@ extern void OSi_DoBoot(void);
 
 void OSi_DoResetSystem(void) {
     while (!gOsiResetReady) {}
-    *(volatile unsigned short *)0x04000208 = 0;
+    REG_IME = 0;
     OSi_ReloadRomData();
     OSi_DoBoot();
 }

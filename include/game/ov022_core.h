@@ -67,11 +67,8 @@ enum {
 };
 extern char *gOv022_GameOverFilePaths[FILES];            /* their paths */
 
-/* A step of the scene runs once a frame and returns 1 when it is finished. */
-typedef int (*Ov022Step)(void);
-extern Ov022Step gOv022_GameOverSteps[];
-
-/* The steps, in order. */
+/* The steps of the scene, in order. */
+extern SceneStep gOv022_GameOverSteps[];
 extern int Ov022_InitGameOver(void);
 extern int Ov022_LoadGameOverGraphics(void);
 extern int Ov022_FadeInGameOver(void);

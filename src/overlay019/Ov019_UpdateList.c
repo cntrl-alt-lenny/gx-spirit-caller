@@ -10,8 +10,8 @@ int Ov019_UpdateList(DuelistList *list) {
     switch (list->state) {
     case LIST_FADE_IN:
         list->timer++;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, list->timer - FADE_FRAMES);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, list->timer - FADE_FRAMES);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, list->timer - FADE_FRAMES);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, list->timer - FADE_FRAMES);
         /* The texts of the upper screen slide in. */
         REG_BG1OFS = SCROLL_X((list->timer - FADE_FRAMES) * 13);
         REG_BG2OFS = SCROLL_X((list->timer - FADE_FRAMES) * 13);
@@ -36,8 +36,8 @@ int Ov019_UpdateList(DuelistList *list) {
         break;
     case LIST_FADE_OUT:
         list->timer++;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -list->timer);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -list->timer);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -list->timer);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -list->timer);
         if (list->timer >= FADE_FRAMES) {
             done = 1;
         }

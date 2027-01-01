@@ -373,6 +373,14 @@ void DwcMatch_ResetHostPingTimer(void);               /* clear the retry count, 
 int DwcMatch_ClosePlayerConnection(int profileId);       /* drop one player */
 int DwcMatch_RetryMatch(void);                /* go to moveProfileId, or start over */
 int DwcMatch_CancelPendingPlayer(void);                /* send DWC_CMD_ABORT to whoever reserved */
+/* What has happened, for DwcMatch_AdvancePeerSetup. */
+enum {
+    DWC_SETUP_NEXT_PEER = 0,     /* introduce the next player */
+    DWC_SETUP_CONNECTED_OUT = 1, /* a connection that this console opened is ready */
+    DWC_SETUP_CONNECTED_IN = 2,  /* one that the other console opened is ready */
+    DWC_SETUP_LIST_ENDED = 3,
+    DWC_SETUP_ALL_READY = 4      /* finish the match */
+};
 void DwcMatch_AdvancePeerSetup(unsigned int action); /* introduce the peers and finish the match */
 int DwcMatch_SendHostChangeAndDisconnect(void);                /* send DWC_CMD_MOVE to the peers */
 int DwcMatch_RestartOrFail(int unused);          /* give up on the host */

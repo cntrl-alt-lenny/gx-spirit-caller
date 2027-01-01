@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/ov002_view.h"
 #include <nitro/g3.h>
 #include <nitro/gx.h>
@@ -7,10 +8,6 @@
 
 extern int Vram_ResetBgBanks(void);
 
-#define REG_3D_CONTROL (*(volatile unsigned short *)0x04000060)
-#define REG_BG2CNT (*(volatile unsigned short *)0x0400000c)
-#define REG_BG3CNT (*(volatile unsigned short *)0x0400000e)
-
 void Ov002_SetCardTextVisible(Ov002CardText *view, int visible) {
     if (visible != 0) {
         Vram_ResetBgBanks();
@@ -18,13 +15,12 @@ void Ov002_SetCardTextVisible(Ov002CardText *view, int visible) {
         GX_SetGraphicsMode(1, 0, 1);
         G3X_InitMtxStack();
 
-        REG_3D_CONTROL &= 0xffffcffd;
-        REG_3D_CONTROL =
-            (REG_3D_CONTROL & ~0x3000) | 0x10;
+        REG_DISP3DCNT &= 0xffffcffd;
+        REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
         G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
 
-        *(volatile unsigned int *)0x04000580 = 0xbfff0000;
-        *(volatile unsigned int *)0x0400044c = 0;
+        REG_VIEWPORT = 0xbfff0000;
+        REG_MTX_STORE = 0;
 
         REG_BG2CNT &= ~0x3;
         REG_BG2CNT =

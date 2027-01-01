@@ -27,11 +27,11 @@ int Ov004_HandleAossAnswer2(int state, AossPacket *packet, int *failures, AossId
     type = block->type;
     if (type == BLOCK_ERROR) {
         if (Ov004_AossNtohl(block->value) == -2) {
-            Ov004_SetAossError(20);
+            Ov004_SetAossError(AOSS_ERROR_REFUSED_2);
         } else if (Ov004_AossNtohl(block->value) == -3) {
-            Ov004_SetAossError(21);
+            Ov004_SetAossError(AOSS_ERROR_REFUSED_3);
         } else {
-            Ov004_SetAossError(24);
+            Ov004_SetAossError(AOSS_ERROR_REFUSED);
         }
         return -1;
     }

@@ -4,8 +4,6 @@
 #include "game/system_calls.h"
 #include "game/scene2d.h"
 
-#define PACK_AT(base) ((SavedPack *)((base) + (u32)&((Save *)0)->packs))
-
 /* Ends the day: the shop, the duelists, the ships, the spirits and the mail change to the next one.
  * The ships are prepared here for the weekday that comes. */
 void SysWork_StartNewDay(void) {
@@ -51,7 +49,7 @@ void SysWork_StartNewDay(void) {
         }
         break;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < (int)(sizeof(gSave.spiritStates) / sizeof(gSave.spiritStates[0])); i++) {
         if (gSave.spiritStates[i].rest != 0) {
             --gSave.spiritStates[i].rest;
         }
@@ -60,14 +58,15 @@ void SysWork_StartNewDay(void) {
     SysWork_AddDays(1);
     /* Starting at packs changes the address calculation. Keep the save base here. */
     base = (unsigned char *)&gSave;
-    for (i = 0; i < 26; i++, base += sizeof(SavedPack)) {
+    for (i = 0; i < PACK_COUNT; i++, base += sizeof(SavedPack)) {
         Pack_UpdateState(i + 1);
+        /* The packs that are sold while a ship is there have a full stock every day. */
         switch (i) {
-        case 5:
-        case 13:
-        case 15:
-        case 16:
-            PACK_AT(base)->stock = 50;
+        case 6 - 1:
+        case 14 - 1:
+        case 16 - 1:
+        case 17 - 1:
+            PACK_AT(base)->stock = PACK_FULL_STOCK;
             break;
         }
     }

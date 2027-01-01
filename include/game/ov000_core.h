@@ -1,19 +1,20 @@
 /* game/ov000_core.h: overlay 0, the story base: event scripts, portraits, menus.
  *
  * The scenes that run on top of it (the player's room, Duel Academy, the map) call these
- * functions. Overlays 11 (the map) and 12 (the player's room) use this header; ov013_core.h has
- * its own copy of most of it. */
+ * functions. Overlays 11 (the map), 12 (the player's room) and 13 (Duel Academy) use this header. */
 #ifndef GAME_OV000_CORE_H_
 #define GAME_OV000_CORE_H_
 
 #include "game/text.h"
+#include "hw_registers.h"
 #include "ov000_curve.h"
 #include "scene2d.h"
 
-/* The two screens: 0 is the main engine and 1 the sub engine. These functions only note what is
- * wanted; Ov000_UpdateScreens writes it to the registers. Planes are PLANE_... bits. */
+/* The two screens, by engine: the argument `screen`. It counts from 0, other than ENGINE_MAIN and
+ * ENGINE_SUB, which are bits. These functions only note what is wanted; Ov000_UpdateScreens writes
+ * it to the registers. Planes are PLANE_... bits. */
+enum { SCREEN_MAIN, SCREEN_SUB };
 #define PLANE_BACKDROP 32
-#define PLANES_AND_BACKDROP 63
 extern void Ov000_InitScreens(void);
 extern void Ov000_ShowPlanes(int screen, int planes);
 extern void Ov000_HidePlanes(int screen, int planes);
@@ -53,7 +54,7 @@ typedef int (*CameraCallback)(u16 *timer);
 typedef struct Camera {
     int fovySin, fovyCos;           /* of the field of view */
     int aspect, nearClip, farClip;
-    int unk14, unk18, unk1c, unk20; /* a guess: the edges of the screen in pixels */
+    int unk14, unk18, unk1c, unk20; /* 0, -191, 255 and 0: a guess: the edges of the screen */
     CameraView view;                /* 0x24 */
     CameraView viewStart;           /* 0x78: a move goes from here */
     CameraView viewDelta;           /* 0xcc: this far */
@@ -113,6 +114,10 @@ extern int Ov000_GetPathLength(CurvePath *path, short start, short end, short st
 extern void Ov000_FreePath(CurvePath *path);
 extern void Ov000_ResetOwnerAndFreePath(void *owner);   /* frees the path at 0x50 of it */
 
+/* The columns of the tables that say where each cross key goes from a place: NextAreas of
+ * overlay 11 and NextObjects of overlay 12. */
+enum { NEXT_UP, NEXT_DOWN, NEXT_RIGHT, NEXT_LEFT };
+
 /* A button on the touch screen, a rectangle or, with height 0, a circle. */
 enum { BUTTON_IDLE, BUTTON_PRESSED };       /* state */
 typedef struct Ov000Button {
@@ -154,6 +159,7 @@ extern int Ov000_OpenWindow(void);
 extern void Ov000_RunWindowFree(void);
 extern void Ov000_ClearName(void);          /* both clear tiles of the window */
 extern void Ov000_ClearText(void);
+#define NAME_COLOUR 9               /* the usual colour of the name in the window */
 extern void Ov000_SetNameColour(u32 colour);
 extern void Ov000_DrawText(char *text, int waits);      /* a text in the window */
 extern int Ov000_FindCentredX(char *text, int size, int width);     /* x of a text in the middle */
@@ -191,8 +197,6 @@ extern const MenuLayout gOv000_MenuLayouts[];
 extern void Ov000_ChangeBackground(int variant, int picture, int partOfDay);    /* fades to it */
 extern void Ov000_SetBackground(int variant, int picture, int partOfDay);   /* at once */
 
-#define SYSTEM_WORK() GetSystemWork()
-
 /* Scripts */
 extern void Ov000_InitScripts(void);            /* starts them */
 extern void Ov000_StartScript(void *code);    /* runs one */
@@ -207,29 +211,22 @@ extern void Ov000_SendGraphics(void);           /* in the vertical blank */
 extern void Ov000_SendPortraitPalettes(void);          /* portrait palettes */
 
 /* Of main: what the story does next */
-extern int Story_GetEventState(void);                 /* not 0: the story goes on here */
-extern int StoryEvent_HasPendingEvent(void);                 /* the same; the difference is not known */
+/* The saved step of the script; not 0: the story goes on here. */
+extern int Story_GetEventState(void);
+/* 1: a preview of the next event gives a script or flags. */
+extern int StoryEvent_HasPendingEvent(void);
 struct StoryRequest;
 extern struct StoryRequest *Story_PrepareScript(void);               /* prepares its script */
-/* What a script talks about, at 0x810 of the work of the game system */
-typedef StoryRequest ScriptWork;                       /* 0x20 bytes */
-/* A duel follows: a guess, because the map sets duelist and place with these two. */
+/* StoryEvent_CheckDuelist sets it when the duelist has a script before the duel, and
+ * STORY_SHADOW_DUEL in its place for one of the duelists whose kind is 2. */
 #define SCRIPT_FLAG_100 0x100
-#define SCRIPT_FLAG_200 0x200
-extern StoryRequest *SysWork_GetStoryEvent(void);
-#define SCRIPT_WORK() SysWork_GetStoryEvent()
-#define TRIGGER_ACADEMY 3
+extern StoryRequest *SysWork_GetStoryEvent(void);      /* what a script talks about */
 extern u32 StoryEvent_GetTrigger(struct StoryRequest *event);     /* its trigger */
 extern void SysWork_SetNextScene(int scene);           /* sets nextScene */
 extern int SysWork_GetNextScene(void);                 /* not 0: another scene follows, like a duel */
 extern void StoryEvent_ClearNextSceneAndPlace(void);
 extern void StoryEvent_SetTrigger(int trigger);
 extern int SysWork_GetPartOfDay(void);                 /* the part of the day: 0 to 2 */
-/* Text_LoadFonts  loads fonts, one bit for each */
-
-/* The main 3D engine */
-#define REG_DISP3DCNT (*(volatile u16 *)0x04000060)
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-#define REG_VIEWPORT (*(volatile u32 *)0x04000580)
+#define TIME_END_OF_DAY 255             /* the last value of SysWork_GetTime */
 
 #endif /* GAME_OV000_CORE_H_ */

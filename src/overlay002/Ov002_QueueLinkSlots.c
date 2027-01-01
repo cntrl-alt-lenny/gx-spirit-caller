@@ -1,12 +1,11 @@
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_effects.h"
 #include "game/ov002_field.h"
 #include "game/ov002_events.h"
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_stats.h"
-
-enum { LINK_KIND_EQUIP = 10, EVENT_LINKED = 0x18 };
 
 /* Queues a link of the given kind from the source slot to the target slot, each player | slot << 8.
  * Records the event, and an active Gearfried the Iron Knight or 0x186b target reacts. */
@@ -15,7 +14,7 @@ void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind) {
     int sourceSlot = (u8)(source >> 8);
     int targetPlayer = (u8)target;
     int targetSlot = (u8)(target >> 8);
-    if (kind == LINK_KIND_EQUIP) {
+    if (kind == EQUIPMENT_LINK) {
         switch (DUEL.players[sourcePlayer & 1].slots[sourceSlot].card.id) {
         case 0x13ea:
             Ov002_QueueSetSlotCounter(sourcePlayer, sourceSlot, 1 - targetPlayer);

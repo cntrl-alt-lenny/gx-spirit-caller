@@ -353,9 +353,8 @@ extern int Ov016_CloseDialog(Dialog *dialog);
 extern int Ov016_UpdateDialog(Dialog *dialog);
 extern int Ov016_AddDialogSprites(Dialog *dialog);
 
-/* The Wi-Fi library. */
+/* The Wi-Fi library. DWC_CreateFriendKey gives the player's own code, or 0. */
 typedef struct DwcUserData DwcUserData;
-/* DWC_CreateFriendKey  the player's own code, or 0 */
 extern int DWC_CheckValidConsole(DwcUserData *userData);
 extern int DWC_CheckFriendKey(DwcUserData *userData, u64 key);
 extern void DWC_CreateFriendKeyToken(DwcRecord *self, u64 key);     /* starts a record */

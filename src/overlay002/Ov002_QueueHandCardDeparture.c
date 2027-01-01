@@ -1,4 +1,4 @@
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_field.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_areas.h"
@@ -13,7 +13,7 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-enum { HAND_COST = 1, HAND_LIMIT = 2, EVENT_DISCARD = 29, EVENT_LEFT_FOR_PILE = 30 };
+enum { HAND_COST = 1, HAND_LIMIT = 2 };
 
 extern unsigned int Card_GetType(int id);
 

@@ -1,12 +1,10 @@
 #include "game/runtime_state.h"
 #include "game/shop_stock.h"
 #include "game/scene2d.h"
+#include "game/ov008_core.h"
 
-/*
- * Runtime_SetRandomSeed  seed the generator with the frame number
- * rand  next random value, 0 to 32767
- */
-
+/* Each pack on sale whose stock is below its threshold (15 for an old pack, 20 for PACK_NEW, 25
+ * for PACK_NEWER and PACK_NEWEST) gets a delivery of 20 to 40 copies. */
 void PackShop_PlanDelivery(void) {
     int i;
     int threshold;
@@ -15,18 +13,18 @@ void PackShop_PlanDelivery(void) {
     for (i = 0; i < 26; i++) {
         int state = gSave.packs[i].state;
 
-        if (state == 0) {
+        if (state == PACK_NOT_ON_SALE) {
             continue;
         }
         switch (state) {
         default:
             threshold = 15;
             break;
-        case 2:
+        case PACK_NEW:
             threshold = 20;
             break;
-        case 3:
-        case 4:
+        case PACK_NEWER:
+        case PACK_NEWEST:
             threshold = 25;
             break;
         }

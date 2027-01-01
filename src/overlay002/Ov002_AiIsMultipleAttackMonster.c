@@ -1,5 +1,5 @@
 #include "game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_prediction.h"
 
 int Ov002_AiIsMultipleAttackMonster(int cardId) {

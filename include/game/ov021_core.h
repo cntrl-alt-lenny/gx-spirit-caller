@@ -118,9 +118,8 @@ extern char *gOv021_RollTextsEnglish[ROLL_TEXTS];
 extern char gOv021_CardPathFormat[];          /* "/card128/%04d.5tx" */
 extern char gOv021_ScoreFormat[];             /* "%s: %d" */
 
-/* A step of the scene. The result only clears Credits.unk4. */
-typedef int (*Ov021Step)(void);
-extern Ov021Step gOv021_CreditsSteps[];
+/* The steps of the scene. What they return only clears Credits.unk4. */
+extern SceneStep gOv021_CreditsSteps[];
 extern int Ov021_LoadTexts(void);
 extern int Ov021_FreeTexts(void);
 extern int Ov021_StartCredits(void);

@@ -1,8 +1,7 @@
 #include "game/card_properties.h"
 #include "game/ov009_core.h"
 
-/* Card_GetPasswordPrice  reads /bin/CARD_PwCost.bin */
-
+/* The price in points, from /bin/CARD_PwCost.bin, before the discount of the spirit. */
 int Ov009_GetCardPrice(Keypad *keypad, int card) {
     return Card_GetPasswordPrice(card);
 }

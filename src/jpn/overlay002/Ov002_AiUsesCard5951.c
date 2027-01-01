@@ -1,5 +1,5 @@
 #include "../game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 
 /* The player's own field slot holds The Sanctuary in the Sky, and the player has at least twice the
  * life points of the opponent. */

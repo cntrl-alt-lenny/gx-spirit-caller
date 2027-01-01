@@ -1,6 +1,6 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_slot_stats.h"
 
 /* Bit 0 covers traps on the monster's side, bit 1 traps on the other side. */

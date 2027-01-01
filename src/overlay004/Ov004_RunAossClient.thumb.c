@@ -18,13 +18,13 @@ int Ov004_RunAossClient(AossParams *params) {
         result = -1;
     }
     if (result == -1) {
-        params->result = 15;
+        params->result = AOSS_RESULT_FAILED;
         Ov004_FreeAossScans();
         return -1;
     }
     gOv004_AossPacket = Ov004_AossMalloc(sizeof(AossPacket));
     if (gOv004_AossPacket == 0) {
-        params->result = 15;
+        params->result = AOSS_RESULT_FAILED;
         Ov004_FreeAossScans();
         return -1;
     }

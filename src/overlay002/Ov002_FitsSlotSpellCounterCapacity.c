@@ -18,7 +18,7 @@ int Ov002_FitsSlotSpellCounterCapacity(Ov002Effect *unusedEffect, int player, in
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if ((SLOT(player, slot).flags >> 6) & 1) {
+    if ((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
         return 0;
     }
     if (Card_IsMonster(id)) {

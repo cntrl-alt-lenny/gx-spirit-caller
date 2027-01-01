@@ -7,9 +7,9 @@ void Ov013_GoToPlace(int place, int atOnce) {
 
     gOv013_Scene.work.place = place;
     if (atOnce != 0) {
-        Ov000_ShowPlanes(1, PLANE_BG0);
+        Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG0);
     } else {
-        Ov000_HidePlanes(1, PLANE_BG0);
+        Ov000_HidePlanes(SCREEN_SUB, PLANE_BG0);
     }
     Ov000_UpdateScreens();
     {
@@ -18,5 +18,5 @@ void Ov013_GoToPlace(int place, int atOnce) {
 
         Ov000_SetBackground(0, picture, partOfDay);
     }
-    Ov000_ShowPlanes(1, PLANE_BG1);
+    Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG1);
 }

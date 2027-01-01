@@ -1,4 +1,3 @@
-/* Card_IsInCard6826Group — small contiguous-range membership via addls jump-table */
 #include "game/card_tests.h"
 
 int Card_IsInCard6826Group(int card) {

@@ -1,6 +1,7 @@
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
+#include "game/hw_registers.h"
 #include "game/picture_data.h"
 
 extern void G2d_SetImageAddress(int *base, int idx, int value);
@@ -13,10 +14,10 @@ void NNS_G2dLoadImage1DMapping(PictureData *h, int offset, int mode, int *out) {
     case 0:
         break;
     case 1:
-        *(unsigned int *)0x04000000 = (*(unsigned int *)0x04000000 & 0xffcfffef) | flags;
+        REG_DISPCNT = (REG_DISPCNT & 0xffcfffef) | flags;
         break;
     case 2:
-        *(unsigned int *)0x04001000 = (*(unsigned int *)0x04001000 & 0xffcfffef) | flags;
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & 0xffcfffef) | flags;
         break;
     }
     DC_FlushRange(h->data, h->dataSize);

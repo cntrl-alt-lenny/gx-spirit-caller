@@ -1,5 +1,5 @@
 #include "game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_ai_targets.h"
 #include "game/ov002_card_search.h"
 #include "game/ov002_field_counts.h"
@@ -9,6 +9,8 @@
 
 extern int Card_IsHarpie(int id);
 
+/* Whether the computer would rather keep this card than use it up now. Each priority adds its own
+ * rules to those below it. */
 int Ov002_AiShouldKeepCard(int player, int priority, int id) {
     switch (id) {
     case RIGHT_LEG_OF_THE_FORBIDDEN_ONE:

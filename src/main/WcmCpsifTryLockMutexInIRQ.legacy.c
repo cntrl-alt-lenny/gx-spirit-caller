@@ -1,6 +1,5 @@
-/* WcmCpsifTryLockMutexInIRQ: take a reference on o for OS_IrqHandler: claim an unowned
- * slot (f8) for it, or add a reference when it already owns it; 1 on
- * success, 0 when another owner holds the slot. */
+/* Takes the mutex from an interrupt, with the interrupt handler as its owner; it can be taken several
+ * times. 1 on success, 0 if a thread has it. */
 #include "game/wireless_mutex.h"
 #include <nitro/os_thread.h>
 extern void OS_IrqHandler(void);

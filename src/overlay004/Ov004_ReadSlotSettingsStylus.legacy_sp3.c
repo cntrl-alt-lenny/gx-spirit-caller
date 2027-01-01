@@ -5,7 +5,7 @@ int Ov004_ReadSlotSettingsStylus(void) {
 
     Ov004_GetProfile();
     state = Ov004_GetTouchedSlotSettingsItem();
-    if (state == 0xe) {
+    if (state == SLOT_ITEM_NONE) {
         return 0;
     }
     if (Ov004_IsSlotSettingsItemEnabled(state) == 0) {
@@ -14,10 +14,10 @@ int Ov004_ReadSlotSettingsStylus(void) {
     }
     Ov004_SetSlotSettingsItem(state);
     switch (state) {
-    case 2:
-    case 3:
-    case 7:
-    case 8:
+    case SLOT_ITEM_AUTO_ADDRESS:
+    case SLOT_ITEM_AUTO_ADDRESS + 1:
+    case SLOT_ITEM_AUTO_DNS:
+    case SLOT_ITEM_AUTO_DNS + 1:
         Ov004_LightSlotSettingsChoice();
         break;
     }

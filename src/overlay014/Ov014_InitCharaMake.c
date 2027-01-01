@@ -63,8 +63,8 @@ int Ov014_InitCharaMake(void) {
     Text_SetWidthModeForLanguage(gSave.language);
     Palette_MakeGradient(palette, 0x7fff, 0x810);
     MIi_CpuCopyFast(palette, DB_BG_PALETTE(0), PALETTE_SIZE);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
 
     if (gOv014_Scene.nameFirst == 0) {
         Ov014_InitPlayer(&gOv014_Player);

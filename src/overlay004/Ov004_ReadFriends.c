@@ -59,7 +59,7 @@ void Ov004_ReadFriends(void) {
                 scene->isCursorHidden = 1;
             }
             scene->cursor = row;
-            slot = row % 4;
+            slot = row % 4;         /* a mistake of the original: the slots go by LIST_ROWS, 5 */
             kind = scene->drawn[slot].kind;
             if (kind == ROW_OLD_GAME || kind == ROW_FREE || kind >= ROW_FIRST_CARD) {
                 scene->pressedRow = slot;
@@ -81,7 +81,7 @@ void Ov004_ReadFriends(void) {
             int slot;
 
             row = scene->cursor;
-            slot = row % 4;
+            slot = row % 4;         /* as above */
             scene->pressedRow = slot;
             kind = scene->drawn[slot].kind;
             if (kind == ROW_OLD_GAME || kind == ROW_FREE || kind >= ROW_FIRST_CARD) {

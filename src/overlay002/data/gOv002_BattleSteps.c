@@ -6,7 +6,7 @@
 #include "game/ov002_events.h"
 #include "game/ov002_slot_effects.h"
 
-/* Ov002_ClearFairyBoxLinks takes no arguments and ignores the player in r0. */
+/* Ov002_ClearFairyBoxLinks takes no arguments and ignores the player. */
 
 Ov002PlayerStep gOv002_BattleSteps[] = {
     Ov002_StartBattlePhase,

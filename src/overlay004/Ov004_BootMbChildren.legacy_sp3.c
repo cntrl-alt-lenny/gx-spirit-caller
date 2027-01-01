@@ -9,7 +9,7 @@ void Ov004_BootMbChildren(void) {
     for (i = 1; i < 16; i++) {
         int bit = 1 << i;
         if (gOv004_MbWork->status.readyToStart & bit) {
-            if (Mb_RequestChildAction(i, 3)) {
+            if (Mb_RequestChildAction(i, MB_ACTION_BOOT)) {
                 result |= bit;
             } else {
                 u16 keep = ~bit;
@@ -26,8 +26,8 @@ void Ov004_BootMbChildren(void) {
         }
     }
     if (result == 0) {
-        Ov004_SetMbState(7);
+        Ov004_SetMbState(DOWNLOAD_FAILED);
     } else {
-        Ov004_SetMbState(4);
+        Ov004_SetMbState(DOWNLOAD_BOOTING);
     }
 }

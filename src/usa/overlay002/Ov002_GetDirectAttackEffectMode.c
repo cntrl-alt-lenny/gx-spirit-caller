@@ -1,6 +1,5 @@
 #include "../game/ov002_player_fields.h"
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_attack.h"
 #include "../game/ov002_field_counts.h"

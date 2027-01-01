@@ -8,8 +8,8 @@ void Ov004_InitMove(ShareWork *work, const MoveOptions *params) {
     Ov004_InitMbWork((DownloadHost *)((u8 *)work + 0xb00));
     gOv004_MoveWork->groupId = 0;
     gOv004_MoveWork->channel = 0;
-    gOv004_MoveWork->state = LINK_START;
-    gOv004_MoveWork->prevState = LINK_START;
+    gOv004_MoveWork->state = MOVE_LINK_START;
+    gOv004_MoveWork->prevState = MOVE_LINK_START;
     gOv004_MoveWork->timer = 0;
     Ov004_ClearMoveBuffers();
     gOv004_MoveWork->game.path = params->filePath;

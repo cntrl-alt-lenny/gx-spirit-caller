@@ -13,6 +13,7 @@
 #include "game/object_model.h"
 #include "game/card_files.h"
 #include "card_monster.h"
+#include "display_sort.h"
 #include "scene2d.h"
 #include "script_player.h"
 
@@ -121,12 +122,7 @@ extern CardMonster *Ov007_FindMonster(EffectView *view, int card);
 
 extern char *Card_GetName(int id);           /* its name */
 
-/* The 3D engine of main; what the parameters mean is not known. */
-/* Object3d_Init  room for so many models */
+/* The 3D engine of main. */
 extern void Object3d_Finish(void);                /* frees it */
-/* Object3d_Update  the animations of the models */
-/* Object3d_Draw  draws the models */
-#include "display_sort.h"
-/* Text_LoadFontsTo  a font for that memory */
 
 #endif /* GAME_OV007_CORE_H_ */

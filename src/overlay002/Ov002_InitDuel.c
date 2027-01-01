@@ -6,8 +6,6 @@
 #include "game/ov002_piles.h"
 #include "game/ov002_queue.h"
 
-enum { SCREEN_LIFE_POINTS = 13, SCREEN_REFRESH_PILE = 20 };
-
 /* Shuffle the starting player's deck first. Stored commands can replace the opening draws. */
 int Ov002_InitDuel(void) {
     Ov002_ResetDuelState();
@@ -18,15 +16,15 @@ int Ov002_InitDuel(void) {
     DUEL.randomSeed = DUEL_INFO.randomSeed;
     Ov002_ShuffleDeck(DUEL_INFO.startingPlayer);
     Ov002_ShuffleDeck(1 - DUEL_INFO.startingPlayer);
-    Ov002_StartScreenCommand(SCREEN_LIFE_POINTS, 0, DUEL.players[0].lifePoints, 0);
-    Ov002_StartScreenCommand(SCREEN_LIFE_POINTS, 1, DUEL.players[1].lifePoints, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 0, DECK, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 1, DECK, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 0, EXTRA_DECK, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 1, EXTRA_DECK, 0);
+    Ov002_StartScreenCommand(SCREEN_SET_LIFE, 0, DUEL.players[0].lifePoints, 0);
+    Ov002_StartScreenCommand(SCREEN_SET_LIFE, 1, DUEL.players[1].lifePoints, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 0, DECK, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 1, DECK, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 0, EXTRA_DECK, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 1, EXTRA_DECK, 0);
     DUEL.turnPlayer = DUEL_INFO.startingPlayer;
     DUEL.timeUpTurn = 0xffff;
-    if (DUEL_INFO.playerType[0] == 3) {
+    if (DUEL_INFO.playerType[0] == STORED_PLAYER) {
         Ov002_QueueStoredCommands(0);
     } else if (DUEL.linked == 0 || PLAYER_TYPE[DUEL_INFO.startingPlayer] != REMOTE_PLAYER) {
         Ov002_QueueCommand(DUEL_CMD_START_DUEL, 0, 0, 0);

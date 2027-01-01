@@ -1,4 +1,4 @@
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_slot_effects.h"
 
@@ -22,7 +22,9 @@ void Ov002_RecordBattleDamage(Ov002BattleCard *source, Ov002BattleCard *recipien
             switch (BATTLE.sides[i].id) {
             case AMAZONESS_SWORDS_WOMAN:
             case METAL_FIEND_TOKEN:
-                if (!((SLOT(BATTLE.sides[i].player, BATTLE.sides[i].slot).flags >> 6) & 1)) {
+                if (!((SLOT(BATTLE.sides[i].player, BATTLE.sides[i].slot).flags >>
+                              SLOT_EFFECTS_DISABLED_BIT) &
+                            1)) {
                     redirected = 1;
                     if (source->player != BATTLE.sides[i].player) {
                         BATTLE.damage[index].targetSlot = source->slot;

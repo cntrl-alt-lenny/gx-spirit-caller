@@ -8,8 +8,8 @@ int Ov005_RunKeyboard(Keyboard *keyboard) {
     switch (keyboard->phase) {
     case KEYBOARD_COMES:
         keyboard->timer++;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, keyboard->timer - FADE_STEPS);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, keyboard->timer - FADE_STEPS);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, keyboard->timer - FADE_STEPS);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, keyboard->timer - FADE_STEPS);
         if (keyboard->timer >= FADE_STEPS) {
             keyboard->phase = KEYBOARD_RUNS;
             keyboard->timer = 0;
@@ -23,8 +23,8 @@ int Ov005_RunKeyboard(Keyboard *keyboard) {
         break;
     case KEYBOARD_GOES:
         keyboard->timer++;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -keyboard->timer);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -keyboard->timer);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -keyboard->timer);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -keyboard->timer);
         if (keyboard->timer >= FADE_STEPS) {
             isFinished = 1;
         }

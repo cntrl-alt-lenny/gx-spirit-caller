@@ -9,7 +9,7 @@
 struct Ov002StatusPanel;
 struct Ov002BoardEntries;
 #include "game/ov002_animation.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include <runtime/stdio.h>
 #include "game/ov002_battle.h"
 #include "game/ov002_core.h"
@@ -19,8 +19,12 @@ struct Ov002BoardEntries;
 
 struct SoundEntry;
 
-/* Both damage amounts arrive in one word, with player zero in the low half.
- * The original code needs long and _Bool for the player calculations to match. */
+/* Shows the battle on the field, one step per call; returns 0 when it is over. Both damage amounts
+ * arrive in one word, with player zero in the low half.
+ * 0: choose the effects and sounds by ATK or DEF and start the cut-in. 1: hide the status panel.
+ * 2: show up to ten supporting cards for each side. 3: the attack and the reply, and the Life
+ * Points go down. 4-5: bring the panel back. 6: close.
+ * The build depends on long and _Bool for the players. */
 int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
     Ov002AttackAnimation *attack;
     int player;

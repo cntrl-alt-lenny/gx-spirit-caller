@@ -1,4 +1,5 @@
-/* Vram_BeginSubBgPaletteLoad: StyleA thunk — global = helper(). (.legacy.c sp2p3) */
+/* Makes the extended background palettes of the sub screen writable; Vram_EndSubBgPaletteLoad gives
+ * them back. */
 #include "game/gx_banks.h"
 #include "game/vram_banks.h"
 #include "game/vram_reset.h"

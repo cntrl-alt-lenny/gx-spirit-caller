@@ -17,7 +17,7 @@ int Ov004_CheckWarpFirstMessage(WarpPacket *packet, int *wantsMac) {
     if (position == 0) {
         return 0;
     }
-    if (type != 1) {
+    if (type != WARP_PACKET_FIRST) {
         return 0;
     }
     end = position + size;

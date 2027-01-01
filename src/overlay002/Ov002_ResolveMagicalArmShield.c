@@ -5,8 +5,6 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_request.h"
 
-/* Ov002_CanAttack  whether a monster can still attack */
-
 /* Takes control of the targeted monster and makes the attacker attack it. */
 int Ov002_ResolveMagicalArmShield(Ov002Effect *effect, Ov002Effect *previous) {
     int player, slot;

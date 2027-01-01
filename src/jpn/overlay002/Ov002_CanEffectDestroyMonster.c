@@ -1,4 +1,4 @@
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_effect_steps.h"
 
 /* Whether the effect can destroy a monster. Some answers depend on the targets, on the field, or

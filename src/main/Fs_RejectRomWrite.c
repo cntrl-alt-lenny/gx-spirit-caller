@@ -1,8 +1,4 @@
-/* Fs_RejectRomWrite: const-return — `return 1`.
- *
- *     mov r0, #0x1
- *     bx  lr
- */
+/* The cartridge cannot be written to: always 1, a failure. */
 
 #include "game/file_system.h"
 

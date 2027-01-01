@@ -1,4 +1,4 @@
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_turn.h"
 #include "game/card_text.h"
@@ -9,11 +9,6 @@
 #include "game/ov002_prompt.h"
 
 #define HAND_COUNT(p) ((int)gOv002_Duel.players[(p) & 1].handCount)
-
-enum {
-    DRAMATIC_RESCUE = 0x14b3,
-    SIXTH_SENSE = 0x1739
-};
 
 int Ov002_RunCardPromptRequest(int player, int effectId, int value) {
     char message[256];

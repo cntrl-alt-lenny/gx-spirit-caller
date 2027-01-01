@@ -13,12 +13,16 @@
 extern void Ov002_ActivateSelectedFieldCard(Ov002Effect *previous);
 extern void Ov002_ActivateSelectedHandMonster(Ov002Effect *previous);
 
+/* Lets both players reply to the recorded events, one step of EFFECTS.eventReplyState per call.
+ * 0-1: ask whether to reply; 5 asks again after a cancelled choice. 2: read the answer.
+ * 10-11: choose the card. 20-21: the same on the other console. 30: activate the card.
+ * 50: no reply, so the other side is asked; when both have passed, the events are dropped. */
 int Ov002_RunEventReplies(void) {
     char prompt[0x100];
     int step = EFFECTS.eventReplyState;
     int player;
     int promptMode;
-    int kind;
+    int event;
 
     player = EFFECTS.replyPlayer;
     switch (step) {
@@ -31,8 +35,9 @@ int Ov002_RunEventReplies(void) {
         EFFECTS.eventReplyState++;
     case 1:
     case 5:
-        kind = EFFECTS.events[0];
-        if (((unsigned int)kind == 0x1f || kind == 0x20 || (unsigned int)kind == 0x21) &&
+        event = EFFECTS.events[0];
+        if (((unsigned int)event == RESPOND_NORMAL_SUMMON || event == RESPOND_FLIP_SUMMON ||
+                (unsigned int)event == RESPOND_SPECIAL_SUMMON) &&
                 Ov002_HasEventReply(player, 0) == 0) {
             EFFECTS.eventReplyState = 50;
             return 1;
@@ -111,7 +116,7 @@ int Ov002_RunEventReplies(void) {
         return 1;
     case 30:
         switch (DUEL.selectedArea) {
-        case 11:
+        case HAND:
             if (Card_IsMonster(DUEL.selectedId) != 0) {
                 Ov002_ActivateSelectedHandMonster(0);
             } else {

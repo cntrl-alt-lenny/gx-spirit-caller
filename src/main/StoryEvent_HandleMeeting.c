@@ -7,19 +7,7 @@
 #include "game/system_calls.h"
 #include "game/scene2d.h"
 
-/* SysWork_ResetRareDuelistPoints  sets rareDuelistPoints to 0 */
-
-typedef unsigned long long u64;
 extern int Ov000_HasScript(int chapter, int part, int duelist, int kind);
-
-/* The kinds of a duelist's script that are used here. */
-enum { SCRIPT_TALK = 0, SCRIPT_BEFORE_DUEL = 1, SCRIPT_FIRST_MEETING = 5 };
-
-/* A random number from 0 to 100. */
-static inline u32 roll(void) {
-    gRandom.seed = gRandom.multiplier * gRandom.seed + gRandom.increment;
-    return (u32)(((u64)(u32)(gRandom.seed >> 32) * 101) >> 32);
-}
 
 void StoryEvent_HandleMeeting(void) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -33,9 +21,9 @@ void StoryEvent_HandleMeeting(void) {
         SysWork_ResetRareDuelistPoints();
     } else {
         if (system->event.flags & STORY_TALK_ONLY) {
-            kind = SCRIPT_TALK;
+            kind = DUELIST_SCRIPT_TALK;
         } else {
-            kind = SCRIPT_BEFORE_DUEL;
+            kind = DUELIST_SCRIPT_BEFORE_DUEL;
             startsDuel = 1;
         }
         if (Duelist_IsFirstMeeting(duelist) && !(system->event.flags & STORY_SHADOW_DUEL) &&
@@ -43,8 +31,8 @@ void StoryEvent_HandleMeeting(void) {
             int chapter = Story_GetChapter();
             int part = Story_GetPart();
 
-            if (Ov000_HasScript(chapter, part, duelist, SCRIPT_FIRST_MEETING)) {
-                kind = SCRIPT_FIRST_MEETING;
+            if (Ov000_HasScript(chapter, part, duelist, DUELIST_SCRIPT_FIRST_MEETING)) {
+                kind = DUELIST_SCRIPT_FIRST_MEETING;
             }
         }
         Duelist_SetMet(duelist, 1);
@@ -57,7 +45,7 @@ void StoryEvent_HandleMeeting(void) {
         if (system->event.flags & STORY_SHADOW_DUEL) {
             gSave.spiritDuelPending = 0;
             system->event.nextScene = 1;
-        } else if (chance && roll() < chance) {
+        } else if (chance && Random_Below(101) < chance) {
             gSave.spiritDuelPending = 1;
             system->scriptStep = STORY_CHECK_DUEL;
             Duelist_GetState(duelist)->talkedHere = 0;

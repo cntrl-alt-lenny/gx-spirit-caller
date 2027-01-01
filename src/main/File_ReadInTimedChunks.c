@@ -1,10 +1,9 @@
 #include "game/file_io.h"
+#include "game/hw_registers.h"
 #include "game/sound_capture.h"
 #include "game/sound_load.h"
 
 extern void OS_Sleep(unsigned int milliseconds);
-
-#define REG_VCOUNT (*(volatile unsigned short *)0x04000006)
 
 /* Reads length bytes from the card, from position *romBase on. While a capture runs, in pieces of
  * 0x200 bytes at certain scan lines only; else in pieces sized by the lines left to line 192.

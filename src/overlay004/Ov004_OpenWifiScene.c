@@ -11,9 +11,9 @@ int Ov004_OpenWifiScene(void) {
     MI_CpuFill8(scene, 0, sizeof(ConnectScene));
     scene->isWifi = 1;
     scene->fade = 16;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -scene->fade);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -scene->fade);
-    G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG0, 0x3f, 16, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -scene->fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -scene->fade);
+    G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG0, PLANES_AND_BACKDROP, 16, 0);
     REG_DB_BLDCNT = 0;
     REG_POWCNT1 |= LCD_SWAP;
     Screen_Reset();
@@ -55,7 +55,7 @@ int Ov004_OpenWifiScene(void) {
     scene->nextScreen = SCREEN_MENU;
     Ov004_OpenSearch();
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     switch (Wireless_GetActivity()) {
     case LINK_NOTHING:
         gSharedState.opponentFriend = -1;
@@ -102,7 +102,7 @@ int Ov004_OpenWifiScene(void) {
     case LINK_RECEIVE_RECIPE:
         break;
     }
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -scene->fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -scene->fade);
     REG_DB_BLDCNT = 0;
     if (Link_IsConnected() != 0) {
         if (gSharedState.opponentFriend >= 0) {
@@ -110,11 +110,11 @@ int Ov004_OpenWifiScene(void) {
             scene->nextScreen = SCREEN_FRIEND_MENU;
             Ov004_OpenFriendMenu();
             if (Ov004_IsMatchRunning() != 0) {
-                scene->step = 2;
+                scene->step = STEP_FRIEND_NEXT_DUEL;
             }
         } else if (Ov004_IsMatchRunning() != 0) {
             scene->step = STEP_SEARCH_WAIT;
-            Ov004_OpenPanel(0);
+            Ov004_OpenPanel(PLAYER_SELF);
         } else {
             Wifi_ResetMatch(Wifi_GetSession());
         }

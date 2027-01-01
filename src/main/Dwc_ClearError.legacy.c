@@ -1,11 +1,10 @@
-/* Dwc_ClearError: zero-store sibling of Dwc_SetError. If the gate global != 9,
- * clear the (dac0,dac4) pair. Legacy mwcc 1.2/sp2p3 predicates the body
- * (movne/strne); the 2.0 build branches (early bxeq) -> near-miss. */
 #include "game/dwc_service_data.h"
+#include "game/dwc_session.h"
 #include "game/dwc_status.h"
 
+/* Forgets the last error, unless it is a fatal one. */
 void Dwc_ClearError(void) {
-    if (gDwcErrorKind != 9) {
+    if (gDwcErrorKind != DWC_ERROR_FATAL) {
         gDwcErrorKind = 0;
         gDwcErrorCode = 0;
     }

@@ -11,10 +11,10 @@ int Ov004_EndWarpDriver(void) {
             OS_Sleep(10);
             while ((message = Ov004_TakeWarpMessage()) != 0) {
                 switch (message) {
-                case 4:
-                case 5:
+                case DRIVER_MESSAGE_SCAN_ROUND:
+                case DRIVER_MESSAGE_FOUND:
                     break;
-                case 20:
+                case DRIVER_MESSAGE_CLOSED:
                     running = 0;
                     break;
                 default:

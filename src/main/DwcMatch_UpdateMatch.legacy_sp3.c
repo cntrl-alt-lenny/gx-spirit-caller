@@ -6,11 +6,23 @@
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 
 extern int GsBrowser_UpdateBrowser(struct GsBrowser *browser);
 
+/* Time-outs; DWC_TICKS_TO_MSEC gives the time that has passed. */
+#define WAIT_PER_PLAYER_MS 3000
+#define CONNECT_TIMEOUT_MS 25000
+#define COMMAND_TIMEOUT_MS 6000
+#define FRIEND_ANSWER_TIMEOUT_MS 19000 /* to DWC_CMD_RESERVE_OK, unless anybody may play */
+#define INTRODUCE_TIMEOUT_MS 30000
+#define HOST_SILENT_MS 30000
+#define NAT_FAIL_WAIT_MS 10000
+#define RESTART_WAIT_MS 3000
+
 /* Runs the matching: the time-outs of the current state, then the network objects. With
- * `runMatchLogic` 0 only the server entry and the socket are kept alive. */
+ * `runMatchLogic` 0 only the server entry and the socket are kept alive. The copies a to e of
+ * DWC_MATCH are only there to match. */
 void DwcMatch_UpdateMatch(int runMatchLogic) {
     unsigned long long now;
     unsigned int delay;
@@ -50,7 +62,7 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
                 if (DWC_MATCH->matchType == DWC_MATCH_JOIN) {
                     DWC_MATCH->reserveRetries++;
                     if (DWC_MATCH->reserveRetries > 5) {
-                        DwcMatch_Fail(6, -80430);
+                        DwcMatch_Fail(DWC_ERROR_NETWORK, DWC_DETAIL_HOST_LOST);
                         return;
                     }
                     if (DwcMatch_CheckCommandResult(
@@ -65,7 +77,7 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
             }
         }
         if (DWC_MATCH->reserveDeferred) {
-            delay = DWC_MATCH->peerCount * 3000 + 3000;
+            delay = DWC_MATCH->peerCount * WAIT_PER_PLAYER_MS + WAIT_PER_PLAYER_MS;
             now = OS_GetTick();
             if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->deferTick) >= delay) {
                 if (DwcMatch_CheckCommandResult(DwcMatch_RequestMatch(DWC_MATCH->profileIds[0], 0))) {
@@ -79,7 +91,7 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
     case DWC_STATE_QUERY_PEER:
         if (DWC_MATCH->queryWait > 0) {
             if (DWC_MATCH->state == DWC_STATE_SEARCH) {
-                delay = DWC_MATCH->peerCount * 3000 + 3000;
+                delay = DWC_MATCH->peerCount * WAIT_PER_PLAYER_MS + WAIT_PER_PLAYER_MS;
             } else {
                 if (DWC_MATCH->queryWait == 1) {
                     delay = 1000;
@@ -100,7 +112,7 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
     case DWC_STATE_CONNECT:
         if (DWC_MATCH->connectWaitTick != 0) {
             now = OS_GetTick();
-            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->connectWaitTick) > 25000) {
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->connectWaitTick) > CONNECT_TIMEOUT_MS) {
                 DWC_MATCH->connectWaitTick = 0;
                 if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) {
                     return;
@@ -108,7 +120,7 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
             }
         } else if (DWC_MATCH->resend.command == DWC_CMD_CONNECT_DIRECT) {
             now = OS_GetTick();
-            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 6000) {
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > COMMAND_TIMEOUT_MS) {
                 DWC_MATCH->resend.retries++;
                 if (DWC_MATCH->resend.retries > 5) {
                     DwcMatch_ClearPendingCommand();
@@ -134,10 +146,10 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
         if (DWC_MATCH->resend.command == DWC_CMD_RESERVE_OK) {
             if ((DWC_MATCH->matchType == DWC_MATCH_ANYBODY &&
                  (now = OS_GetTick(),
-                  DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 6000)) ||
+                  DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > COMMAND_TIMEOUT_MS)) ||
                 (DWC_MATCH->matchType != DWC_MATCH_ANYBODY &&
                  (now = OS_GetTick(),
-                  DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 19000))) {
+                  DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > FRIEND_ANSWER_TIMEOUT_MS))) {
                 DwcMatch_ClearPendingCommand();
                 a = DWC_MATCH;
                 if (DwcMatch_RecoverPeerFailure(a->profileIds[DWC_MATCH->peerCount + 1]) == 0) {
@@ -149,7 +161,7 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
     case DWC_STATE_INTRODUCE:
         if (DWC_MATCH->resend.command == DWC_CMD_PEER_ENTRY) {
             now = OS_GetTick();
-            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 30000) {
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > INTRODUCE_TIMEOUT_MS) {
                 DWC_MATCH->resend.retries++;
                 /* True unless the count wraps, so the entry is not sent again. */
                 if (DWC_MATCH->resend.retries != 0) {
@@ -180,7 +192,7 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
     case DWC_STATE_WAIT_HOST:
         if (Dwc_GetSessionState() == DWC_SESSION_MATCHING) {
             now = OS_GetTick();
-            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->hostSeenTick) > 30000) {
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->hostSeenTick) > HOST_SILENT_MS) {
                 if (DWC_MATCH->pingRetries >= 5) {
                     if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) {
                         return;
@@ -205,8 +217,8 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
     if (DWC_MATCH->state == DWC_STATE_ACCEPT_NAT || DWC_MATCH->state == DWC_STATE_NAT) {
         if (DWC_MATCH->natFailTick != 0) {
             now = OS_GetTick();
-            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->natFailTick) > 10000) {
-                DwcMatch_HandleNatResult(1, 0, 0, &DWC_MATCH->nat);
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->natFailTick) > NAT_FAIL_WAIT_MS) {
+                DwcMatch_HandleNatResult(NAT_RESULT_NO_PEER, 0, 0, &DWC_MATCH->nat);
             }
         }
     }
@@ -220,7 +232,7 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
     }
     if (DWC_MATCH->state == DWC_STATE_RESTART_WAIT) {
         now = OS_GetTick();
-        if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->restartTick) > 3000) {
+        if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->restartTick) > RESTART_WAIT_MS) {
             if (DwcMatch_RetryMatch()) {
                 return;
             }

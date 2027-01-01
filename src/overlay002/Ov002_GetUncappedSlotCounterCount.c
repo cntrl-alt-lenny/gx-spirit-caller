@@ -3,9 +3,9 @@
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_duel.h"
 
-/* Ov002_GetUncappedSlotCounterCount: sibling of Ov002_GetSlotSpellCounterCount with the Card_HasUncappedCounters
- * gate. */
 extern int Card_HasUncappedCounters(int a);
+
+/* The slot's counters, or 0 for a card whose counters have a limit. */
 int Ov002_GetUncappedSlotCounterCount(int player, int slot) {
     if (Card_HasUncappedCounters(Ov002_GetSlotCardId(player, slot)) == 0) {
         return 0;

@@ -15,7 +15,10 @@ extern int Card_IsElementalHero(int id);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
 
-/* Apply declaration effects, recheck the targets and wait for replies. */
+/* Runs the declaration of an attack, one step of DUEL.battleStepState per call; 1 when it is over.
+ * 0: save the choices. 1: The Dark Door counts the attack. 2: Mirror Wall, then Hero Barrier and
+ * 0x19a8, which negate the attack. 3: recheck the choices, trigger the cards that react and record
+ * the event. 4: replies, until no chain comes. */
 int Ov002_ResolveAttackDeclaration(int player) {
     int other = BATTLE.other;
     int opponent, changed, slot;
@@ -37,7 +40,7 @@ int Ov002_ResolveAttackDeclaration(int player) {
     case 2: {
         opponent = 1 - player;
         backRow = &SLOT(opponent, FIRST_BACK_ROW);
-        /* The compiler walks the IDs and the slot status with separate pointers. */
+        /* Two pointers to the same slot; the build depends on it. */
         status = (char *)&DUEL.players[opponent & 1] + FIRST_BACK_ROW * sizeof(Ov002Slot);
         int effectValue = 0;
 

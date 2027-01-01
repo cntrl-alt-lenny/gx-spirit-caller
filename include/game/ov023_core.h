@@ -13,10 +13,9 @@ typedef struct {
     int step;
     int unk4;                       /* cleared after each step, not used */
 } NameEntry;
-typedef int (*Ov023Step)(void);     /* returns 1 when the step is finished */
 
 typedef struct {
-    Ov023Step steps[4];    /* Three callbacks and a null terminator. */
+    SceneStep steps[4];   /* Three callbacks and a null terminator. */
     u32 pad[4];
 } NameEntrySteps;
 extern NameEntrySteps gOv023_NameEntrySteps;

@@ -3,7 +3,8 @@
 
 #include "types.h"
 
-enum { HAND_WINDOW = 8, CARD_MOVE_TICKS = 8, HAND_SHUFFLE_TICKS = 16 };
+/* PILE_VIEWS: one for each area from EXTRA_DECK to REMOVED. */
+enum { HAND_WINDOW = 8, PILE_VIEWS = 4, CARD_MOVE_TICKS = 8, HAND_SHUFFLE_TICKS = 16 };
 
 /* The low halfword passed to the screen for a move or change of position. */
 typedef struct {
@@ -46,8 +47,8 @@ typedef struct Ov002PileView {
 
 typedef struct Ov002BoardEntries {
     Ov002BoardCard field[2][11];
-    Ov002BoardCard extra[2][5]; /* 0x1b8 */
-    Ov002PileView piles[2][4];  /* 0x280 */
+    Ov002BoardCard extra[2][5]; /* 0x1b8: a second card for each monster slot */
+    Ov002PileView piles[2][PILE_VIEWS]; /* 0x280 */
     Ov002HandView hands[2];     /* 0x3e0 */
 } Ov002BoardEntries;
 
@@ -119,6 +120,6 @@ void Ov002_UpdateSpriteEffects(Ov002SpriteEffect *slot);
 
 extern Ov002SmallCardCache gOv002_SmallCardCache;
 extern Ov002HandView gOv002_HandViews[2];
-extern Ov002PileView gOv002_PileViews[2][4];
+extern Ov002PileView gOv002_PileViews[2][PILE_VIEWS];
 
 #endif /* GAME_OV002_BOARD_H_ */

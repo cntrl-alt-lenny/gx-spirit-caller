@@ -9,12 +9,17 @@
 
 typedef WmParentParameter HostSettings;
 
+/* RadioSession.phase. gOv004_WhStateNames has the program's own names for 0 to 9. */
 enum {
-    RADIO_WAITING = 3,
+    RADIO_STOPPED = 0,
+    RADIO_IDLE = 1,
+    RADIO_WAITING = 3,          /* for the wireless library */
     RADIO_LINKED = 4,
     RADIO_PACKETS = 5,
     RADIO_KEYS = 6,
-    RADIO_FAILED = 9
+    RADIO_MEASURED = 7,         /* the load of the channels is known */
+    RADIO_FAILED = 9,
+    RADIO_FATAL = 10            /* the wireless could not be started or ended */
 };
 
 enum {
@@ -36,6 +41,7 @@ enum {
 
 #define RADIO_OK 0
 #define RADIO_ACCEPTED 2
+#define ALL_CHANNELS_MEASURED 24    /* from Ov004_MeasureNextWhChannel: no channel is left */
 
 #include "game/wm_sharing.h"
 

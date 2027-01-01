@@ -4,8 +4,6 @@
 #include "ov004_wifi_task.h"
 #include <runtime/intrinsics.h>
 
-/* Ov006_RunWifiDeckEditScene  deck construction */
-
 #define DUEL_DEPOSIT 100
 
 static inline u32 Deposit(u32 amount) {
@@ -17,8 +15,8 @@ static inline u32 Deposit(u32 amount) {
 int Ov004_CloseWifiScene(void) {
     ConnectScene *scene = &gOv004_Scene;
 
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     if (gOv004_Scene.friendsChanged ||

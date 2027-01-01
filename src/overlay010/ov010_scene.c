@@ -10,11 +10,6 @@
 #include "game/scene.h"
 #include "game/ov010_core.h"
 
-/*
- * Scene_ReturnToPrevious  goes back to the scene before; 0: there is none
- * Scene_SetFunction  the scene to run from now on
- */
-
 #define MAPPING_1D 0x10                     /* of DISPCNT, for sprites with tiles */
 #define BITMAP_MAPPING_MASK 0x400060        /* 0: bitmap sprites lie in a picture 128 wide */
 #define TILES_START_MASK 0x07000000         /* of all layers of the main engine */
@@ -110,8 +105,8 @@ int Ov010_LoadGraphics(void) {
     }
     gOv010_Scene.fadeLength = SCREEN_FADE;
     gOv010_Scene.fade = SCREEN_FADE;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     return 1;
 }
 
@@ -132,9 +127,9 @@ int Ov010_FadeIn(void) {
     if (fade < 0) {
         scene->fade = 0;
     }
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -(scene->fade * 16) / scene->fadeLength);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -(scene->fade * 16) / scene->fadeLength);
     if (scene->fade == 0) {
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
         done = 1;
     }
     switch (scene->mode) {
@@ -180,7 +175,7 @@ int Ov010_UpdateScene(void) {
 }
 
 int Ov010_FadeOut(void) {
-    u32 registers = 0x04000000;     /* those of the main engine; the macros do not match here */
+    u32 registers = REG_ADDR_DISPCNT; /* and up; an access by name does not match here */
     Scene *scene = &gOv010_Scene;
     int done = 0;
     int value;
@@ -191,7 +186,7 @@ int Ov010_FadeOut(void) {
         scene->fade = 0;
     }
     value = -(scene->fade * 16) / scene->fadeLength;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16 - value);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16 - value);
     if (scene->fade == 0) {
         value = *(u32 *)registers;
         value &= ~PLANES_MASK;

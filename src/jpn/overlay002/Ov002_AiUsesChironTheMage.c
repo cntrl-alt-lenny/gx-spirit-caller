@@ -1,5 +1,5 @@
 #include "../game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_card_search.h"
 
 int Ov002_AiUsesChironTheMage(Ov002Effect *effect) {

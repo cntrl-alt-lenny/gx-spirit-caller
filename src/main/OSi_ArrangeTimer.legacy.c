@@ -1,10 +1,10 @@
 #include "game/alarm_ops.h"
 #include "game/alarm.h"
+#include "game/hw_registers.h"
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
-#define REG_TM1CNT (*(volatile unsigned short *)0x04000106)
 #define IRQ_TIMER1 0x10
 
 extern void OSi_InsertAlarm(Alarm *alarm, unsigned long long time);
@@ -17,7 +17,7 @@ void OSi_ArrangeTimer(void) {
     void (*handler)(void *);
     unsigned long long now;
 
-    REG_TM1CNT = 0;
+    REG_TM1CNT_H = 0;
     OS_DisableIrqMask(IRQ_TIMER1);
     IRQ_CHECK_FLAGS |= IRQ_TIMER1;
     now = OS_GetTick();

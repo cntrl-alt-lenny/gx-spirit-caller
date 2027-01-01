@@ -3,7 +3,6 @@
 #include <nitro/pxi.h>
 #include <nitro/swi.h>
 
-#define PXI_TAG_NVRAM 4
 #define BACKUP_START_READ 1
 
 /* size is declared short here, unlike in the definition: the original narrows it before the call.

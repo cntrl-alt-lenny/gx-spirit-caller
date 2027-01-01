@@ -4,28 +4,35 @@
 #include <nitro/fs_inner.h>
 #include "game/file_system.h"
 
-int FSi_SendCommand(FsFile *self, int type) {
-    FSArchive *ctx = self->archive;
-    int mask = 1 << type;
+/* The commands from FS_COMMAND_SEEK_DIR to FS_COMMAND_CLOSE: the caller always waits for them. */
+#define COMMANDS_TO_WAIT_FOR 0x1fc
+
+/* Puts a command at the end of its archive's queue. If nothing runs there, it starts the archive and
+ * runs the command at once; else a caller that waits sleeps until its turn comes, and one that does
+ * not wait goes on. Returns 0 if the archive is being unloaded or a command that was waited for
+ * failed, else 1. */
+int FSi_SendCommand(FsFile *file, int command) {
+    FSArchive *archive = file->archive;
+    int mask = 1 << command;
     int irq;
     FsQueueLink *head, *cur, *next;
     int active;
 
-    self->command = type;
-    self->result = 2;
-    self->flags |= 1;
+    file->command = command;
+    file->result = FS_RESULT_WAITING;
+    file->flags |= FS_FILE_BUSY;
     irq = OS_DisableIrq();
-    if (ctx->flags & 0x80) {
-        FSi_ReleaseCommand(self, 3);
+    if (archive->flags & FS_ARCHIVE_UNLOADING) {
+        FSi_ReleaseCommand(file, FS_RESULT_CANCELLED);
         OS_RestoreIrq(irq);
         return 0;
     }
-    head = &ctx->queueHead;
-    if (mask & 0x1fc) {
-        self->flags |= 4;
+    head = &archive->queueHead;
+    if (mask & COMMANDS_TO_WAIT_FOR) {
+        file->flags |= FS_FILE_SYNC;
     }
-    cur = self->link.prev;
-    next = self->link.next;
+    cur = file->link.prev;
+    next = file->link.next;
     if (cur) {
         cur->next = next;
     }
@@ -38,39 +45,39 @@ int FSi_SendCommand(FsFile *self, int type) {
         cur = next;
         next = next->next;
     }
-    cur->next = &self->link;
-    self->link.prev = cur;
-    self->link.next = 0;
+    cur->next = &file->link;
+    file->link.prev = cur;
+    file->link.next = 0;
     active = 0;
-    if (ctx->flags & 8) {
+    if (archive->flags & FS_ARCHIVE_SUSPENDED) {
         active = 1;
     }
-    if (!active && !(ctx->flags & 0x10)) {
-        ctx->flags |= 0x10;
+    if (!active && !(archive->flags & FS_ARCHIVE_RUNNING)) {
+        archive->flags |= FS_ARCHIVE_RUNNING;
         OS_RestoreIrq(irq);
-        if (ctx->modeBits & 0x200) {
-            FsArchiveProc *proc = ctx->procHandler;
-            proc(self, FS_COMMAND_BEGIN);
+        if (archive->modeBits & (1 << FS_COMMAND_BEGIN)) {
+            FsArchiveProc *proc = archive->procHandler;
+            proc(file, FS_COMMAND_BEGIN);
         }
         irq = OS_DisableIrq();
-        self->flags |= 0x40;
-        active = (self->flags & 4) ? 1 : 0;
+        file->flags |= FS_FILE_TURN;
+        active = (file->flags & FS_FILE_SYNC) ? 1 : 0;
         if (!active) {
             OS_RestoreIrq(irq);
-            FSi_ExecuteAsyncCommand(self);
+            FSi_ExecuteAsyncCommand(file);
             return 1;
         }
         OS_RestoreIrq(irq);
     } else {
-        active = (self->flags & 4) ? 1 : 0;
+        active = (file->flags & FS_FILE_SYNC) ? 1 : 0;
         if (!active) {
             OS_RestoreIrq(irq);
             return 1;
         }
         do {
-            OS_SleepThread(&self->queue);
-        } while (!(self->flags & 0x40));
+            OS_SleepThread(&file->queue);
+        } while (!(file->flags & FS_FILE_TURN));
         OS_RestoreIrq(irq);
     }
-    return FSi_ExecuteSyncCommand(self);
+    return FSi_ExecuteSyncCommand(file);
 }

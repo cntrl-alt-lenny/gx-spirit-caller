@@ -9,7 +9,7 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_request.h"
 
-/* Keep the byte offsets for deckCount to match the indexed loads. */
+/* Spelled out, as plain indexing gives other addressing than the original. */
 #define DECK_COUNT(p) (*(int *)((char *)gOv002_Duel_DeckCount + PLAYER_OFFSET(p)))
 
 /* Shows the top cards of the deck. Monsters go to the grave; the first other card goes to the hand

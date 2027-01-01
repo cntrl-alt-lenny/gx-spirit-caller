@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/ov002_card_copies.h"
 #include "game/ov002_position.h"
 #include "game/ov002_status.h"
@@ -57,12 +58,10 @@ static inline u32 pack(int x, int y) {
     return (mask & x) | ((mask << 16) & (y << 16));
 }
 
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
-
 typedef struct { Ov002Point p; Ov002StatusSprite sprite; } DialogSprite;
 
+/* Draws the open dialog: what its mode needs, the buttons, then the place and the fade of its
+ * layers. Until the fade reaches DIALOG_TEXT_FADE only the frame shows. */
 void Ov002_DrawDialog(Ov002Dialog *dialog) {
     DialogSprite coords;
     Ov002StatusSprite sprite;
@@ -217,11 +216,11 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
             dialog->showResultScroll = 1;
         }
         REG_DB_BG2OFS = (((dialog->scroll - 17) << 16) & 0x01ff0000) | 0x1ef;
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, DIALOG_FRAME_LAYER, 63, dialog->fade, 16 -
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, DIALOG_FRAME_LAYER, 63, dialog->fade, 16 -
                 dialog->fade);
     } else {
         REG_DB_BG2OFS = ((-y << 16) & 0x01ff0000);
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, DIALOG_LAYERS, 63, dialog->fade, 16 - dialog->fade);
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, DIALOG_LAYERS, 63, dialog->fade, 16 - dialog->fade);
     }
     if (dialog->mode == PROMPT_REMAINING_LEVEL) {
         REG_DB_BG3OFS = pack(((int)gSave.duelLayout % 2 ? 24 : 0) - 4, -y);

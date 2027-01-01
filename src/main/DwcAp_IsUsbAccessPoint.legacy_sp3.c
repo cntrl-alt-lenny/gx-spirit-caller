@@ -1,4 +1,4 @@
-/* DwcAp_IsUsbAccessPoint: return !memcmp(a0, gDwcApUsbAccessPointName, 8). legacy_sp3 tier (1.2/sp4). */
+/* Does this network name begin like that of the USB connector? */
 #include "game/dwc_service_data.h"
 #include "game/dwc_ap_scan.h"
 #include <runtime/string.h>

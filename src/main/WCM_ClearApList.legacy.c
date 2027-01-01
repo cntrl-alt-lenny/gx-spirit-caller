@@ -1,5 +1,4 @@
-/* WCM_ClearApList: with interrupts off, clear the table at gWcmWork +
- * 0x2270 (size at +0x2274) when present. */
+/* Forgets all access points found. */
 #include "game/wireless_scan.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>

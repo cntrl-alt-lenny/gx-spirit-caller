@@ -12,22 +12,15 @@
 #define SC_MODES(first, second) (((first) << 4) | (second))
 #define SC_ENCODE(op, mode, arg) (((u32)(op) << 24) | ((u32)(u8)(mode) << 16) | (u16)(arg))
 
-enum {
-    SC_ADD, SC_SUBTRACT, SC_MULTIPLY, SC_DIVIDE, SC_REMAINDER, SC_AND, SC_OR,
-    SC_XOR, SC_RANDOM, SC_ABS, SC_DIGITS, SC_COS, SC_SIN
-};
-
 /* ScriptObject_Compare succeeds if any selected test succeeds. */
 enum {
     SC_EQ = 1, SC_NE = 2, SC_GT = 4, SC_GE = SC_GT | SC_EQ, SC_LT = 8,
     SC_LE = SC_LT | SC_EQ, SC_BITS_SET = 16, SC_BITS_CLEAR = 32
 };
 
-enum { SC_BRANCH_JUMP, SC_BRANCH_CALL, SC_BRANCH_REPLACE };
-enum { SC_CLOSE, SC_PAUSE, SC_START };
-
 /* ScriptObject_RunCommand. Arithmetic and comparisons read a signed right operand.
- * Script_UpdateAll checks saved events with the same comparison. */
+ * Script_UpdateAll checks saved events with the same comparison. script_state.h has the
+ * operations, branch actions and requests. */
 #define SC_CALL(target) 0x10000000U, SC_ADDRESS(target)
 #define SC_RETURN 0x11000000U
 #define SC_SKIP 0x12000000U
@@ -51,8 +44,8 @@ enum { SC_CLOSE, SC_PAUSE, SC_START };
 #define SC_REQUEST(mode, request) SC_ENCODE(0xff, mode, request)
 
 /* Script_RunMotionCommand reads a signed duration directly. The high nibble selects
- * the source of all three signed coordinates. The low nibble controls playback. */
-enum { SC_BLOCK, SC_ASYNC, SC_CANCEL };
+ * the source of all three signed coordinates. The low nibble controls playback: SC_BLOCK,
+ * SC_ASYNC or SC_CANCEL (script_objects.h). */
 #define SC_VECTOR(op, mode, arg, x, y, z) SC_ENCODE(op, mode, arg), SC_PAIR(x, y), (u16)(z)
 #define SC_MOTION(op, mode, playback, frames, x, y, z) \
     SC_VECTOR(op, SC_MODES(mode, playback), frames, x, y, z)

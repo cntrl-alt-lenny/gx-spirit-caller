@@ -1,7 +1,7 @@
 #include <nitro/gx.h>
+#include "game/hw_registers.h"
 #include "game/vram_banks.h"
 
-#define REG_DISP3DCNT (*(volatile u16 *)0x04000060)
 #define DISP3DCNT_TEXTURE 0x0001
 /* Two flags that writing 1 clears, so they are written as 0. */
 #define DISP3DCNT_ERROR_FLAGS 0x3000

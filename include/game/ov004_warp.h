@@ -1,16 +1,15 @@
 #ifndef OV004_WARP_H
 #define OV004_WARP_H
 
+/* NEC's WARPSTAR client (one-button wireless set-up), the second Thumb client of
+ * overlay 004: waits for an access point to open its "******" network, joins it,
+ * talks to it over UDP and collects the wireless settings. MD5 makes the session
+ * key, AES key wrap protects the messages. */
+
 #include "game/ov004_wifi_scene.h"
 #include "game/gs_sockets.h"
 #include "game/socket_start.h"
 #include <runtime/string.h>
-
-/* NEC's WARPSTAR client (one-button wireless set-up), the second Thumb client of
- * overlay 004: waits for an access point to open its "******" network, joins it,
- * talks to it over UDP port 0xe601 and collects the wireless settings. MD5 makes
- * the session key, AES key wrap protects the messages. */
-
 #include "ov004_sdk.h"
 
 /* The numbers on the network are big-endian. */
@@ -60,6 +59,21 @@ typedef struct {
     WarpTag tag;
 } WarpFirstKey;
 
+#define WARP_PORT 0xe601
+
+/* WarpPacket.type, in the order of the exchange. */
+enum {
+    WARP_PACKET_FIRST = 1,      /* the access point's first message */
+    WARP_PACKET_FIRST_ANSWER,
+    WARP_PACKET_PEER_KEY,       /* its half of the session key */
+    WARP_PACKET_OWN_KEY,        /* ours */
+    WARP_PACKET_SETTINGS,
+    WARP_PACKET_CONFIRM
+};
+
+/* WarpItem.type: the items of the later packets. */
+enum { WARP_ITEM_PEER_KEY = 0x101, WARP_ITEM_OWN_KEY, WARP_ITEM_HAS_NAME = 0x301 };
+
 /* One item of a message; the next one starts at a multiple of 8. */
 typedef struct {
     u16 type;
@@ -105,7 +119,7 @@ typedef struct {
 
 /* A packet: the message, open or wrapped, then the sum of all bytes. */
 typedef struct {
-    u16 type;
+    u16 type;           /* WARP_PACKET_... */
     u16 length;
     u8 pad4[2];
     u8 message[0x800 - 6]; /* Ov004_RunWarpSetup receives up to 0x800 bytes including the header. */
@@ -127,7 +141,7 @@ extern void *(*gOv004_WarpMallocFunc)(int size);
 extern void (*gOv004_WarpFreeFunc)(void *p);
 extern void (*gOv004_WarpReportFunc)(WarpStatus *status);
 extern WarpSettings gOv004_WarpSettings;
-extern int gOv004_WarpStep;                     /* the step */
+extern int gOv004_WarpStep;                     /* WARP_STEP_... */
 extern int gOv004_WarpResult;                     /* the result */
 extern u32 gOv004_WarpDeadline;                     /* the deadline in milliseconds, -1 for none */
 extern int gOv004_WarpStopping;                     /* to be stopped */
@@ -238,9 +252,7 @@ extern void Ov004_ClearWarpMessages(void);
 extern void Ov004_WarpSocketFree(int name, void *p, int size);
 extern void *Ov004_WarpSocketAlloc(int name, int size);
 
-/* How far the driver has come: 1 initialised, 3 idle, 5 scanning, 7 joined; 2, 4,
- * 6 and 8 while an answer is awaited. */
-extern int gOv004_WarpDriverState;
+extern int gOv004_WarpDriverState;                  /* DRIVER_... */
 extern WcmConfig *gOv004_WarpWcmConfig;
 extern void *gOv004_WarpJoinKey; /* the key to join with, the start of the memory */
 extern u8 *gOv004_WarpWcmWork;                     /* the wireless manager's work */
@@ -267,17 +279,8 @@ extern int Runtime_GetStringLength(const char *s);                              
 
 /* The sockets. */
 extern unsigned int SOCL_GetHostID(void);                                         /* our address */
-/* SOC_U32to4U8  as four bytes */
-/* SOC_CloseSocket  closes */
 struct SocketAddress;
 extern int SOC_RecvFrom(int sock, void *buf, int size, int flags,
                         struct SocketAddress *from);       /* receives */
-struct SocketAddress;
-/* SOC_BindSocket  binds */
-/* SOC_OpenSocket  opens */
-struct SocketAddress;
-/* SOC_CleanUpSockets  ends */
-struct DwcApSocketSettings;
-/* SOC_Startup  starts */
 
 #endif

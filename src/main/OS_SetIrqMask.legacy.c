@@ -1,6 +1,8 @@
+#include "game/hw_registers.h"
+
 unsigned int OS_SetIrqMask(unsigned int value) {
-    volatile unsigned short *ime = (volatile unsigned short *)0x04000208;
-    volatile unsigned int *ie = (volatile unsigned int *)0x04000210;
+    volatile unsigned short *ime = &REG_IME;
+    volatile unsigned int *ie = &REG_IE;
     unsigned short saved_ime = *ime;
     unsigned int old_ie;
     *ime = 0;

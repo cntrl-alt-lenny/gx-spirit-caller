@@ -5,39 +5,43 @@
 
 typedef long long s64;
 
-void NNSi_G3dSendJointSRTSi3d(G3dJointResult *p) {
-    int v[3];
-    int special = 0;
-    int mask = p->flags & 0x18;
+/* Sends the transform of a joint whose scale goes on to its children: takes the parent's scale off,
+ * moves and turns, and puts it on again. Parts that change nothing are left out. */
+void NNSi_G3dSendJointSRTSi3d(G3dJointResult *joint) {
+    int translation[3];
+    int sendsTranslation = 0;
+    int parentScaleIsOne =
+        joint->flags & (G3D_JOINT_SCALE_FACTOR_ONE | G3D_JOINT_INVERSE_PARENT_SCALE_ONE);
 
-    if (mask == 0) {
-        NNS_G3dGeBufferOP_N(0x1b, p->inverseParentScale, 3);
+    if (parentScaleIsOne == 0) {
+        NNS_G3dGeBufferOP_N(0x1b, joint->inverseParentScale, 3);
     }
-    if (!(p->flags & 4)) {
-        if (mask != 0) {
-            special = 1;
+    if (!(joint->flags & G3D_JOINT_TRANS_ZERO)) {
+        if (parentScaleIsOne != 0) {
+            sendsTranslation = 1;
         } else {
-            v[0] = (int)(((s64)p->translation[0] * p->scaleFactor[0]) >> 12);
-            v[1] = (int)(((s64)p->translation[1] * p->scaleFactor[1]) >> 12);
-            v[2] = (int)(((s64)p->translation[2] * p->scaleFactor[2]) >> 12);
-            NNS_G3dGeBufferOP_N(0x1c, v, 3);
+            translation[0] = (int)(((s64)joint->translation[0] * joint->scaleFactor[0]) >> 12);
+            translation[1] = (int)(((s64)joint->translation[1] * joint->scaleFactor[1]) >> 12);
+            translation[2] = (int)(((s64)joint->translation[2] * joint->scaleFactor[2]) >> 12);
+            NNS_G3dGeBufferOP_N(0x1c, translation, 3);
         }
     }
-    if (!(p->flags & 2)) {
-        if (special) {
-            NNS_G3dGeBufferOP_N(0x19, p->rotation, 0xc);
+    if (!(joint->flags & G3D_JOINT_ROT_ZERO)) {
+        if (sendsTranslation) {
+            /* Rotation and translation together. */
+            NNS_G3dGeBufferOP_N(0x19, joint->rotation, 0xc);
         } else {
-            NNS_G3dGeBufferOP_N(0x1a, p->rotation, 9);
+            NNS_G3dGeBufferOP_N(0x1a, joint->rotation, 9);
         }
     } else {
-        if (special) {
-            NNS_G3dGeBufferOP_N(0x1c, p->translation, 3);
+        if (sendsTranslation) {
+            NNS_G3dGeBufferOP_N(0x1c, joint->translation, 3);
         }
     }
-    if (mask == 0) {
-        NNS_G3dGeBufferOP_N(0x1b, p->scaleFactor, 3);
+    if (parentScaleIsOne == 0) {
+        NNS_G3dGeBufferOP_N(0x1b, joint->scaleFactor, 3);
     }
-    if (!(p->flags & 1)) {
-        NNS_G3dGeBufferOP_N(0x1b, p->scale, 3);
+    if (!(joint->flags & G3D_JOINT_SCALE_ONE)) {
+        NNS_G3dGeBufferOP_N(0x1b, joint->scale, 3);
     }
 }

@@ -143,7 +143,6 @@ extern SceneStep gOv012_RoomSteps[];
 typedef struct {
     u8 animation, frame;
 } ButtonAnimation;
-#define BUTTONS 1
 extern const ButtonAnimation gOv012_ButtonAnimations[6];    /* only the first is known to be used */
 extern const u16 gOv012_ButtonPositions[BUTTONS][2];
 extern int (*const gOv012_ButtonCallbacks[BUTTONS])(Ov000Button *button);
@@ -165,7 +164,7 @@ typedef struct {
 } ButtonSizes;                      /* 0x24 bytes */
 extern const ButtonSizes gOv012_ButtonSizes;
 typedef struct {
-    u8 next[OBJECTS][4];            /* up, down, right, left */
+    u8 next[OBJECTS][4];            /* NEXT_... */
 } NextObjects;
 extern const NextObjects gOv012_NextObjects;
 typedef struct {
@@ -241,13 +240,10 @@ extern void Ov012_ReadInput(void);
 extern void Ov012_DrawMenuIcons(void);
 extern void Ov012_PlaceMenuIcons(int size, int menu);
 
-/* SysWork_GetTime  the time of the day, up to 255 */
-#define TIME_END_OF_DAY 255
 extern int SysWork_CanSleep(void);                 /* the player can go to sleep */
 extern int Mail_TakeNew(void);                 /* new mail that was not announced yet */
 extern int Mail_HasUnread(void);                 /* mail that was not read */
 struct GraphicsFile;
-/* GraphicsFile_GetBackgroundTiles  the tiles of a background file */
 
 #include "scene.h"
 

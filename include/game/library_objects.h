@@ -54,6 +54,7 @@ typedef struct FndHeapHead {
 #define FND_EXPHEAP_SIGNATURE 0x45585048u /* 'EXPH' */
 #define FND_FRMHEAP_SIGNATURE 0x46524d48u /* 'FRMH' */
 #define FND_MBLOCK_FREE 0x4652            /* 'FR' */
+#define FND_MBLOCK_USED 0x5544            /* 'UD' */
 
 /* The header in front of each block of an exp heap. */
 typedef struct FndMBlock {
@@ -409,6 +410,8 @@ typedef void (*G3dSbcCallback)(G3dRenderState *state);
 
 #define G3D_OBJ_RECORD 0x01       /* becomes G3D_STATE_RECORD */
 #define G3D_OBJ_NO_GE_COMMANDS 0x02
+#define G3D_OBJ_SKIP_DRAWING 0x04   /* becomes G3D_STATE_SKIP_DRAWING */
+#define G3D_OBJ_SKIP_TRANSFORM 0x08 /* becomes G3D_STATE_SKIP_TRANSFORM */
 #define G3D_OBJ_HINTS_OLD 0x10    /* the three hint fields have to be made again */
 
 #define G3D_JOINT_SCALE_ONE 0x01
@@ -480,11 +483,15 @@ typedef struct G3dRenderObj {
 
 #define G3D_STATE_VISIBLE 0x001      /* the node being drawn shows (guess) */
 #define G3D_STATE_TRANSPARENT 0x002  /* the material has alpha 0 */
+#define G3D_STATE_VISIBILITY_SET 0x004 /* visibilityNode is set */
 #define G3D_STATE_MATERIAL_SET 0x008
+#define G3D_STATE_NODE_SET 0x010     /* node is set */
+#define G3D_STATE_END 0x020          /* the last command has run */
 #define G3D_STATE_SKIP 0x040         /* set by a callback to skip the step that follows */
 #define G3D_STATE_RECORD 0x080
 #define G3D_STATE_NO_GE_COMMANDS 0x100
 #define G3D_STATE_SKIP_DRAWING 0x200 /* most drawing commands only step over their arguments */
+#define G3D_STATE_SKIP_TRANSFORM 0x400 /* node transforms are not worked out, only loaded again */
 
 /* Commands of a model's list, as far as they index the callbacks. */
 #define G3D_SBC_NOP 0
@@ -493,6 +500,7 @@ typedef struct G3dRenderObj {
 #define G3D_SBC_MTX 3
 #define G3D_SBC_MAT 4
 #define G3D_SBC_SHP 5
+#define G3D_SBC_NODE_TRANSFORM 6 /* G3d_RunNodeTransformCommand */
 #define G3D_SBC_BB 7
 #define G3D_SBC_BBY 8
 #define G3D_SBC_CALLDL 10

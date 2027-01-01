@@ -1,4 +1,5 @@
 #include "game/display_load.h"
+#include "game/hw_registers.h"
 #include "game/model_commands.h"
 #include "game/node_mix_cache.h"
 #include <nitro/g3.h>
@@ -20,10 +21,6 @@ typedef struct {
     Mtx33 invNrm;
 } EnvelopeMtx;
 extern int G3X_GetVectorMtx(int *out);
-#define REG_MTX_MODE (*(volatile u32 *)0x04000440)
-#define REG_MTX_STORE (*(volatile u32 *)0x0400044c)
-#define REG_MTX_RESTORE (*(volatile u32 *)0x04000450)
-#define REG_MTX_IDENTITY (*(volatile u32 *)0x04000454)
 
 static inline int isBitSet(const u32 *bits, u32 n) {
     return bits[n >> 5] & (1 << (n & 31));

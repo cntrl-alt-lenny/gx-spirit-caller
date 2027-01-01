@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/card_tests.h"
 
 int Card_IsResponseTargetFor12DA(int x) {

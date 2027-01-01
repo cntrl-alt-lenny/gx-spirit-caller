@@ -2,6 +2,8 @@
 
 #include "game/spirit_tables.h"
 
+/* The effect of spirit `id` (counted from 0) at its level. Only the spirit that is with the
+ * player has one; the others give 0, or a factor of 1.0 (0x1000) for spirits 5 and 6. */
 int Spirit_GetEffect(int id) {
     int active;
     int level;
@@ -23,12 +25,11 @@ int Spirit_GetEffect(int id) {
             return 0x1000;
         }
     }
-
     switch (id) {
     case 4: {
-        SpiritEffects duelChances = gSpiritDuelChances;
+        SpiritEffects effects = gSpiritDuelChances;
 
-        return duelChances.values[level];
+        return effects.values[level];
     }
     case 5:
     case 6: {
@@ -37,25 +38,25 @@ int Spirit_GetEffect(int id) {
         return factors.byLevel[level];
     }
     case 8: {
-        SpiritEffects table = gSpiritRecipeChances;
+        SpiritEffects effects = gSpiritRecipeChances;
 
-        return table.values[level];
+        return effects.values[level];
     }
     case 10: {
-        SpiritEffects cardGiftBonuses = gSpiritCardGiftBonuses;
+        SpiritEffects effects = gSpiritCardGiftBonuses;
 
-        return cardGiftBonuses.values[level];
+        return effects.values[level];
     }
     case 14:
     case 15: {
-        SpiritEffects table = gSpiritClosetItemChances;
+        SpiritEffects effects = gSpiritClosetItemChances;
 
-        return table.values[level];
+        return effects.values[level];
     }
     case 11: {
-        SpiritEffects placeRevealBonuses = gSpiritPlaceRevealBonuses;
+        SpiritEffects effects = gSpiritPlaceRevealBonuses;
 
-        return placeRevealBonuses.values[level];
+        return effects.values[level];
     }
     }
     return 0;

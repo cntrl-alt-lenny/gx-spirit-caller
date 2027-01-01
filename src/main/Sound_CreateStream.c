@@ -7,9 +7,9 @@
 
 #include "game/sound.h"
 
-int Sound_CreateStream(SoundStreamPlayer **owner, int index, int id, int position) {
+int Sound_CreateStream(SoundStreamPlayer **owner, int playerNo, int id, int position) {
     SoundStreamPlayer *player;
-    SoundDef *entry = &gSoundDefs[(unsigned short)id];
+    SoundDef *def = &gSoundDefs[(unsigned short)id];
     int channelCount;
     void *buffer;
     int size;
@@ -17,7 +17,7 @@ int Sound_CreateStream(SoundStreamPlayer **owner, int index, int id, int positio
     gSoundLoaderMutexWanted = 1;
     OS_LockMutex(&gSoundLoaderMutex);
     OS_LockMutex(&gSoundStreamMutex);
-    player = &gSoundStreamPlayers[index];
+    player = &gSoundStreamPlayers[playerNo];
     player->header = 0;
     player->cursors = 0;
     player->waveBuffer = 0;
@@ -25,14 +25,16 @@ int Sound_CreateStream(SoundStreamPlayer **owner, int index, int id, int positio
     player->extraBuffer = 0;
     player->isReady = 0;
     player->hwChannel[0] = player->hwChannel[1] = 0xff;
-    player->strmNo = entry->arcNo;
+    player->strmNo = def->number;
     player->pos = position;
     channelCount = 1;
-    if (entry->attr & 0x40) {
+    if (def->flags & SOUND_DEF_STEREO) {
         channelCount = 2;
     }
     player->channelCount = channelCount;
 
+    /* The state, then for each channel 0x800 bytes of wave buffer, 0x1000 of ring buffer and, for
+     * ADPCM, 0x400 of blocks; each of the three buffers has 0x20 bytes more. */
     buffer = Sound_AllocateArchiveBlock(gSoundArchiveHeap, 0xe0, -32);
     if (!buffer) {
         goto freeStreamBlocks;
@@ -56,7 +58,7 @@ int Sound_CreateStream(SoundStreamPlayer **owner, int index, int id, int positio
     player->ringBuffer = buffer;
     DC_FlushRange(buffer, size);
 
-    if (entry->attr & 0x20) {
+    if (def->flags & SOUND_DEF_ADPCM) {
         size = (channelCount << 10) + 0x20;
         buffer = Sound_AllocateArchiveBlock(gSoundArchiveHeap, size, -32);
         if (!buffer) {

@@ -20,7 +20,9 @@ typedef struct {
     unsigned short scale, pad0e;
 } CategoryVolume;
 
-extern CategoryVolume gSoundCategoryVolumes[3];
+enum { SOUND_CATEGORY_COUNT = 3 };
+
+extern CategoryVolume gSoundCategoryVolumes[SOUND_CATEGORY_COUNT];
 extern void Sound_InitTrackFade(SoundShortRamp *fade, int value);
 
 #endif

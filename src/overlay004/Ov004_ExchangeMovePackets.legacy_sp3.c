@@ -15,7 +15,7 @@ void Ov004_ExchangeMovePackets(u16 command, u16 block, const void *data) {
         gOv004_MoveWork->sendPacket->data[0] = gOv004_MoveWork->id;
     }
 
-    if (Ov004_GetWhState() != 5) {
+    if (Ov004_GetWhState() != RADIO_PACKETS) {
         return;
     }
 
@@ -29,7 +29,7 @@ void Ov004_ExchangeMovePackets(u16 command, u16 block, const void *data) {
     } else {
         gOv004_MoveWork->retries = 0;
         if (Ov004_GetWhConnectedMask() != 3) {
-            gOv004_MoveWork->state = 0x1b;
+            gOv004_MoveWork->state = MOVE_LINK_FAIL;
             return;
         }
     }

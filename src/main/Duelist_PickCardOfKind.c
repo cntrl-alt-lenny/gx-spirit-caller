@@ -3,12 +3,8 @@
 #include "game/system_calls.h"
 #include "game/card_tables.h"
 
-/* If the chosen list is empty, try the next kind. A negative one ends the list. */
-typedef unsigned long long u64;
-struct SavedSystem;
-
 static inline unsigned int randomIndex(SceneRandom *rng, unsigned int limit) {
-    u64 state = rng->multiplier * rng->seed + rng->increment;
+    unsigned long long state = rng->multiplier * rng->seed + rng->increment;
 
     rng->seed = state;
     if (limit == 0) {
@@ -17,6 +13,8 @@ static inline unsigned int randomIndex(SceneRandom *rng, unsigned int limit) {
     return (unsigned int)(((state >> 32) * limit) >> 32);
 }
 
+/* A card from gift list `kind` (0 to 2) of the duelist's person. An empty list passes on to the
+ * next kind. -1 ends a list. */
 int Duelist_PickCardOfKind(int duelist, int kind) {
     unsigned int count;
     const short *list;

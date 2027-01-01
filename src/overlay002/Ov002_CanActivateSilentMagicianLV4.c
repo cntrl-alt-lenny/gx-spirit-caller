@@ -9,7 +9,7 @@ int Ov002_CanActivateSilentMagicianLV4(Ov002Effect *a, Ov002Effect *b) {
     if (a->copy != e[a->slot].card.index * 2 + e[a->slot].card.player) {
         return 0;
     }
-    if (a->event == 0x19) {
+    if (a->event == EVENT_CARD_DRAWN) {
         return Ov002_GetSlotSpellCounterCount(a->player, a->slot) < 5;
     }
     if (Ov002_SlotHasCurrentTurnEffect(a->player, a->slot, 0x181a) == 0) {

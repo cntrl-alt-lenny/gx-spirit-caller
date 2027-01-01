@@ -9,8 +9,6 @@
 #include "game/ov002_status.h"
 #include "game/ov002_turn.h"
 
-#define PLANES_AND_BACKDROP 0x3f
-
 extern int Puzzle_GetFile(int puzzle);
 
 /* Sets up everything the duel shows, then the duel itself: a puzzle, an extra game of a match

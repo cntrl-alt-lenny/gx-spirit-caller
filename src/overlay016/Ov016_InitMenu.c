@@ -1,6 +1,5 @@
 #include "game/ov016_core.h"
 
-
 /* Loads what all pages share: the backgrounds, and the map for the title on the upper screen. Then
  * comes the first page; the screens stay black until Ov016_UpdateMenu fades them in. */
 int Ov016_InitMenu(FriendMenu *menu) {
@@ -43,8 +42,8 @@ int Ov016_InitMenu(FriendMenu *menu) {
     GraphicsLoad_Run(&load);
     Memory_Free(load.file);
 
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG3 | PLANE_OBJ);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG3 | PLANE_OBJ);
     Ov016_LoadMenuPage(menu);

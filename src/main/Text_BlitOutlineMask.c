@@ -1,5 +1,5 @@
 #include "game/glyph_tiles.h"
-typedef unsigned int u32;
+#include "game/types.h"
 
 static inline u32 readword(u32 src) {
     u32 a = (u32)src;

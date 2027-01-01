@@ -4,7 +4,7 @@
  * the registers without volatile. */
 void Ov000_StopBrightnessEffect(int screen) {
     switch (screen) {
-    case 0: {
+    case SCREEN_MAIN: {
         u16 *reg = (u16 *)&REG_BLDCNT;
 
         if ((u32)(((*reg & BLDCNT_EFFECT) >> 6) - 2) <= 1) {
@@ -12,7 +12,7 @@ void Ov000_StopBrightnessEffect(int screen) {
         }
         break;
     }
-    case 1: {
+    case SCREEN_SUB: {
         u16 *reg = (u16 *)&REG_DB_BLDCNT;
 
         if ((u32)(((*reg & BLDCNT_EFFECT) >> 6) - 2) <= 1) {

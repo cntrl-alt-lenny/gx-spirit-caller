@@ -2,15 +2,7 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_slot_effects.h"
 
-/* Ov002_CanActivateDiceReRoll: helper(bit0, 11, f0, 2) == 0.
- *
- *     push {r3, lr}; ldrh r3; ldrh r2 (f0); mov r1, #11
- *     lsl/lsr → bit0; mov r3, #2; bl helper(bit0, 11, f0, 2)
- *     cmp #0; moveq #1; movne #0; pop
- *
- * Brief 228 leftover — V8-extended (4-arg with 2 literals).
- */
-
-int Ov002_CanActivateDiceReRoll(Ov002Effect *self) {
-    return Ov002_SlotHasEffectKind(self->player, PLAYER_EFFECTS, self->id, 2) == 0;
+/* Not while this card's effect of kind 2 is already on the player. */
+int Ov002_CanActivateDiceReRoll(Ov002Effect *effect) {
+    return Ov002_SlotHasEffectKind(effect->player, PLAYER_EFFECTS, effect->id, 2) == 0;
 }

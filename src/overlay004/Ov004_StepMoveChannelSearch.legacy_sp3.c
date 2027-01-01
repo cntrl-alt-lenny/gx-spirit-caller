@@ -1,23 +1,24 @@
 #include "ov004_wifi.h"
 
+/* Measures the channels as soon as the radio is idle, and takes a quiet one. */
 void Ov004_StepMoveChannelSearch(void) {
     switch (Ov004_GetWhState()) {
-    case 1:
+    case RADIO_IDLE:
         Ov004_StartWhChannelSearch();
         break;
-    case 7:
+    case RADIO_MEASURED:
         gOv004_MoveWork->channel = Ov004_ChooseWhQuietChannel();
         gOv004_MoveWork->attempts = 0;
-        gOv004_MoveWork->state = 3;
+        gOv004_MoveWork->state = MOVE_LINK_OFFER;
         break;
-    case 0:
+    case RADIO_STOPPED:
         gOv004_MoveWork->attempts = 0;
-        gOv004_MoveWork->state = 3;
+        gOv004_MoveWork->state = MOVE_LINK_OFFER;
         break;
-    case 9:
+    case RADIO_FAILED:
         Ov004_ResetWh();
         break;
-    case 3:
+    case RADIO_WAITING:
         break;
     default:
         OS_HaltForever();

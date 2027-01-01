@@ -196,13 +196,7 @@ typedef struct DwcApSocketSettings {
 extern const DwcApSocketSettings gDwcApSocketSettingsDefaults;
 
 /* ---- Errors, for Dwc_SetError with a detail number ---- */
-enum {
-    DWC_ERROR_LOGIN = 2,            /* (guess) */
-    DWC_ERROR_NETWORK = 6,          /* (guess) */
-    DWC_ERROR_FATAL = 9,            /* no later error replaces it */
-    DWC_ERROR_NOT_HOSTING = 11,     /* the friend to join is not waiting for players */
-    DWC_ERROR_HOST_FULL = 13
-};
+#include "game/dwc_errors.h"
 
 /* ---- Records of players ---- */
 

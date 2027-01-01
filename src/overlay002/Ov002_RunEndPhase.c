@@ -15,10 +15,15 @@
 
 extern int Card_GetSlotCounterLimit(int id);
 
+/* Runs the End Phase, one step of DUEL.stepState per call. Returns 1 when it is over.
+ * 0-2: enter the phase, the End Phase event and its chains. 3: the turn player's own counters and
+ * upkeep. 4: turn counters of the other side. 5: Ekibyo Drakmord. 6: Steel Scorpion.
+ * 11: the card handlers. 12: handlers that start over after each action.
+ * 20: the last handlers, which also run in a skipped turn. */
 int Ov002_RunEndPhase(void) {
     int player = DUEL.turnPlayer;
     int side;
-    int skipTurn = (SLOT(player, PLAYER_EFFECTS).flags >> 24) & 1;
+    int skipTurn = (SLOT(player, PLAYER_EFFECTS).flags >> PLAYER_TURN_SKIPPED_BIT) & 1;
     char prompt[256];
 
     if (DUEL.stepState != 0 && Ov002_CheckLastTurnLoneSide(player) == 0) {
@@ -57,7 +62,7 @@ int Ov002_RunEndPhase(void) {
                 switch (id) {
                 case COCOON_OF_EVOLUTION:
                     if (DUEL.scanIndex >= FIRST_BACK_ROW &&
-                            !((SLOT(player, slot).flags >> 6) & 1) &&
+                            !((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) &&
                             Ov002_CanIncreaseSlotCounter(player, slot) != 0) {
                         Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         DUEL.scanIndex++;
@@ -100,7 +105,7 @@ int Ov002_RunEndPhase(void) {
                     break;
                 case 0x1a9c:
                     if (DUEL.scanIndex >= FIRST_BACK_ROW &&
-                            !((SLOT(player, slot).flags >> 6) & 1)) {
+                            !((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                         int target = Ov002_GetEquippedSlot(player, slot);
                         if (target != NO_LINK) {
                             if (Ov002_CountCounters1A90(target & 0xff, (target >> 8) & 0xff) != 0 &&
@@ -156,7 +161,8 @@ int Ov002_RunEndPhase(void) {
                     targetSlot = (unsigned char)(target >> 8);
                     if (targetPlayer == player) {
                         Ov002_QueueIncrementOrResetSlotCounter(other, slot, 1);
-                        if (!skipTurn && !((SLOT(other, slot).flags >> 6) & 1) &&
+                        if (!skipTurn &&
+                                !((SLOT(other, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) &&
                                 Ov002_GetSlotCounterBelowLimit(other, slot) + 1 == 2) {
                             int result = 0;
                             Ov002_QueueCardActivation(other, slot, COPY(SLOT(other, slot).card));
@@ -210,7 +216,7 @@ int Ov002_RunEndPhase(void) {
         DUEL.scanIndex = 0;
     case 11:
         /* Resume this table at the handler that yielded. */
-        while (DUEL.phaseSubstep < 42) {
+        while (DUEL.phaseSubstep < END_PHASE_STEPS) {
             if (gOv002_EndPhaseSteps[DUEL.phaseSubstep](player) == 0) {
                 return 0;
             }
@@ -226,7 +232,7 @@ int Ov002_RunEndPhase(void) {
         {
             u32 handler;
             DUEL.scanIndex = 0;
-            for (handler = 0; handler < 35; handler++) {
+            for (handler = 0; handler < END_PHASE_REPEATED_HANDLERS; handler++) {
                 if (gOv002_EndPhaseRepeatedHandlers[handler](player) == 0) {
                     return 0;
                 }
@@ -238,7 +244,7 @@ int Ov002_RunEndPhase(void) {
         DUEL.scanIndex = 0;
         return 0;
     case 20:
-        while (DUEL.phaseSubstep < 5) {
+        while (DUEL.phaseSubstep < END_PHASE_STEP20_HANDLERS) {
             if (gOv002_EndPhaseStep20Handlers[DUEL.phaseSubstep](player) == 0) {
                 return 0;
             }

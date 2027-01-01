@@ -51,9 +51,9 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
     model->rot.x = 0;
     model->rot.y = 0;
     model->rot.z = 0;
-    model->scale.x = 0x1000;
-    model->scale.y = 0x1000;
-    model->scale.z = 0x1000;
+    model->scale.x = SCALE_ONE;
+    model->scale.y = SCALE_ONE;
+    model->scale.z = SCALE_ONE;
     model->alpha.x = 31 << 4;
     model->alpha.y = 0;
     model->alpha.z = 0;
@@ -88,7 +88,6 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
     gObject3dState_TextureSkipMask = model->textureSkipMask;
     gModelPaletteSkipMask = model->paletteSkipMask;
     sprintf(path, gModelPathFormat, data->model);
-    /* A cast unlike the later ones: otherwise the address of path is kept in a register. */
     model->resources.modelFile = Archive_GetFileAddress(path);
     resource = Object3d_CreateModel(model->resources.modelFile);
     if (data->textureAnimation) {
@@ -104,8 +103,8 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
         }
         model->resources.object->textureStates =
             Object3d_AllocTextureStates(textureTracks->count);
-        Object3d_SetTextureFrameMode(model->resources.object, 0, 0, 1);
-        Object3d_SetTextureFrameMode(model->resources.object, 1, 0, 1);
+        Object3d_SetTextureFrameMode(model->resources.object, ANIMATION_REWIND, 0, 1);
+        Object3d_SetTextureFrameMode(model->resources.object, ANIMATION_PLAY, 0, 1);
     } else if (parent >= 0) {
         model->resources.object = Object3d_CreateChild(resource,
             Script_GetModelObject(Script_FindObject(Script_GetCurrent(), OBJECT_3D, parent)));
@@ -116,11 +115,10 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
     if (data->nodeAnimation) {
         sprintf(path, gModelPathFormat, data->nodeAnimation);
         model->resources.object->nodeAnimation =
-            Object3d_CreateNodeAnimation(
-                Archive_GetFileAddress(path));
+            Object3d_CreateNodeAnimation(Archive_GetFileAddress(path));
         model->resources.animations |= ANIMATE_NODES;
-        Object3d_SetNodeAnimationMode(model->resources.object, 0, 0, 1);
-        Object3d_SetNodeAnimationMode(model->resources.object, 1, 0, 1);
+        Object3d_SetNodeAnimationMode(model->resources.object, ANIMATION_REWIND, 0, 1);
+        Object3d_SetNodeAnimationMode(model->resources.object, ANIMATION_PLAY, 0, 1);
     }
     if (data->colourAnimation) {
         ColourTracks *tracks;
@@ -130,20 +128,19 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
         model->resources.object->colourTracks = tracks;
         model->resources.object->colourStates = Object3d_AllocColourStates(tracks->count);
         model->resources.animations |= ANIMATE_COLOURS;
-        Object3d_SetColourAnimationMode(model->resources.object, 0, 0, 1);
-        Object3d_SetColourAnimationMode(model->resources.object, 1, 0, 1);
+        Object3d_SetColourAnimationMode(model->resources.object, ANIMATION_REWIND, 0, 1);
+        Object3d_SetColourAnimationMode(model->resources.object, ANIMATION_PLAY, 0, 1);
     }
     if (data->matrixAnimation) {
         MatrixTracks *tracks;
 
         sprintf(path, gModelPathFormat, data->matrixAnimation);
-        tracks = Object3d_CreateMatrixTracks(
-            Archive_GetFileAddress(path));
+        tracks = Object3d_CreateMatrixTracks(Archive_GetFileAddress(path));
         model->resources.object->matrixTracks = tracks;
         model->resources.object->matrixStates = Object3d_AllocMatrixStates(tracks->count);
         model->resources.animations |= ANIMATE_MATRICES;
-        Object3d_SetMatrixAnimationMode(model->resources.object, 0, 0, 1);
-        Object3d_SetMatrixAnimationMode(model->resources.object, 1, 0, 1);
+        Object3d_SetMatrixAnimationMode(model->resources.object, ANIMATION_REWIND, 0, 1);
+        Object3d_SetMatrixAnimationMode(model->resources.object, ANIMATION_PLAY, 0, 1);
     }
     if (data->visibilityAnimation) {
         VisibilityTracks *tracks;
@@ -153,8 +150,8 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
         model->resources.object->visibilityTracks = tracks;
         model->resources.object->visibilityStates = Object3d_AllocVisibilityStates(tracks->count);
         model->resources.animations |= ANIMATE_VISIBILITY;
-        Object3d_SetVisibilityFrameMode(model->resources.object, 0, 0, 1);
-        Object3d_SetVisibilityFrameMode(model->resources.object, 1, 0, 1);
+        Object3d_SetVisibilityFrameMode(model->resources.object, ANIMATION_REWIND, 0, 1);
+        Object3d_SetVisibilityFrameMode(model->resources.object, ANIMATION_PLAY, 0, 1);
     }
     Archive_Unmount(&archive);
     return 1;

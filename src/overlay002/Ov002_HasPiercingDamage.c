@@ -1,4 +1,3 @@
-#include "game/ov002_decision_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_field.h"
 #include "game/ov002_attack.h"
@@ -10,7 +9,7 @@
 int Ov002_HasPiercingDamage(int player, int slot) {
     int id = Ov002_GetSlotCardIdBeforeAliases(player, slot);
     int trapImmune;
-    if (((SLOT(player, slot).flags >> 6) & 1) == 0) {
+    if (((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0) {
         switch (id) {
         case AIRKNIGHT_PARSHATH:
         case MAD_SWORD_BEAST:

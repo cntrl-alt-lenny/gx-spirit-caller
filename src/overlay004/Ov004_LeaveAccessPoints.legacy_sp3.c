@@ -31,7 +31,7 @@ void Ov004_LeaveAccessPoints(void) {
     Ov004_FreeFile(gOv004_AccessPoints->map);
     Ov004_FreeFile(gOv004_AccessPoints->litPalettes);
     Ov004_HideLayers(UI_TOP, UI_BG0);
-    Ov004_HideLayers(UI_BOTTOM, 0x1d);
+    Ov004_HideLayers(UI_BOTTOM, UI_SCREEN_LAYERS | UI_BG3);
     REG_BG0OFS = 0;
     REG_BG2OFS = 0;
 

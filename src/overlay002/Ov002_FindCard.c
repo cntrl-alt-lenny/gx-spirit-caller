@@ -10,6 +10,8 @@ static inline u32 location(u8 player, u8 zone, u16 j)
     return pos | ((u32)j << 16);
 }
 
+/* Where a copy is: player in bits 0-7, area 8-15, index from 16 on. A card saved by the battle has
+ * index 0xffff. Returns 0x1000 when the copy is nowhere. */
 u32 Ov002_FindCard(u32 copy) {
     Ov002CardWord *card;
     int p, j;

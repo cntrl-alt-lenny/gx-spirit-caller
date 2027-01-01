@@ -1,5 +1,5 @@
-/* CPSi_md5_calc: feed len bytes to a 64-byte block hash (MD5-style update):
- * bump the bit count, top up the pending block, run whole blocks, keep the rest. */
+/* Adds `len` bytes to an MD5 sum: fills the block that is begun, then takes whole blocks of 64
+ * bytes, and keeps the rest. */
 #include "game/cps.h"
 extern void CPSi_md5_block(u32 *ctx, void *block);
 

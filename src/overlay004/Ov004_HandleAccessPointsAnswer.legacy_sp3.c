@@ -11,16 +11,17 @@ void Ov004_HandleAccessPointsAnswer(void) {
         return;
     }
     switch (Ov004_GetBarResult()) {
-    case 0:
+    case UI_BAR_LEFT:
         Ov004_PlaySound(UI_SOUND_BACK);
         break;
-    case 1:
+    case UI_BAR_RIGHT:
         if (gOv004_AccessPointCursor == 4) {
             gOv004_AccessPoints->confirmed = 1;
             Ov004_PlaySound(UI_SOUND_DECIDE);
             Ov004_LightSearchAgainButton();
         } else {
-            index = gOv004_AccessPointCursor + FX_DivS32(gOv004_AccessPointScroll, 0x1c);
+            index = gOv004_AccessPointCursor +
+                    FX_DivS32(gOv004_AccessPointScroll, NETWORK_ROW_HEIGHT);
             if (gOv004_AccessPoints->networks[index].security == 2) {
                 Ov004_PlaySound(UI_SOUND_REFUSED);
                 Ov004_LockScrollBar();

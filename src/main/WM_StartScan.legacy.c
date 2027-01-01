@@ -10,37 +10,38 @@ typedef struct {
     unsigned char mac[6];
 } StartScanCommand;
 
-int WM_StartScan(WmCallback callback, WmScanParameter *msg) {
-    StartScanCommand pkt;
-    int rc;
+/* Looks on one channel (1 to 14) for a parent; what it finds goes to parameter->foundParent. */
+int WM_StartScan(WmCallback callback, WmScanParameter *parameter) {
+    StartScanCommand packet;
+    int result;
 
-    rc = WMi_CheckStateEx(3, 2, 3, 5);
-    if (rc != 0) {
-        return rc;
+    result = WMi_CheckStateEx(3, WM_STATE_IDLE, WM_STATE_3, WM_STATE_SCAN);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     }
-    if (msg == 0) {
-        return 6;
+    if (parameter == 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    if (msg->foundParent == 0) {
-        return 6;
+    if (parameter->foundParent == 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    if (msg->channel < 1 || msg->channel > 14) {
-        return 6;
+    if (parameter->channel < 1 || parameter->channel > 14) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    WMi_SetCallbackTable(10, (int)callback);
-    pkt.command = 10;
-    pkt.channel = msg->channel;
-    pkt.foundParent = msg->foundParent;
-    pkt.time = msg->time;
-    pkt.mac[0] = msg->mac[0];
-    pkt.mac[1] = msg->mac[1];
-    pkt.mac[2] = msg->mac[2];
-    pkt.mac[3] = msg->mac[3];
-    pkt.mac[4] = msg->mac[4];
-    pkt.mac[5] = msg->mac[5];
-    rc = WMi_SendCommandDirect(&pkt, 16);
-    if (rc == 0) {
-        rc = 2;
+    WMi_SetCallbackTable(WM_COMMAND_START_SCAN, (int)callback);
+    packet.command = WM_COMMAND_START_SCAN;
+    packet.channel = parameter->channel;
+    packet.foundParent = parameter->foundParent;
+    packet.time = parameter->time;
+    packet.mac[0] = parameter->mac[0];
+    packet.mac[1] = parameter->mac[1];
+    packet.mac[2] = parameter->mac[2];
+    packet.mac[3] = parameter->mac[3];
+    packet.mac[4] = parameter->mac[4];
+    packet.mac[5] = parameter->mac[5];
+    result = WMi_SendCommandDirect(&packet, sizeof(packet));
+    if (result == WM_ERRCODE_SUCCESS) {
+        result = WM_ERRCODE_OPERATING;
     }
-    return rc;
+    return result;
 }

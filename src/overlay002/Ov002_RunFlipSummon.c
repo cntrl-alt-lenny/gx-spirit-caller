@@ -9,7 +9,7 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_stats.h"
 
-/* The flip triggers read the location through a separate word. A halfword view changes the loads. */
+/* The place of the monster as a whole word; the build depends on this second view. */
 typedef struct {
     u32 player : 1, slot : 4, rest : 27;
 } Location;
@@ -24,6 +24,10 @@ typedef union {
 extern int Card_GetFlipKind(int id);
 extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
 
+/* Runs a Flip Summon, one step of SUMMON.phase per call. Returns 1 when it is over.
+ * 0: announce it and turn the card; part3 keeps whether it was in Defence Position.
+ * 1: show the summon. 2: Goblin Fan destroys a monster of Level 2 or lower. 3-7: replies to the
+ * summon. 8: send the summon flags. 9: cards that react, then the monster's own effects. */
 int Ov002_RunFlipSummon(void) {
     Ov002Selection *summon = &SUMMON;
     SummonMessage message;

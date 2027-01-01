@@ -3,6 +3,7 @@
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 
 struct Gt2Socket;
 
@@ -36,7 +37,7 @@ int DwcMatch_HandleDisconnectDuringMatch(int error, int detail, int unused) {
             Gt2_CloseAllConnections(*DWC_MATCH->socket);
         }
     } else if (DWC_MATCH->matchType == DWC_MATCH_JOIN) {
-        DwcMatch_Fail(6, -80430);
+        DwcMatch_Fail(DWC_ERROR_NETWORK, DWC_DETAIL_HOST_LOST);
     } else if (DWC_MATCH->moveProfileId != 0) {
         DwcMatch_RetryMatch();
     } else if (DWC_MATCH->state == DWC_STATE_WAIT_HOST) {

@@ -3,7 +3,8 @@
 /* Cells of pw_ue: each digit normal and dark, then these. */
 enum { CELL_WRONG = 20, CELL_NO_DIGIT = 22, CELL_L, CELL_R = 25 };
 
-#define DRAW_CELL(n) SpriteList_AddCell(1, CELL(display, n), place, 0, 0, 0, 0, 3, 0xc00, 0, 0, 0)
+#define DRAW_CELL(n) \
+    SpriteList_AddCell(ENGINE_MAIN, CELL(display, n), place, 0, 0, 0, 0, 3, 0xc00, 0, 0, 0)
 
 /* Draws the eight digits with the cursor, and L and R; or the card. */
 int Ov009_DrawDisplay(Display *display) {
@@ -39,7 +40,7 @@ int Ov009_DrawDisplay(Display *display) {
     } else if (display->state < DISPLAY_RIGHT) {
         sprite.attr01 = (ATTR01_32X64 | ATTR01_Y(77)) | ATTR01_X(199 - position * 24);
         sprite.attr2 = ATTR2_PALETTE(4) | (cursor.tiles[(gSharedState.frame >> 2) & 15] << 3);
-        MIi_CpuCopy16(&sprite, SpriteList_Add(1, 0), 6);
+        MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_MAIN, 0), SPRITE_SIZE);
     }
 
     for (i = 0, shift = 0, x = 0; i < DIGITS; shift += 4, x += 24, ++i) {

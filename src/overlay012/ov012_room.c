@@ -49,7 +49,7 @@ void Ov012_InitCameras(void) {
             Ov000_AddPathPoint(room->cameraPath, point, FX(1));
         }
     }
-    Ov000_FinishPath(room->cameraPath, 1);
+    Ov000_FinishPath(room->cameraPath, PATH_SMOOTH);
     Ov000_SetCameraCallback(Ov012_MoveCamera);
 
     Ov000_ChooseCamera(&room->camera2);
@@ -75,7 +75,7 @@ int Ov012_InitRoom(void) {
     GX_SetBankForOBJ(VRAM_B);
     GX_SetBankForOBJExtPltt(VRAM_F);
     GX_SetGraphicsMode(1, 0, 0);
-    Ov000_ShowPlanes(0, PLANE_BG1 | PLANE_OBJ);
+    Ov000_ShowPlanes(SCREEN_MAIN, PLANE_BG1 | PLANE_OBJ);
     /* Toon shading (not highlight), antialiasing, no alpha test, alpha blending. */
     REG_DISP3DCNT &= 0xffffcffd;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
@@ -93,7 +93,7 @@ int Ov012_InitRoom(void) {
     GX_SetBankForSubBGExtPltt(VRAM_H);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     GXS_SetGraphicsMode(0);
-    Ov000_ShowPlanes(1, PLANE_BG0 | PLANE_OBJ);
+    Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG0 | PLANE_OBJ);
     REG_POWCNT1 &= ~LCD_SWAP;
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
@@ -239,7 +239,7 @@ void Ov012_UpdateChosenObject(void) {
             MapPicturePaths mapPictures = gOv012_MapPicturePaths;
 
             room->shownObject = object;
-            Ov000_HidePlanes(0, PLANE_BG0);
+            Ov000_HidePlanes(SCREEN_MAIN, PLANE_BG0);
             room->unk160 = 0;
             if (object != OBJECT_NONE) {
                 switch (room->view) {
@@ -283,7 +283,7 @@ void Ov012_LoadHighlight(void) {
     load.file = room->highlight;
     load.map = 0;
     load.tileOffset = 0;
-    load.paletteOffset = 0x200;
+    load.paletteOffset = EXTENDED_PALETTE_SIZE;
     load.useExtendedPalette = 1;
     load.x = 0;
     load.y = 0;
@@ -303,7 +303,7 @@ void Ov012_LoadHighlight(void) {
     GraphicsLoad_Run(&load);
     Memory_Free(load.file);
     room->highlight = 0;
-    Ov000_ShowPlanes(0, PLANE_BG0);
+    Ov000_ShowPlanes(SCREEN_MAIN, PLANE_BG0);
     GX_SetGraphicsMode(1, 0, 0);
 }
 
@@ -361,10 +361,10 @@ int Ov012_StartRoom(void) {
     Ov000Button *button;
     u8 animation;
 
-    Ov000_AddBrightPlanes(0, 0x3f);
-    Ov000_SetBrightness(0, -16);
-    Ov000_AddBrightPlanes(1, 0x3f);
-    Ov000_SetBrightness(1, -16);
+    Ov000_AddBrightPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP);
+    Ov000_SetBrightness(SCREEN_MAIN, -16);
+    Ov000_AddBrightPlanes(SCREEN_SUB, PLANES_AND_BACKDROP);
+    Ov000_SetBrightness(SCREEN_SUB, -16);
     Ov000_UpdateScreens();
     REG_BG1CNT = (REG_BG1CNT & BGCNT_KEEP) | BG_SLOT_PLUS_2 | BG_256_COLOURS | 0x10 | BG_MAP(30);
     REG_BG0CNT = (REG_BG0CNT & ~BGCNT_PRIORITY) | 2;
@@ -377,14 +377,16 @@ int Ov012_StartRoom(void) {
         ENGINE_MAIN, &files.files[0], 0, 0x3e, gOv012_Room.room.loaded);
     Sprite_DoNothing();
     SpriteSet_Load(&gOv012_Room.room.animations[1], &gOv012_Room.room.cells[1], gOv012_Room.room.personSprites,
-        0x3ac0, 0x3e, ENGINE_MAIN, &files.files[1], 0, 0x40, gOv012_Room.room.personLoaded);
+        0x3ac0, 0x3e, ENGINE_MAIN, &files.files[1], 0, 2 * PALETTE_SIZE,
+        gOv012_Room.room.personLoaded);
     Sprite_DoNothing();
     SpriteSet_Load(&gOv012_Room.room.animations[2], &gOv012_Room.room.cells[2], gOv012_Room.room.mapButtonSprites,
-        0x5ac0, 0x7e, ENGINE_MAIN, &files.files[2], 0, 0x20, gOv012_Room.room.mapButtonLoaded);
+        0x5ac0, 0x7e, ENGINE_MAIN, &files.files[2], 0, PALETTE_SIZE,
+        gOv012_Room.room.mapButtonLoaded);
     weekdayFiles = gOv012_WeekdayFiles.weekday;
     Sprite_DoNothing();
     SpriteSet_Load(&gOv012_Room.room.weekdayAnimations, &gOv012_Room.room.weekdayCells,
-        gOv012_Room.room.weekdaySprites, 0x1d680, 0x40, ENGINE_SUB, &weekdayFiles, 0, 0x20,
+        gOv012_Room.room.weekdaySprites, 0x1d680, 0x40, ENGINE_SUB, &weekdayFiles, 0, PALETTE_SIZE,
         gOv012_Room.room.weekdayLoaded);
 
     Ov000_InitScripts();
@@ -394,15 +396,15 @@ int Ov012_StartRoom(void) {
     Ov000_ShowFinger(1);
     Ov000_SetWindowFlag13(1);
     Ov000_OpenWindow();
-    Ov000_SetNameColour(9);
+    Ov000_SetNameColour(NAME_COLOUR);
     Ov000_RunWindowFree();
-    Ov000_SetMenuPlanes(12);
+    Ov000_SetMenuPlanes(PLANE_BG2 | PLANE_BG3);
     Ov000_SetMenuTiles(0x120);
     REG_BG2CNT &= ~BGCNT_PRIORITY;
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 1;
 
     Ov012_LoadHitMap();
-    if (gSharedState.result == OBJECT_DOOR && SYSTEM_WORK()->keepMusic == 0) {
+    if (gSharedState.result == OBJECT_DOOR && GetSystemWork()->keepMusic == 0) {
         PLAY_SOUND(SOUND_DOOR);
     }
     if (gSharedState.result == OBJECT_DOOR) {
@@ -437,23 +439,23 @@ int Ov012_StartRoom(void) {
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
     Ov000_SetPlace(STORY_PLACE_ROOM);
-    if (SYSTEM_WORK()->keepMusic != 0) {
-        SYSTEM_WORK()->keepMusic = 0;
+    if (GetSystemWork()->keepMusic != 0) {
+        GetSystemWork()->keepMusic = 0;
     } else {
         gSharedState.lastMusic = gSharedState.music;
         gSharedState.music = MUSIC_ROOM;
         Sound_PlayMusic(MUSIC_ROOM, 1, 0, -1);
     }
-    Ov000_StopEffect(0);
+    Ov000_StopEffect(SCREEN_MAIN);
     /* If a menu opens again, Ov012_UpdateRoom fades in when it is ready. */
-    if (SYSTEM_WORK()->noFade == 0 && (gSharedState.result == OBJECT_NONE
+    if (GetSystemWork()->noFade == 0 && (gSharedState.result == OBJECT_NONE
             || gSharedState.choice == 0)) {
         Ov000_FadeIn(0, 16);
     } else {
-        Ov000_AddBrightPlanes(1, 0x3f);
-        Ov000_SetBrightness(1, -16);
-        Ov000_AddBrightPlanes(0, 0x3f);
-        Ov000_SetBrightness(0, -16);
+        Ov000_AddBrightPlanes(SCREEN_SUB, PLANES_AND_BACKDROP);
+        Ov000_SetBrightness(SCREEN_SUB, -16);
+        Ov000_AddBrightPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP);
+        Ov000_SetBrightness(SCREEN_MAIN, -16);
         Ov000_UpdateScreens();
     }
     return 1;
@@ -543,13 +545,13 @@ void Ov012_ReadInput(void) {
             if (!room->object) {
                 room->object = OBJECT_DOOR;
             } else if (keys & KEY_UP) {
-                room->object = (nextObjects.next - 1)[room->object][0];
+                room->object = (nextObjects.next - 1)[room->object][NEXT_UP];
             } else if (keys & KEY_DOWN) {
-                room->object = (nextObjects.next - 1)[room->object][1];
+                room->object = (nextObjects.next - 1)[room->object][NEXT_DOWN];
             } else if (keys & KEY_RIGHT) {
-                room->object = (nextObjects.next - 1)[room->object][2];
+                room->object = (nextObjects.next - 1)[room->object][NEXT_RIGHT];
             } else if (keys & KEY_LEFT) {
-                room->object = (nextObjects.next - 1)[room->object][3];
+                room->object = (nextObjects.next - 1)[room->object][NEXT_LEFT];
             }
             PLAY_SOUND(SOUND_CURSOR);
         } else {
@@ -580,7 +582,8 @@ void Ov012_DrawMenuIcons(void) {
     if (gOv012_Room.room.object != OBJECT_COMPUTER) {
         return;
     }
-    if (Ov000_GetMenuPhase() != 4 && Ov000_GetMenuPhase() != 5 && Ov000_GetMenuPhase() != 3) {
+    if (Ov000_GetMenuPhase() != MENU_PHASE_READY && Ov000_GetMenuPhase() != MENU_PHASE_CHOSEN
+            && Ov000_GetMenuPhase() != MENU_PHASE_OPENS) {
         return;
     }
     for (i = 0; i < MENU_ICONS; i++) {
@@ -646,7 +649,7 @@ int Ov012_UpdateRoom(void) {
         }
         Ov000_ShowFinger(1);
         StoryEvent_ClearNextSceneAndPlace();
-        StoryEvent_SetTrigger(4);
+        StoryEvent_SetTrigger(STORY_TRIGGER_ROOM);
         if (gSharedState.goalDuelist) {
             room->outline = 1;
             room->object = OBJECT_DOOR;
@@ -696,7 +699,7 @@ int Ov012_UpdateRoom(void) {
 
     case STEP_MENU_AGAIN:
         if (Ov000_GetMenuPhase() == MENU_PHASE_READY) {
-            if (!SYSTEM_WORK()->noFade) {
+            if (!GetSystemWork()->noFade) {
                 Ov000_FadeIn(0, 16);
             }
             room->step = STEP_MENU;
@@ -742,7 +745,7 @@ int Ov012_UpdateRoom(void) {
         size = gOv012_ObjectMenus[index].size;
         if (size == -1) {
             if (room->object == OBJECT_DOOR && SysWork_GetTime() == TIME_END_OF_DAY
-                    && !SYSTEM_WORK()->staysUp) {
+                    && !GetSystemWork()->staysUp) {
                 Ov000_ShowFinger(0);
                 Ov000_RunScriptFile(gOv012_PathNoGoOut);
                 room->step = STEP_SCRIPT;
@@ -812,7 +815,7 @@ int Ov012_UpdateRoom(void) {
                     break;
                 case BED_SLEEP:
                     if (SysWork_CanSleep()) {
-                        StoryEvent_SetTrigger(8);
+                        StoryEvent_SetTrigger(STORY_TRIGGER_SLEEP);
                         if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
                             Story_PrepareScript();
                             Ov000_StartScript(SysWork_GetStoryEvent()->script);
@@ -820,7 +823,7 @@ int Ov012_UpdateRoom(void) {
                             Ov000_RunScriptFile(gOv012_PathSleep);
                         }
                     } else {
-                        if (SYSTEM_WORK()->staysUp) {
+                        if (GetSystemWork()->staysUp) {
                             /* one of four, by chance */
                             gRandom.seed = gRandom.multiplier * gRandom.seed
                                 + gRandom.increment;
@@ -861,7 +864,7 @@ int Ov012_UpdateRoom(void) {
             room->step = STEP_FADE_OUT;
             break;
         }
-        StoryEvent_SetTrigger(4);
+        StoryEvent_SetTrigger(STORY_TRIGGER_ROOM);
         if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
             Story_PrepareScript();
             Ov000_StartScript(SysWork_GetStoryEvent()->script);

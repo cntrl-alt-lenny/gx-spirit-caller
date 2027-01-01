@@ -2,63 +2,63 @@
 #include "game/object_animation.h"
 #include "game/object3d.h"
 
-int Object3d_SetVisibilityFrameMode(Object3d *o, unsigned int mode, int val, int flag) {
-    if (o != 0 && o->visibilityTracks != 0) {
+int Object3d_SetVisibilityFrameMode(Object3d *object, unsigned int mode, int frame, int loop) {
+    if (object != 0 && object->visibilityTracks != 0) {
         unsigned int i;
         int j;
         unsigned int count;
-        VisibilityTrack *g;
-        FrameState *e;
+        VisibilityTrack *track;
+        FrameState *state;
 
-        count = o->visibilityTracks->count;
+        count = object->visibilityTracks->count;
         for (i = 0; i < count; i++) {
-            FrameState *entries = o->visibilityStates;
-            g = o->visibilityTracks->tracks[i];
-            e = &entries[i];
-            e->on = -1;
-            if (flag >= 0) {
-                e->loop = flag;
+            FrameState *entries = object->visibilityStates;
+            track = object->visibilityTracks->tracks[i];
+            state = &entries[i];
+            state->on = -1;
+            if (loop >= 0) {
+                state->loop = loop;
             }
             switch (mode) {
-            case 0:
-                val = 0;
-                case 6: {
-                    e->pos.index = 0;
-                    for (j = 0; j < g->keyCount - 1; j++) {
-                        if (g->frames[j + 1] > val) {
+            case ANIMATION_REWIND:
+                frame = 0;
+                case ANIMATION_SET_FRAME: {
+                    state->pos.index = 0;
+                    for (j = 0; j < track->keyCount - 1; j++) {
+                        if (track->frames[j + 1] > frame) {
                             break;
                         }
-                        e->pos.index++;
+                        state->pos.index++;
                     }
-                    e->pos.previous = 0;
-                    e->pos.tick = val;
+                    state->pos.previous = 0;
+                    state->pos.tick = frame;
                 }
-            case 5:
-                e->forward = 0;
-                e->backward = 0;
-                e->stepForward = 0;
-                e->stepBackward = 0;
+            case ANIMATION_STOP:
+                state->forward = 0;
+                state->backward = 0;
+                state->stepForward = 0;
+                state->stepBackward = 0;
                 break;
-            case 7:
-                e->done = 0;
+            case ANIMATION_NEW_FRAME:
+                state->done = 0;
                 break;
-            case 1:
-                e->forward = -1;
-                e->backward = 0;
-                e->stepBackward = 0;
+            case ANIMATION_PLAY:
+                state->forward = -1;
+                state->backward = 0;
+                state->stepBackward = 0;
                 break;
-            case 2:
-                e->backward = -1;
-                e->forward = 0;
-                e->stepForward = 0;
+            case ANIMATION_PLAY_BACKWARD:
+                state->backward = -1;
+                state->forward = 0;
+                state->stepForward = 0;
                 break;
-            case 3:
-                e->stepForward = -1;
-                e->backward = 0;
+            case ANIMATION_STEP:
+                state->stepForward = -1;
+                state->backward = 0;
                 break;
-            case 4:
-                e->stepBackward = -1;
-                e->forward = 0;
+            case ANIMATION_STEP_BACKWARD:
+                state->stepBackward = -1;
+                state->forward = 0;
                 break;
             }
         }

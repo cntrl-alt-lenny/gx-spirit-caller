@@ -1,5 +1,5 @@
 #include "game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_field_counts.h"
 
 /* With Slifer the Sky Dragon active, cards stay in the hand until there are more than six. */

@@ -9,11 +9,11 @@ SoundStreamPlayer *Sound_FindUrgentStream(void) {
     int v;
     int r;
 
-    for (i = 0; i < 8; i++, o++) {
-        if (o->flags & 0x8000) {
+    for (i = 0; i < SOUND_STREAM_PLAYER_COUNT; i++, o++) {
+        if (o->flags & SOUND_STREAM_IN_USE) {
             r = Sound_GetStreamReserveLevel(o);
-            if (o->flags & 0x2000) {
-                v = r * 0x5b48;
+            if (o->flags & SOUND_STREAM_NOT_STARTED) {
+                v = r * 23368;      /* instead of the samples times the timer of the header */
             } else {
                 v = r * o->blockSamples;
                 v = v * o->header->timer;

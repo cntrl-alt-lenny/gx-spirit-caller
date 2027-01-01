@@ -1,6 +1,6 @@
 /* gOv002_AiNoAttackCardRules: the computer's tests before it uses a card in its own turn
  * (Ov002_AiTryBattleCards, the second of two tables). */
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_card_tables.h"
 #include "../game/ov002_ai.h"
 

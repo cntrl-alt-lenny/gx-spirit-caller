@@ -2,7 +2,7 @@
 
 /* Fades both screens out, unless the next scene starts without a fade. */
 void Ov012_FadeOut(int white) {
-    if (SYSTEM_WORK()->noFade) {
+    if (GetSystemWork()->noFade) {
         return;
     }
     Ov000_FadeOut(white, 16);

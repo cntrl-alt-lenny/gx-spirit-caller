@@ -1,5 +1,4 @@
-/* Gs_IsSocketWritable: out-param query — Gs_PollSocket(a0,0,&out,0); return out on
- * success (==1) else 0. legacy_sp3 tier (1.2/sp4). */
+/* 1 if the socket can take data. */
 #include "game/gs_sockets.h"
 
 int Gs_IsSocketWritable(int sock) {

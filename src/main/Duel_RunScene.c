@@ -3,16 +3,15 @@
 #include "game/duel_players.h"
 #include "game/card_text.h"
 #include "game/deck.h"
+#include "game/duel_kinds.h"
 #include "game/duelist.h"
+#include "game/duelist_names.h"
+#include "game/link_kind.h"
 #include "game/scene.h"
 #include "game/story_events.h"
 #include "game/wifi_link.h"
 #include "game/card_files.h"
 #include "game/scene2d.h"
-
-/*
- * Runtime_GetStringLength  length in bytes
- */
 
 #define NAME_SIZE 26
 #define NAME_LENGTH 24                  /* bytes; a longer name ends in two dots */
@@ -26,12 +25,8 @@ enum { GAME_WON = 1, GAME_LOST, GAME_DRAWN };
 enum {
     DUEL_PREPARE, DUEL_CHOOSE_FIRST, DUEL_PLAY, DUEL_COUNT_RESULT, DUEL_CHANGE_DECK, DUEL_NEXT_GAME
 };
-enum { DUEL_TIEBREAKER = 2, DUEL_PUZZLE = 3 }; /* SharedState.duelType */
-#define CONTROL_COMPUTER 1              /* SharedState.controls */
-enum { LINK_NONE, LINK_WIRELESS };      /* Link_GetKind; anything else is Wi-Fi */
 
-#define TEXT_RANDOM_DECK 0x8cb          /* the name of a deck that is made at random */
-#define TEXT_DUELISTS 0x578             /* the names of the duelists */
+#define TEXT_RANDOM_DECK 2251           /* the name of a deck that is made at random */
 
 extern int Ov003_RunJankenScene(void), Ov002_RunDuelScene(void);
 struct NamedDeck;
@@ -50,6 +45,7 @@ int Duel_RunScene(void) {
 
     if (Link_GetKind() != LINK_NONE && Link_IsConnected() == 0) {
         gSharedState.duelStep = DUEL_PREPARE;
+        /* Overlay_Request takes two numbers of gOverlayTable; -1 for no second one. */
         if (Link_GetKind() == LINK_WIRELESS) {
             Overlay_Request(4, 1, Ov004_RunWirelessScene);
         } else {
@@ -91,6 +87,7 @@ int Duel_RunScene(void) {
                     strcpy(playerName, gSave.name);
                     languageBase[OFFSET_OF(nameLanguages)] = gSave.nameLanguage;
                 } else {
+                    /* Never true here; the original tests it again. */
                     if (gSharedState.duelists[i] == 0) {
                         name = gSave.name;
                     } else {
@@ -145,19 +142,20 @@ int Duel_RunScene(void) {
             } else {
                 int increment;
 
-                increment = gSave.linkDuels < 0x3ff ? 1 : 0;
+                /* The counters stop at the largest value their bit fields hold. */
+                increment = gSave.linkDuels < 1023 ? 1 : 0;
                 gSave.linkDuels += increment;
                 switch (gSharedState.gameResult) {
                 case GAME_WON:
-                    increment = gSave.wins < 0x3ff ? 1 : 0;
+                    increment = gSave.wins < 1023 ? 1 : 0;
                     gSave.wins += increment;
                     break;
                 case GAME_LOST:
-                    increment = gSave.losses < 0xff ? 1 : 0;
+                    increment = gSave.losses < 255 ? 1 : 0;
                     gSave.losses += increment;
                     break;
                 case GAME_DRAWN:
-                    increment = gSave.draws < 0xf ? 1 : 0;
+                    increment = gSave.draws < 15 ? 1 : 0;
                     gSave.draws += increment;
                     break;
                 }

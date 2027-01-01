@@ -4,12 +4,12 @@
 
 #include "game/data_strings.h"
 
-/* Convert the console name to the selected language. An empty name uses the default. */
 #include <runtime/string.h>
 #include "game/save_io.h"
 
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
 
+/* Convert the console name to the selected language. An empty name uses the default. */
 void Save_SetOwnerName(void) {
     struct OwnerInfo info;
     char out[0x20];
@@ -17,6 +17,9 @@ void Save_SetOwnerName(void) {
     int i;
 
     OS_GetOwnerInfo(&info);
+    /* Japanese: each UTF-16 character becomes its full-width Shift-JIS code (0x824f is '0',
+     * 0x8260 'A', 0x8281 'a', 0x829f hiragana, 0x8340 katakana, which skips 0x837f); unknown
+     * ones become 0x8148, '?'. Other languages: one byte, unknown ones '?'. */
     if (SAVE_STATE.data.language == LANGUAGE_JAPANESE) {
         for (i = 0; i < info.nicknameLength; i++) {
             int code = info.nickname[i];
@@ -286,7 +289,7 @@ void Save_SetOwnerName(void) {
                 switch (code) {
                 case '@':
                 case '`':
-                    *dst++ = 0x3f;
+                    *dst++ = '?';
                     break;
                 default:
                     *dst++ = code;
@@ -295,7 +298,7 @@ void Save_SetOwnerName(void) {
             } else if (code >= 0xa0u && code <= 0xfcu) {
                 *dst++ = code;
             } else {
-                encoded = 0x3f;
+                encoded = '?';
                 switch (code) {
                 case 0x20ac:
                     encoded = 0x80;
@@ -321,6 +324,8 @@ void Save_SetOwnerName(void) {
         }
     }
     *dst = 0;
+    /* SAVE_STATE.data is gSave; the original reaches some members from the start of the save
+     * state. */
     if (out[0] == 0) {
         if (SAVE_STATE.data.language == LANGUAGE_JAPANESE) {
             __memcpy(gSave.name, gDefaultOwnerNameJapanese, 3);

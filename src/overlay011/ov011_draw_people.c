@@ -75,10 +75,8 @@ void Ov011_LoadPersonIcon(MapPerson *person, int onlyPalette) {
     Memory_Free(load.file);
 }
 
-/* The same as Sprite, by its bits. */
-
 #define ICON_HEIGHT 50              /* pixels, above the point where the person stands */
-#define ICON_SIZE 0x40002000        /* attributes 0 and 1: 16 x 16 pixels, 256 colours */
+#define ICON_SIZE (ATTR01_16X16 | ATTR01_256_COLOURS)
 
 /* Draws a figure with its shadow, or the sign of an event; and over the head of a duelist whom the
  * player knows the icon of the face. A duelist inside a place has only the icon. */
@@ -130,7 +128,7 @@ void Ov011_DrawPerson(MapPerson *person) {
     if (Duelist_IsSpirit(person->duelist)) {
         return;
     }
-    if (!SYSTEM_WORK()->allIcons && !Duelist_GetState(person->duelist)->placeVisible) {
+    if (!GetSystemWork()->allIcons && !Duelist_GetState(person->duelist)->placeVisible) {
         return;
     }
     if (person->newIcon) {

@@ -1,5 +1,5 @@
 #include "game/ov002_effect_steps.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_target_monster.h"
 

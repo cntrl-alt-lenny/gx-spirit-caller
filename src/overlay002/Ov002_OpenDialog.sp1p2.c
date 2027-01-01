@@ -19,17 +19,6 @@ extern void Memory_Free(void *block);
 extern int Duel_IsShadowDuel(void);
 extern int Link_GetKind(void);
 
-/* Registers of the second screen. */
-#define REG_SUB_DISPCNT  (*(volatile u32 *)0x04001000)
-#define REG_SUB_BG2CNT   (*(volatile u16 *)0x0400100c)
-#define REG_SUB_BG3CNT   (*(volatile u16 *)0x0400100e)
-#define REG_SUB_BG2OFS   (*(volatile u32 *)0x04001018)
-#define REG_SUB_BG3OFS   (*(volatile u32 *)0x0400101c)
-#define REG_SUB_WIN1H    (*(volatile u16 *)0x04001042)
-#define REG_SUB_WIN1V    (*(volatile u16 *)0x04001046)
-#define REG_SUB_WININ    (*(volatile u16 *)0x04001048)
-#define REG_SUB_WINOUT   (*(volatile u16 *)0x0400104a)
-
 /* The mode selects the layout and buttons. Text can be a string or a message number. */
 void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
     int i, x;
@@ -69,18 +58,18 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
         gOv002_DuelScene.inputDelay = busy;
     }
     GXS_SetGraphicsMode(0);
-    REG_SUB_BG2OFS = 0;
-    REG_SUB_BG2CNT &= ~3;
+    REG_DB_BG2OFS = 0;
+    REG_DB_BG2CNT &= ~3;
     if (self->mode < 0 || self->mode == PROMPT_RESULT) {
-        REG_SUB_BG2CNT = (REG_SUB_BG2CNT & 0x43) | 0x1e10;
+        REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x1e10;
     } else {
-        REG_SUB_BG2CNT = (REG_SUB_BG2CNT & 0x43) | 0x1e90;
+        REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x1e90;
     }
     MIi_CpuClearFast(0, (void *)G2S_GetBG2CharPtr(), 0x40);
     MIi_CpuClearFast(0, (void *)G2S_GetBG2ScrPtr(), 0x800);
-    REG_SUB_BG3OFS = 0;
-    REG_SUB_BG3CNT &= ~3;
-    REG_SUB_BG3CNT = (REG_SUB_BG3CNT & 0x43) | 0x1f90;
+    REG_DB_BG3OFS = 0;
+    REG_DB_BG3CNT &= ~3;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x1f90;
     MIi_CpuClearFast(0, (void *)G2S_GetBG3ScrPtr(), 0x800);
     Ov002_DrawDialogText(self, text);
     self->opening = 1;
@@ -223,13 +212,13 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
             self->active = 0;
             return;
         }
-        REG_SUB_WININ = (REG_SUB_WININ & ~0x3f00) | 0x3f00;
-        REG_SUB_WINOUT = (REG_SUB_WINOUT & ~0x3f) | (0x3f & ~DIALOG_TEXT_LAYER);
-        REG_SUB_WIN1H = 0x10de;
-        REG_SUB_WIN1V = 0x1177;
+        REG_DB_WININ = (REG_DB_WININ & ~0x3f00) | 0x3f00;
+        REG_DB_WINOUT = (REG_DB_WINOUT & ~0x3f) | (0x3f & ~DIALOG_TEXT_LAYER);
+        REG_DB_WIN1H = 0x10de;
+        REG_DB_WIN1V = 0x1177;
         {
-            u32 windows = (REG_SUB_DISPCNT & 0xe000) >> 13;
-            REG_SUB_DISPCNT = (REG_SUB_DISPCNT & ~0xe000) | ((windows | 2) << 13);
+            u32 windows = (REG_DB_DISPCNT & 0xe000) >> 13;
+            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0xe000) | ((windows | 2) << 13);
         }
         Ov002_DrawDialogFrame(self, 0);
         Ov002_InitDuelResults(&self->rewards);

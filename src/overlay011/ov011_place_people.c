@@ -85,7 +85,7 @@ void Ov011_PlacePeople(void) {
                     spot = duelistSpot->spot;
                 }
                 if (map->view == VIEW_AREA && map->area == AREA_NORTH) {
-                    if (!SYSTEM_WORK()->northOpen) {
+                    if (!GetSystemWork()->northOpen) {
                         minY += NORTH_LIMIT;
                     }
                 }
@@ -106,6 +106,7 @@ void Ov011_PlacePeople(void) {
                     if (near) {
                         continue;
                     }
+                    /* The first test is never true: colour has only the low 4 bits. */
                     if ((colour & 0xf0) != 0 || colour != nextColour) {
                         continue;
                     }

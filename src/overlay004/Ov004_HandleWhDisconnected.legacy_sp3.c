@@ -5,5 +5,5 @@ void Ov004_HandleWhDisconnected(WmEvent *arg) {
         Ov004_SetWhError(arg->head.error);
         return;
     }
-    Ov004_SetWhState(1);
+    Ov004_SetWhState(RADIO_IDLE);
 }

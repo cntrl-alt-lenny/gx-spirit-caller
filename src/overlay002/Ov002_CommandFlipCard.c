@@ -50,10 +50,10 @@ void Ov002_CommandFlipCard(void) {
             return;
         }
         if (activation) {
-            Ov002_WriteSlotFlag(player, slot, 1, 1);
+            Ov002_WriteSlotFlag(player, slot, SLOT_ACTIVATION_PENDING_BIT, 1);
         }
         if (summon) {
-            Ov002_WriteSlotFlag(player, slot, 2, 1);
+            Ov002_WriteSlotFlag(player, slot, SLOT_SUMMON_PENDING_BIT, 1);
         }
         if (display) {
             Ov002_StartScreenCommand(SCREEN_CHANGE_POSITION,
@@ -94,7 +94,7 @@ void Ov002_CommandFlipCard(void) {
             }
             Ov002_StartScreenCommand(0x43, player, cardId, 1);
         }
-        SLOT(player, slot).flags |= 0x100;
+        SLOT(player, slot).flags |= 1 << SLOT_WAS_FACE_UP_BIT;
         ++COMMAND_QUEUE.ticks;
         break;
     case 3:

@@ -23,6 +23,11 @@ enum {
 #define KEYBOARD_BUTTON_ROW KEYBOARD_ROWS
 #define KEYBOARD_SLIDE_STEP 12      /* pixels a row moves per frame */
 
+/* The delete key under the stylus, here and on the number pad: frames until it
+ * repeats, and between two repeats. */
+#define REPEAT_DELAY 40
+#define REPEAT_INTERVAL 7
+
 enum {
     KEYBOARD_PLAIN,
     KEYBOARD_SHIFTED,
@@ -65,7 +70,7 @@ extern const UiPoint gOv004_KeyboardButtonSize;
 extern const UiPoint gOv004_SpaceKeyCorner[2];
 extern const UiPoint gOv004_SpaceKeySize[2];
 
-/* Moves the cursor to the key next to it: 0 left, 1 up, 2 right, 3 down. */
+/* Moves the cursor to the key next to it; UI_MOVE_... of ov004_cursor_moves.h. */
 extern void Ov004_MoveKeyboardCursor(int direction);
 /* Moves a row to `y`: 0 to 3 the characters', 4 the two buttons'. */
 extern void Ov004_PlaceKeyboardRow(int page, int row, int y);

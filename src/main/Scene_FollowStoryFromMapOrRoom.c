@@ -1,10 +1,12 @@
 #include "game/scene.h"
 
+/* Chooses the scene that the story asked for with SysWork_SetNextScene. Returns 0 if it asked for
+ * none. */
 int Scene_FollowStoryFromMapOrRoom(void) {
     SharedState *shared = &gSharedState;
 
     switch (SysWork_GetNextScene()) {
-    case 1:
+    case NEXT_SCENE_DUEL:
         if (SysWork_GetStoryEvent()->kind == 4) {
             Duel_SetUpFixedOpponent(1);
         } else {
@@ -12,44 +14,44 @@ int Scene_FollowStoryFromMapOrRoom(void) {
                             SysWork_GetStoryEvent()->value);
         }
         Scene_Push();
-        shared->mode = 0x33;
+        shared->mode = SCENE_MODE_DUEL - 1;
         break;
-    case 2:
+    case NEXT_SCENE_RESET:
         Scene_Reset();
         break;
-    case 3:
+    case NEXT_SCENE_TRADE_LIST:
         Scene_Push();
-        shared->mode = 0xd;
+        shared->mode = SCENE_MODE_TRADE_LIST - 1;
         break;
-    case 4:
+    case NEXT_SCENE_ROOM:
         shared->mode = Scene_Pop() - 1;
         break;
-    case 5:
+    case NEXT_SCENE_CHARA_MAKE:
         Scene_Push();
-        shared->mode = 0x29;
+        shared->mode = SCENE_MODE_CHARA_MAKE - 1;
         break;
-    case 6:
+    case NEXT_SCENE_MAP:
         Scene_Push();
-        shared->mode = 3;
+        shared->mode = SCENE_MODE_MAP - 1;
         break;
-    case 7:
-        shared->mode = 0x23;
+    case NEXT_SCENE_GAME_OVER:
+        shared->mode = SCENE_MODE_GAME_OVER - 1;
         break;
-    case 8:
+    case NEXT_SCENE_CREDITS:
         Scene_Push();
-        shared->mode = 0x21;
+        shared->mode = SCENE_MODE_CREDITS - 1;
         break;
-    case 9:
+    case NEXT_SCENE_QUIZ:
         Scene_Push();
-        shared->mode = 0x2b;
+        shared->mode = SCENE_MODE_QUIZ - 1;
         break;
-    case 10:
+    case NEXT_SCENE_DECK_TUNE:
         Scene_Push();
-        shared->mode = 0xb;
+        shared->mode = SCENE_MODE_DECK_TUNE - 1;
         break;
     default:
         return 0;
     }
-    SysWork_SetNextScene(0);
+    SysWork_SetNextScene(NEXT_SCENE_NONE);
     return 1;
 }

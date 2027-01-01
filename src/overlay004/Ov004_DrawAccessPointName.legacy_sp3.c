@@ -8,7 +8,7 @@ void Ov004_DrawAccessPointName(int index, int row) {
     int y;
 
     length = Ov004_GetBoundedLength(gOv004_AccessPoints->networks[index].ssid, 0x20);
-    y = row * 28;
+    y = row * NETWORK_ROW_HEIGHT;
     if (index >= gOv004_AccessPoints->visibleCount) {
         return;
     }

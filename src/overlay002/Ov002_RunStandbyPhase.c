@@ -23,12 +23,17 @@
 
 #define TURN_SIDE DUEL.players[player & 1]
 
+/* Runs the Standby Phase, one step of TURN.stepState per call. Returns 1 when it is over.
+ * 0: enter the phase, or skip to 200. 1: the card handlers. 2-3: the Standby event and its chains.
+ * 100-102: upkeep, first on both sides, then the costs that the turn player pays unasked.
+ * 110-111: pay Life Points or destroy. 120-122: tribute or destroy.
+ * 130-132: remove a Spell Counter or destroy. 200: the turn counters, also in a skipped phase. */
 int Ov002_RunStandbyPhase(void) {
     int id, destroy;
     int slot;
     int player = TURN.turnPlayer;
     unsigned skip = 1;
-    int skipTurn = (SLOT(player, PLAYER_EFFECTS).flags >> 24) & 1;
+    int skipTurn = (SLOT(player, PLAYER_EFFECTS).flags >> PLAYER_TURN_SKIPPED_BIT) & 1;
     u32 handler;
     char costPrompt[0x100], costText[0x100], tributePrompt[0x100], counterPrompt[0x100];
 
@@ -52,12 +57,12 @@ int Ov002_RunStandbyPhase(void) {
         TURN.scanIndex = 0;
         return 0;
     case 1:
-        for (handler = 0; handler < 4; handler++) {
+        for (handler = 0; handler < STANDBY_REPEATED_STEPS; handler++) {
             if (!gOv002_StandbyPhaseRepeatedSteps[handler](player)) {
                 return 0;
             }
         }
-        while (TURN.phaseSubstep < 67) {
+        while (TURN.phaseSubstep < STANDBY_STEPS) {
             if (!gOv002_StandbyPhaseSteps[TURN.phaseSubstep](player)) {
                 return 0;
             }
@@ -76,7 +81,7 @@ int Ov002_RunStandbyPhase(void) {
             TURN.stepState--;
             return 0;
         }
-        for (handler = 0; handler < 4; handler++) {
+        for (handler = 0; handler < STANDBY_REPEATED_STEPS; handler++) {
             if (!gOv002_StandbyPhaseRepeatedSteps[handler](player)) {
                 return 0;
             }
@@ -366,23 +371,26 @@ int Ov002_RunStandbyPhase(void) {
                         break;
                     case DIFFERENT_DIMENSION_CAPSULE:
                         Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
-                        if (!skip && !((SLOT(player, slot).flags >> 6) & 1) &&
+                        if (!skip &&
+                                !((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) &&
                                 Ov002_GetSlotCounterBelowLimit(player, slot) + 1 == 2) {
                             int storedCopy = Ov002_GetSlotEffectValue(
                                     player, slot, DIFFERENT_DIMENSION_CAPSULE);
                             Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
                             Ov002_DestroySlotBySourceId(player, slot, 0, 0);
+                            /* From the removed cards to the hand: see Ov002MoveLocation. */
                             Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
-                                    (u16)((storedCopy & 1) | 0x1e |
+                                    (u16)((storedCopy & 1) | (REMOVED << 1) |
                                             (((u32)storedCopy & 0x3ff) << 6)),
-                                    (u16)((player & 1) | 0x16 |
+                                    (u16)((player & 1) | (HAND << 1) |
                                             ((DUEL.players[player & 1].handCount & 0x3ff) << 6)),
                                     0);
                         }
                         break;
                     case DARK_SNAKE_SYNDROME:
                         Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
-                        if (!skip && !((SLOT(player, slot).flags >> 6) & 1)) {
+                        if (!skip &&
+                                !((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                             int damage = Ov002_GetSlotCounterBelowLimit(player, slot);
                             Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
                             Ov002_BeginEventGroup();
@@ -436,8 +444,9 @@ int Ov002_RunStandbyPhase(void) {
                             if (((u8)((u16)location >> 8)) == REMOVED) {
                                 Ov002_QueueShowCardEffect(player, LIGHTFORCE_SWORD);
                                 Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
-                                        (u16)(((u8)location & 1) | 0x1e | ((value & 0x3ff) << 6)),
-                                        (u16)((player & 1) | 0x16 |
+                                        (u16)(((u8)location & 1) | (REMOVED << 1) |
+                                                ((value & 0x3ff) << 6)),
+                                        (u16)((player & 1) | (HAND << 1) |
                                                 ((TURN_SIDE.handCount & 0x3ff) << 6)),
                                         0);
                             }
@@ -461,8 +470,9 @@ int Ov002_RunStandbyPhase(void) {
                             if (((u8)((u16)location >> 8)) == REMOVED) {
                                 Ov002_QueueShowCardEffect(player, SEALED_GOLD_COFFER);
                                 Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
-                                        (u16)(((u8)location & 1) | 0x1e | ((value & 0x3ff) << 6)),
-                                        (u16)((player & 1) | 0x16 |
+                                        (u16)(((u8)location & 1) | (REMOVED << 1) |
+                                                ((value & 0x3ff) << 6)),
+                                        (u16)((player & 1) | (HAND << 1) |
                                                 ((TURN_SIDE.handCount & 0x3ff) << 6)),
                                         0);
                                 Ov002_QueueHandShuffle(player);

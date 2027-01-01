@@ -1,11 +1,12 @@
 #include "game/runtime_state.h"
 #include "game/story_tables.h"
 
-/* rand  random choice within person list */
-
 #include "game/deck.h"
 
-/* A negative entry selects person list of decks. Some chapters override the random choice. */
+/* The deck of a person in a phase of the story. A negative entry of the table selects a list
+ * of decks, from which one is drawn at random; for some lists the chapter and part decide.
+ * With `firstOnly` 1 it is always the first deck of the list.
+ * gDeckPersonLists: lists one after another, each a count followed by that many deck numbers. */
 int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly) {
     int number = gDeckByPersonPhase[person][phase];
     unsigned short listIndex;

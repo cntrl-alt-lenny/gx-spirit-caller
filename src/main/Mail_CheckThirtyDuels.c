@@ -1,16 +1,14 @@
 #include "game/mail_tables.h"
 #include "game/system_calls.h"
 
-struct SavedSystem;
-
 void Mail_CheckThirtyDuels(int duelist) {
-    int result2, result0, result1;
+    int drawn, won, lost;
 
     GetSystemWork();
-    result2 = Duelist_GetRecord(duelist, 2);
-    result0 = Duelist_GetRecord(duelist, 0);
-    result1 = Duelist_GetRecord(duelist, 1);
-    if (result2 + (result0 + result1) == 30) {
+    drawn = Duelist_GetRecord(duelist, RESULT_DRAWN);
+    won = Duelist_GetRecord(duelist, RESULT_WON);
+    lost = Duelist_GetRecord(duelist, RESULT_LOST);
+    if (drawn + (won + lost) == 30) {
         Mail_SendAfterThirtyDuels(duelist);
     }
 }

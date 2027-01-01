@@ -1,6 +1,7 @@
 #include "game/ov017_core.h"
 
-/* Draws an entry into the tiles of a slot. */
+/* Draws an entry into the tiles of a slot: entry n into slot (n + 1) % DRAWN_ROWS, so entry top - 1
+ * into that of top or top + DRAWN_ROWS. */
 static inline void DrawEntry(ChoiceList *list, char *buffer, char *level, int slot, int entry) {
     int index = entry % list->count;
     int row = slot % DRAWN_ROWS;
@@ -76,7 +77,7 @@ int Ov017_UpdateList(ChoiceList *list) {
                     Ov017_TryChoice(list);
                 } else if (list->top + ROWS < list->count) {
                     top = ++list->top;
-                    DrawEntry(list, buffer, level, top + 6, top + 5);
+                    DrawEntry(list, buffer, level, top + (ROWS + 1), top + ROWS);
                     Ov017_SetScrollBar(list);
                     Ov017_TryChoice(list);
                 }
@@ -87,7 +88,7 @@ int Ov017_UpdateList(ChoiceList *list) {
                 } else if (list->top > 0) {
                     top = --list->top;
                     if (top - 1 >= 0) {
-                        DrawEntry(list, buffer, level, top + 7, top - 1);
+                        DrawEntry(list, buffer, level, top + DRAWN_ROWS, top - 1);
                     }
                     Ov017_SetScrollBar(list);
                     Ov017_TryChoice(list);
@@ -119,20 +120,20 @@ int Ov017_UpdateList(ChoiceList *list) {
                     case SCROLL_BACK_ONE:
                         top = list->top;
                         if (top - 1 >= 0) {
-                            DrawEntry(list, buffer, level, top + 7, top - 1);
+                            DrawEntry(list, buffer, level, top + DRAWN_ROWS, top - 1);
                         }
                         break;
                     case SCROLL_BACK_PAGE:
                         for (i = 0; i < ROWS; i++) {
                             top = list->top;
                             if (top - 1 + i >= 0) {
-                                DrawEntry(list, buffer, level, top + i + 7, top - 1 + i);
+                                DrawEntry(list, buffer, level, top + i + DRAWN_ROWS, top - 1 + i);
                             }
                         }
                         break;
                     case SCROLL_ON_ONE:
                         top = list->top;
-                        DrawEntry(list, buffer, level, top + 6, top + 5);
+                        DrawEntry(list, buffer, level, top + (ROWS + 1), top + ROWS);
                         break;
                     case SCROLL_ON_PAGE: {
                         int i;
@@ -151,7 +152,7 @@ int Ov017_UpdateList(ChoiceList *list) {
                             int top = list->top;
 
                             if (top - 1 + i >= 0) {
-                                DrawEntry(list, buffer, level, top + i + 7, top - 1 + i);
+                                DrawEntry(list, buffer, level, top + i + DRAWN_ROWS, top - 1 + i);
                             }
                         }
                         break;

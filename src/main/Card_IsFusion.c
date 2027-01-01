@@ -1,6 +1,7 @@
 #include "game/card_tests.h"
 #include "game/card_data.h"
+#include "game/card_kinds.h"
 
 int Card_IsFusion(int id) {
-    return Card_GetFrame(id) == 3;
+    return Card_GetFrame(id) == FRAME_FUSION;
 }

@@ -4,9 +4,8 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
-/* Runtime_GetStringLength  strlen */
-
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 
 extern int DwcMatch_FindFreeKeyId(void);
 
@@ -39,7 +38,7 @@ int DwcMatch_RegisterIntKey(unsigned int id, const char *name, const int *value)
     }
     gDwcMatchKeys[index].name = Dwc_AllocateMemory(4, Runtime_GetStringLength(name) + 1);
     if (gDwcMatchKeys[index].name == 0) {
-        DwcMatch_Fail(9, -80001);
+        DwcMatch_Fail(DWC_ERROR_FATAL, DWC_DETAIL_NO_MEMORY);
         return 0;
     }
     strcpy(gDwcMatchKeys[index].name, name);

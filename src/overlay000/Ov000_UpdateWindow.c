@@ -8,9 +8,9 @@
 static inline void MoveWindow(int time) {
     int x, y;
 
-    Ov000_SetBlendWeights(1, 14, 2);
-    Ov000_AddBlendPlanes(1, PLANE_BG2, PLANES_AND_BACKDROP & ~(PLANE_BG2 | PLANE_BG3));
-    Ov000_ShowPlanes(1, PLANE_BG2);
+    Ov000_SetBlendWeights(SCREEN_SUB, 14, 2);
+    Ov000_AddBlendPlanes(SCREEN_SUB, PLANE_BG2, PLANES_AND_BACKDROP & ~(PLANE_BG2 | PLANE_BG3));
+    Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG2);
     x = time >> 1;
     y = ((x * 128 - x * x / 2) * 64) / 8192 - 64;
     REG_DB_BG2OFS = SCROLL_Y(y);
@@ -37,7 +37,7 @@ void Ov000_UpdateWindow(void) {
             window->timer = 0;
             phase++;
         } else if (time == 0) {
-            Ov000_HidePlanes(1, PLANE_BG2 | PLANE_BG3);
+            Ov000_HidePlanes(SCREEN_SUB, PLANE_BG2 | PLANE_BG3);
             phase = WINDOW_CLOSED;
         }
         break;
@@ -75,7 +75,7 @@ void Ov000_UpdateWindow(void) {
         MoveWindow(time);
         window->timer = (u8)time;
         if (time == 0) {
-            Ov000_HidePlanes(1, PLANE_BG2 | PLANE_BG3);
+            Ov000_HidePlanes(SCREEN_SUB, PLANE_BG2 | PLANE_BG3);
             phase = WINDOW_CLOSED;
         }
         break;
@@ -96,9 +96,9 @@ void Ov000_UpdateWindow(void) {
             }
         }
         if (window->open) {
-            Ov000_ShowPlanes(1, PLANE_BG2 | PLANE_BG3);
+            Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG2 | PLANE_BG3);
         } else {
-            Ov000_HidePlanes(1, PLANE_BG2 | PLANE_BG3);
+            Ov000_HidePlanes(SCREEN_SUB, PLANE_BG2 | PLANE_BG3);
         }
 
         /* From here on `time` is: there are more letters to draw. */

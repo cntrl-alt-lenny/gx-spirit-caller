@@ -3,10 +3,7 @@
 #include "game/card_service.h"
 #include <nitro/os_lock.h>
 #include "game/file_system.h"
-
-/* 2 when the program did not start from the game card (guess: from download play). */
-#define BOOT_SOURCE (*(unsigned short *)0x027ffc40)
-#define BOOT_WITHOUT_CARD 2
+#include "game/shared_work.h"
 
 /* The two tables, in the copy of the ROM header. */
 static inline const RomRegion *GetRomNameTable(void) {

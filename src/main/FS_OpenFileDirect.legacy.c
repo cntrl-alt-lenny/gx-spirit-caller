@@ -7,10 +7,10 @@ int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int 
     file->arg.openDirect.id = id;
     file->arg.openDirect.top = start;
     file->arg.openDirect.bottom = end;
-    if (FSi_SendCommand(file, 7) == 0) {
+    if (FSi_SendCommand(file, FS_COMMAND_OPEN_DIRECT) == 0) {
         return 0;
     }
-    file->flags |= 16;
-    file->flags &= ~32;
+    file->flags |= FS_FILE_IS_FILE;
+    file->flags &= ~FS_FILE_IS_DIR;
     return 1;
 }

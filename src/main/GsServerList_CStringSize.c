@@ -1,7 +1,4 @@
-/* GsServerList_CStringSize (default mwcc 2.0/sp1p5, leaf).
- * Scan up to n signed bytes for a NUL; return index+1 of the first NUL,
- * else -1. VERIFIED byte-exact vs target (no frame; addeq r0,r3,#1; bxeq lr;
- * mvn r0,#0). */
+/* The size of a string with its end, or -1 if the end is not in the first `n` bytes. */
 #include "game/server_browser.h"
 
 int GsServerList_CStringSize(signed char *s, int n) {

@@ -5,8 +5,6 @@
 #include "game/thread_ops.h"
 #include "game/data_strings.h"
 
-/* Runtime_GetStringLength  the length of a text */
-
 /* The connection check, on its own thread:
  * 1. GET the connection test page: it answers 200, or a hot spot redirects with 302.
  * 2. With no user id yet, log in; the request asks for an account ("acctcreate"). After a 200 the
@@ -24,8 +22,8 @@
 
 #define MAX_WAIT_MS 180000
 
-/* Ends the thread with a status; CLOSE first releases what the request holds
- * (DwcHttp_CleanupRequest). */
+/* Both leave the loop with a status, good or bad. CLOSE first releases what the request holds; STATUS
+ * is for places where that is done already or there is nothing to release. */
 #define CLOSE(n)                                  \
     {                                             \
         DwcHttp_CleanupRequest(gDwcNetCheckHttp);    \

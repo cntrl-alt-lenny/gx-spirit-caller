@@ -58,8 +58,8 @@ int Script_LoadModelAnimation(ScriptModel *model, int slot, u32 flags,
                 Object3d_CreateNodeAnimation(
                     Archive_GetFileAddress(name));
             resources->animations |= ANIMATE_NODES;
-            Object3d_SetNodeAnimationMode(resources->object, 0, 0, 1);
-            Object3d_SetNodeAnimationMode(resources->object, 1, 0, 1);
+            Object3d_SetNodeAnimationMode(resources->object, ANIMATION_REWIND, 0, 1);
+            Object3d_SetNodeAnimationMode(resources->object, ANIMATION_PLAY, 0, 1);
         }
     }
     if ((flags & ANIMATE_MATRICES) &&
@@ -75,8 +75,8 @@ int Script_LoadModelAnimation(ScriptModel *model, int slot, u32 flags,
                 Object3d_CreateMatrixTracks(
                     Archive_GetFileAddress(name));
             resources->animations |= ANIMATE_MATRICES;
-            Object3d_SetMatrixAnimationMode(resources->object, 0, 0, 1);
-            Object3d_SetMatrixAnimationMode(resources->object, 1, 0, 1);
+            Object3d_SetMatrixAnimationMode(resources->object, ANIMATION_REWIND, 0, 1);
+            Object3d_SetMatrixAnimationMode(resources->object, ANIMATION_PLAY, 0, 1);
         }
     }
     Archive_Unmount(&archive);

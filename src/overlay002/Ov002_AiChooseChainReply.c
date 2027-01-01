@@ -9,7 +9,7 @@ int Ov002_AiChooseChainReply(int player, Ov002Effect *link) {
 
     AI_STATE.player = player;
     entry = (const Ov002AiRule *)gOv002_AiChainReplyRules;
-    for (i = 0; i < 93; i++, entry++) {
+    for (i = 0; i < AI_CHAIN_REPLY_RULES; i++, entry++) {
         if (Ov002_AiTryReplyCard(player, entry, link) != 0) {
             return 1;
         }

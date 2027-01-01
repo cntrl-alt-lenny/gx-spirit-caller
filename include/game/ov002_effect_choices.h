@@ -2,7 +2,7 @@
 #define GAME_OV002_EFFECT_CHOICES_H_
 
 #include "ov002_list.h"
-#include "ov002_effect_cards.h"
+#include "card_ids.h"
 #include "ov002_effect.h"
 #include "ov002_list_actions.h"
 #include "ov002_prompt.h"

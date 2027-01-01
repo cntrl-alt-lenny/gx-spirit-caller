@@ -419,16 +419,7 @@ extern char gOv008_PathCardTexture[], gOv008_CardPicturePathFormat[];           
 extern char gOv008_CompleteSign[], gOv008_CompleteSignJapanese[];       /* "!" and a star */
 
 /* Main: the saved packs and the cards. PACK is a Pack.id. */
-/* Store_GetClerk  who is in the store now: 1 is Tome */
-/* PackShop_GetPacksOnSale  PackShop.packsOnSale */
-/* Pack_TakeNewMark  brings SavedPack.state up to date */
-/* Pack_DrawRarities  draws lots for SavedPack.rarities */
-/* PackShop_PlanDelivery  plans a delivery */
-/* PackShop_TakeDelivery  the ordered packs arrive */
-/* PackShop_SellSome  other customers buy something */
-/* SysWork_GetDay  the day */
-/* SysWork_GetTime  the time of the day, up to 255 */
-extern int Time_GetSlot(int time);             /* in 16 parts */
+extern int Time_GetSlot(int time);             /* the time, up to 255, in 16 parts */
 extern void PackText_SetWork(PackFiles *files);       /* gives the names and texts a place to live */
 extern void PackText_Load(int language);        /* loads them */
 extern void PackText_Free(void);                /* frees them */
@@ -437,26 +428,14 @@ extern char *PackText_GetText(int index);           /* the text */
 extern int Pack_ListCards(int pack, int *out, int capacity);    /* its cards, with a 0 at the end */
 extern u32 Card_GetRarity(int id);             /* its kind: 4, 3, 2 and 1 are special */
 extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
-/* Card_Give  gives it to the player */
 extern void Card_SetPackMark(int card, int enabled);
-/* Card_LoadSmallPicture  loads its small picture; 0: the colours */
 
 /* SHOP_FLAG_: the stock went down already at that time of the day. */
 #define SHOP_FLAG_TIME_8 0x8000
 #define SHOP_FLAG_TIME_11 0x4000
 
 /* The 3D engine of the upper screen, for the scripts */
-/* Object3d_Update  one frame */
-/* Object3d_Draw  draws */
-/* Object3d_Init  makes room for objects */
 extern void Object3d_Finish(void);                /* frees it */
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-
-/* The card text of main (/Duel2D/page_lr) */
-/* CardText_Init  sets it up */
-/* CardText_HasMore  is there more text? */
-/* CardText_TurnPage  turns the page */
-/* CardText_Update  updates */
-/* CardText_Draw  draws */
+#include "hw_registers.h"
 
 #endif /* GAME_OV008_CORE_H_ */

@@ -13,7 +13,7 @@ void Sound_StopFlaggedMusic(int a) {
         if (e->number < 0) {
             continue;
         }
-        if ((e->state & SOUND_IS_LINK) == 0) {
+        if ((e->flags & SOUND_IS_LINK) == 0) {
             continue;
         }
         Sound_StopLinkedEntries(e, a);

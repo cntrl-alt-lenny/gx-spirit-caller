@@ -1,12 +1,14 @@
 #include "game/ov006_tables.h"
 
+#define SHOWN_COPIES (LIST_ICONS - LIST_ICON_FIRST_COPY)
+
 /* The icons on the buttons for the sort order and the filters, with their shadows, and below the
  * lists a small card for each copy of the chosen one. A request that still has to run counts
  * already. */
 int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
-    int counts[5];
-    int lists[9];
-    int indices[9];
+    int counts[LISTS];
+    int lists[SHOWN_COPIES];        /* LIST_... of each small card */
+    int indices[SHOWN_COPIES];      /* and which copy it is there */
     CardStore *store;
     CardListIcon *icon;
     ScreenPoint *point;
@@ -40,31 +42,31 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
     case PAGE_DECK_EDIT:
     case PAGE_DECK_TUNE:
     case PAGE_LIMIT_LIST:
-        first = 0;
-        last = 3;
+        first = LIST_TRUNK;
+        last = LIST_FUSION;
         break;
     case PAGE_SIDE_EXCHANGE:
-        first = 1;
-        last = 2;
+        first = LIST_DECK;
+        last = LIST_SIDE;
         break;
     case PAGE_TRADE_LIST:
-        first = 0;
-        last = 1;
+        first = LIST_TRUNK;
+        last = LIST_DECK;
         break;
     case PAGE_CARD_LIST:
-        first = 0;
-        last = 0;
+        first = LIST_TRUNK;
+        last = LIST_TRUNK;
         break;
     default:
-        first = 1;
-        last = 3;
+        first = LIST_DECK;
+        last = LIST_FUSION;
         break;
     }
     for (k = 0; k < LISTS; k++) {
         counts[k] = 0;
     }
-    for (k = 0; k < 9; k++) {
-        lists[k] = -1;
+    for (k = 0; k < SHOWN_COPIES; k++) {
+        lists[k] = NO_LIST;
         indices[k] = 0;
     }
     if (copies) {
@@ -90,7 +92,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
         }
     }
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < LIST_ICONS; i++) {
         mode = page->mode;
         switch (mode) {
         case PAGE_DECK_EDIT:
@@ -109,22 +111,22 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
             break;
         }
         picture = 0;
-        if (i >= 0 && i <= 15) {
+        if (i >= LIST_ICON_SORT && i <= LIST_ICON_FIRST_COPY - 1) {
             if (!icons) {
                 continue;
             }
             if (mode != PAGE_DECK_EDIT && mode != PAGE_TRADE_LIST && mode != PAGE_DECK_TUNE
-                    && i != 0 && i != 8) {
+                    && i != LIST_ICON_SORT && i != LIST_ICON_FIRST_SHADOW) {
                 continue;
             }
             x = icon->x + 8;
             y = icon->y + 8 + (icon->button == page->button);
             flags = 0x8c1;
-            if (i >= 8 && i <= 15) {
+            if (i >= LIST_ICON_FIRST_SHADOW && i <= LIST_ICON_FIRST_COPY - 1) {
                 flags |= 0x10;
             }
-        } else if (i >= 16 && i <= 24) {
-            pos = i - 16;
+        } else if (i >= LIST_ICON_FIRST_COPY && i <= LIST_ICONS - 1) {
+            pos = i - LIST_ICON_FIRST_COPY;
             if (!copies) {
                 continue;
             }
@@ -288,8 +290,8 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
             break;
         }
         if (page->list == LIST_RELATED) {
-            if (i != 0 && i != 8) {
-                if (i < 16 || i > 24) {
+            if (i != LIST_ICON_SORT && i != LIST_ICON_FIRST_SHADOW) {
+                if (i < LIST_ICON_FIRST_COPY || i > LIST_ICONS - 1) {
                     disabled = 1;
                 }
             }
@@ -297,7 +299,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
         if (disabled) {
             flags |= OBJECT_OFF;
         }
-        sprite = Script_FindObject(page->script, OBJECT_SPRITE, i + 75);
+        sprite = Script_FindObject(page->script, OBJECT_SPRITE, i + LIST_SPRITE_FIRST_ICON);
         ScriptObject_SetValue(sprite, VALUE_PICTURE, i);
         ScriptObject_SetValue(sprite, VALUE_X, x);
         ScriptObject_SetValue(sprite, VALUE_Y, y);

@@ -1,13 +1,12 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_effects.h"
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-/* Ov002_CanActivateEquipWithoutExistingUnion: gate on Ov002_FindAttachedUnion(player, slot, 0) == 0xffff,
- * then return Ov002_FindFreeSpellZone(player) >= 0. */
-
-int Ov002_CanActivateEquipWithoutExistingUnion(Ov002Effect *self) {
-    if (Ov002_FindAttachedUnion(self->player, self->slot, 0) != 0xffff) {
+/* The card carries no Union Monster yet, and a back-row zone is free. */
+int Ov002_CanActivateEquipWithoutExistingUnion(Ov002Effect *effect) {
+    if (Ov002_FindAttachedUnion(effect->player, effect->slot, 0) != NO_LINK) {
         return 0;
     }
-    return Ov002_FindFreeSpellZone(self->player) >= 0;
+    return Ov002_FindFreeSpellZone(effect->player) >= 0;
 }

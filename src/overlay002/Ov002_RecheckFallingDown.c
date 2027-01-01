@@ -24,10 +24,10 @@ int Ov002_RecheckFallingDown(void) {
                 continue;
             }
             flags = SLOT(side, slot).flags;
-            if ((flags >> 6) & 1) {
+            if ((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
                 continue;
             }
-            if (((flags >> 1) | (flags >> 2)) & 1) {
+            if (SLOT_PENDING(flags)) {
                 if (EFFECTS.current == 0) {
                     continue;
                 }

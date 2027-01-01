@@ -33,7 +33,7 @@ void DwcMatch_PollPeerTimers(void) {
                 work->maxMembers = DWC_MATCH->peerCount;
                 work = DWC_MATCH;
                 work->introducedCount = DWC_MATCH->peerCount - 1;
-                DwcMatch_AdvancePeerSetup(0);
+                DwcMatch_AdvancePeerSetup(DWC_SETUP_NEXT_PEER);
                 return;
             }
             timeout->pollTick = OS_GetTick();

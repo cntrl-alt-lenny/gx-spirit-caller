@@ -22,7 +22,7 @@ struct Ov002BoardEntries;
 #include "game/ov002_board.h"
 #include "game/ov002_field.h"
 #include "game/ov002_animation.h"
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 
 enum { TURN_CLOCK_TICKS = 10800, TARGET_TICKS = 32, MAGIC_REFLECTOR_COUNTER = MAGIC_REFLECTOR };
 
@@ -42,7 +42,6 @@ struct SoundEntry;
 extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);
 struct Ov002Dialog;
 extern void Ov002_PhaseDisplayStub(void *unused0, int unused1);
-struct Ov002Dialog;
 struct Ov002StatusPanel;
 
 #define BOARD gOv002_BoardView

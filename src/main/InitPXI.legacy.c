@@ -3,15 +3,16 @@
 #include <nitro/os_time.h>
 #include <nitro/pxi.h>
 
+/* Opens the sound channel to the other processor and waits until that side is ready. */
 void InitPXI(void) {
-    PXI_SetFifoRecvCallback(7, PxiFifoCallback);
+    PXI_SetFifoRecvCallback(PXI_TAG_SOUND, PxiFifoCallback);
     if (IsCommandAvailable() == 0) {
         return;
     }
-    if (PXI_IsCallbackReady(7, 1) != 0) {
+    if (PXI_IsCallbackReady(PXI_TAG_SOUND, 1) != 0) {
         return;
     }
     do {
         OS_SpinWait(100);
-    } while (PXI_IsCallbackReady(7, 1) == 0);
+    } while (PXI_IsCallbackReady(PXI_TAG_SOUND, 1) == 0);
 }

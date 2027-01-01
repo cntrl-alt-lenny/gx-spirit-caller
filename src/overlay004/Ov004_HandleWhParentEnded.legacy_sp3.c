@@ -6,5 +6,5 @@ void Ov004_HandleWhParentEnded(union WmEvent *event) {
         Ov004_SetWhError(arg->error);
         return;
     }
-    Ov004_SetWhState(1);
+    Ov004_SetWhState(RADIO_IDLE);
 }

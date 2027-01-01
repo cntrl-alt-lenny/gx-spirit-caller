@@ -1,3 +1,4 @@
+#include "game/card_ids.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_display_commands.h"
@@ -6,7 +7,6 @@
 #include "../game/ov002_leave_field.h"
 #include "../game/ov002_slot_stats.h"
 
-enum { INFINITE_DISMISSAL = 0x13f8 };
 
 int Ov002_EndPhaseInfiniteDismissal(int turnPlayer) {
     int side, slot, slotMask;

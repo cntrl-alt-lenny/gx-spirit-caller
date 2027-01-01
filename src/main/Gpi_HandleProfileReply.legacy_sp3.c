@@ -105,13 +105,13 @@ int Gpi_HandleProfileReply(GpConnection **connection, GpOperation *operation, ch
         }
     }
     if (!Gpi_CopyCommandValue(line, gGpi_SexKey, value, 0x40)) {
-        info.sex = 0x502;
+        info.sex = GP_SEX_UNKNOWN;
     } else if (value[0] == '0') {
-        info.sex = 0x500;
+        info.sex = GP_SEX_MALE;
     } else if (value[0] == '1') {
-        info.sex = 0x501;
+        info.sex = GP_SEX_FEMALE;
     } else {
-        info.sex = 0x502;
+        info.sex = GP_SEX_UNKNOWN;
     }
     if (!Gpi_CopyCommandValue(line, gGpiPmaskKey, value, 0x40)) {
         info.pmask = -1;

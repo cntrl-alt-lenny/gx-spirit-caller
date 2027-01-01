@@ -136,9 +136,8 @@ typedef struct {
     int step;
     int unk4;                       /* cleared after each step, not used */
 } Password;
-typedef int (*Ov009Step)(void);     /* returns 1 when the step is finished */
 typedef struct {
-    Ov009Step steps[4];    /* Three callbacks and a null terminator. */
+    SceneStep steps[4];   /* Three callbacks and a null terminator. */
     u32 pad[5];
 } PasswordSteps;
 extern PasswordSteps gOv009_PasswordSteps;
@@ -197,13 +196,6 @@ extern void Ov009_PulseColours(Keypad *keypad, u16 *dest, const u16 *colours, in
 /* The value that all scripts share; the script of the scene waits for the flag. */
 #define SHARED_FLAGS 0
 #define SHARED_FLAG_END 1
-
-/* The card that main shows with its text (/Duel2D/page_lr) */
-/* CardText_Init  sets it up */
-/* CardText_HasMore  is there more text? */
-/* CardText_TurnPage  turns the page */
-/* CardText_Update  updates */
-/* CardText_Draw  draws */
 
 /* A cell of the animation that runs. */
 #define CELL(object, n) ((object)->animation->cell + (n) * CELL_SIZE)

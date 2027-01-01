@@ -2,6 +2,7 @@
 #define GAME_MAIN_LOOP_H_
 
 #include "game/geometry_state.h"
+#include "game/hw_registers.h"
 #include "game/keys.h"
 #include "scene.h"
 
@@ -15,7 +16,6 @@ typedef struct {
 } MainLoop;
 extern MainLoop gMainThread;
 
-#define REG_SCANLINE (*(volatile u16 *)0x04000006)
 #define RESET_KEYS (KEY_START | KEY_SELECT | KEY_L | KEY_R)
 
 /* Eight bytes before gKeys. The reset test reads held at 0x5a. */

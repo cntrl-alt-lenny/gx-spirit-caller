@@ -1,7 +1,9 @@
 #include "game/card_text.h"
+#include "game/link_kind.h"
 #include "game/object_model.h"
 #include "game/power.h"
 #include "game/script_objects.h"
+#include "game/shared_work.h"
 #include "game/sound_playback.h"
 #include "game/system_start.h"
 #include "game/task_node.h"
@@ -12,13 +14,6 @@
 #include <nitro/pm.h>
 
 #include "game/main_loop.h"
-
-/* The word the other processor fills with the X and Y buttons and the lid. */
-#define KEYS_FROM_ARM7 (*(u16 *)0x027fffa8)
-#define LID_CLOSED 0x8000
-
-/* LoadQueue_Run: read the next file, or only copy one that is in memory. */
-enum { LOADS_READ = 1, LOADS_COPY = 2 };
 
 extern void Wireless_Update(void);
 extern void Wireless_Shutdown(void);
@@ -34,9 +29,9 @@ void Main_RunLoop(void) {
         Overlay_RunRequest();
         Wireless_Update();
         Task_RunQueues();
-        if ((KEYS_FROM_ARM7 & LID_CLOSED) >> 15) {
+        if ((SHARED_KEYS & SHARED_KEYS_LID) >> 15) {
             PM_SetLCDPower(0);
-            if (Sleep_IsDisabled() == 0 && Link_GetKind() == 0) {
+            if (Sleep_IsDisabled() == 0 && Link_GetKind() == LINK_NONE) {
                 PM_GoSleepMode(12, 0, 0);
                 GX_DispOn();
             }
@@ -48,7 +43,7 @@ void Main_RunLoop(void) {
         }
         /* Soft reset: only without a link, and only after a frame in which not all of its keys were
          * held. */
-        if (Link_GetKind() == 0) {
+        if (Link_GetKind() == LINK_NONE) {
             if ((gSharedState_KeysBase.keys.held & RESET_KEYS) == RESET_KEYS) {
                 if (gMainThread.shared.resetEnabled &&
                     (OS_GetConsoleType() & 0xf0000000) == 0x80000000) {
@@ -87,7 +82,7 @@ void Main_RunLoop(void) {
             gMainThread.shared.finishLoads = 0;
         } else {
             /* Upload while the screens are not being drawn. */
-            while ((int)REG_SCANLINE >= 191 && (int)REG_SCANLINE < 208) {
+            while ((int)REG_VCOUNT >= 191 && (int)REG_VCOUNT < 208) {
                 if (gMainThread.shared.poll && gMainThread.shared.poll()) {
                     break;
                 }

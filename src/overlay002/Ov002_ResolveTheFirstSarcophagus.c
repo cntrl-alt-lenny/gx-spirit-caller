@@ -22,7 +22,7 @@ int Ov002_ResolveTheFirstSarcophagus(Ov002Effect *effect, Ov002Effect *previous)
     if (effect->effectNegated) {
         return 0;
     }
-    if (effect->event == 5) {
+    if (effect->event == EVENT_END_PHASE) {
         player = effect->player;
         slot = effect->slot;
         counter = DUEL.players[player & 1].slots[slot].counter;

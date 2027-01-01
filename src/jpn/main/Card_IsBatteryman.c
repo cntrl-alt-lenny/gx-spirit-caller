@@ -1,4 +1,4 @@
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/card_tests.h"
 
 int Card_IsBatteryman(int card) {

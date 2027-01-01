@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/script_layers.h"
 #include "game/script_objects.h"
 
@@ -7,28 +8,28 @@ int Script_SetBackgroundPriority(ScriptBackground *o) {
 
     switch (index) {
     case 0:
-        *(unsigned short *)0x04000008 = (*(unsigned short *)0x04000008 & ~3) | value;
+        REG_BG0CNT = (REG_BG0CNT & ~3) | value;
         break;
     case 1:
-        *(unsigned short *)0x0400000a = (*(unsigned short *)0x0400000a & ~3) | value;
+        REG_BG1CNT = (REG_BG1CNT & ~3) | value;
         break;
     case 2:
-        *(unsigned short *)0x0400000c = (*(unsigned short *)0x0400000c & ~3) | value;
+        REG_BG2CNT = (REG_BG2CNT & ~3) | value;
         break;
     case 3:
-        *(unsigned short *)0x0400000e = (*(unsigned short *)0x0400000e & ~3) | value;
+        REG_BG3CNT = (REG_BG3CNT & ~3) | value;
         break;
     case 4:
-        *(unsigned short *)0x04001008 = (*(unsigned short *)0x04001008 & ~3) | value;
+        REG_DB_BG0CNT = (REG_DB_BG0CNT & ~3) | value;
         break;
     case 5:
-        *(unsigned short *)0x0400100a = (*(unsigned short *)0x0400100a & ~3) | value;
+        REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | value;
         break;
     case 6:
-        *(unsigned short *)0x0400100c = (*(unsigned short *)0x0400100c & ~3) | value;
+        REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | value;
         break;
     case 7:
-        *(unsigned short *)0x0400100e = (*(unsigned short *)0x0400100e & ~3) | value;
+        REG_DB_BG3CNT = (REG_DB_BG3CNT & ~3) | value;
         break;
     }
     return 1;

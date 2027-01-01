@@ -8,7 +8,14 @@ CopiesPage gOv008_CopiesPage = {0};
 
 /* The arithmetic of the original for a step back: 0xffff, not -1. */
 #define PREVIOUS(row) ((u16)((row) + 0xffff))
-#define SCROLL_UP 0xfffc            /* -SCROLL_STEPS */
+#define SCROLL_UP 0xfffc            /* -SCROLL_STEPS, as the u16 CopiesPage.scroll has it */
+
+/* Where the copies are, in pixels. */
+#define ONE_ROW_TOP 56
+#define COPY_ROW_STEP 70
+#define COPIES_WIDTH 232
+#define COPIES_WIDTH_WITH_BAR 200
+#define COPY_SCROLL_STEP 18         /* COPY_ROW_STEP / SCROLL_STEPS, rounded up */
 
 /* Opens the page for the selected pack; the total price stays. With `reset` everything is
  * cleared. */
@@ -130,19 +137,19 @@ void Ov008_TouchCopiesPage(void) {
 
     /* The places as in Ov008_DrawCopies, but two rows start one pixel higher here (22, not 23). */
     count = gOv008_Shop.packs[gOv008_PackList.selected].stock;
-    top = count > COPIES_IN_ROW ? 22 : 56;
+    top = count > COPIES_IN_ROW ? 22 : ONE_ROW_TOP;
     count -= gOv008_CopiesPage.firstRow * COPIES_IN_ROW;
     if (count > COPIES_IN_ROW * COPY_ROWS) {
         count = COPIES_IN_ROW * COPY_ROWS;
     }
     if (gOv008_Shop.packs[gOv008_PackList.selected].stock > COPIES_IN_ROW * COPY_ROWS) {
-        half = 200 / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
+        half = COPIES_WIDTH_WITH_BAR / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
     } else {
-        half = 232 / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
+        half = COPIES_WIDTH / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
     }
     for (i = 0; i < count; i++) {
         copyX = half * (i % COPIES_IN_ROW * 2 + 1) - 4;
-        copyY = top + i / COPIES_IN_ROW * 70;
+        copyY = top + i / COPIES_IN_ROW * COPY_ROW_STEP;
         if (Ov008_IsTouched(copyX, copyY, copyX + 32, copyY + 64)) {
             old = gOv008_CopiesPage.cursor;
             gOv008_CopiesPage.cursor = i;
@@ -207,14 +214,14 @@ void Ov008_DrawCopies(int scroll) {
     Sprite sprite;
 
     row = gOv008_CopiesPage.firstRow;
-    top = stock > COPIES_IN_ROW ? 23 : 56;
+    top = stock > COPIES_IN_ROW ? 23 : ONE_ROW_TOP;
     slot = gOv008_PackList.first % LIST_SLOTS + gOv008_PackList.column;
     if (scroll != 0) {
         if (scroll > 0) {
-            offset = (SCROLL_STEPS - scroll) * 18;
+            offset = (SCROLL_STEPS - scroll) * COPY_SCROLL_STEP;
             row--;
         } else {
-            offset = scroll * -18;
+            offset = scroll * -COPY_SCROLL_STEP;
         }
         copy = row * COPIES_IN_ROW;
         count -= copy;
@@ -236,9 +243,9 @@ void Ov008_DrawCopies(int scroll) {
     }
 
     if ((u32)stock > COPIES_IN_ROW * COPY_ROWS) {
-        half = 200 / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
+        half = COPIES_WIDTH_WITH_BAR / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
     } else {
-        half = 232 / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
+        half = COPIES_WIDTH / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
     }
     if (slot > LIST_SLOTS - 1) {
         slot -= LIST_SLOTS;
@@ -246,7 +253,7 @@ void Ov008_DrawCopies(int scroll) {
     for (i = 0; i < count; i++) {
         sprite.attr2 = (slot * 16 + TILE_PACKS) | ATTR2_PRIORITY(3);
         x = half * ((i % COPIES_IN_ROW) * 2 + 1) - 4;
-        y = (i / COPIES_IN_ROW) * 70 + top;
+        y = (i / COPIES_IN_ROW) * COPY_ROW_STEP + top;
         sprite.attr01 = ATTR01_Y(y - offset) | (ATTR01_32X64 | ATTR01_256_COLOURS) | ATTR01_X(x);
         COPY_SPRITE(&sprite);
         if (i == gOv008_CopiesPage.cursor && scroll == 0) {

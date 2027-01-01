@@ -1,9 +1,6 @@
 #include "game/deck.h"
 #include "game/player_rewards.h"
 #include "game/system_calls.h"
-
-struct SavedSystem;
-
 #include "game/spirit_tables.h"
 
 void PlayerTitle_CheckDuelists(int unusedDuelist) {
@@ -12,7 +9,7 @@ void PlayerTitle_CheckDuelists(int unusedDuelist) {
 
     GetSystemWork();
     people = gPlayerTitleRequiredPeople;
-    if (PlayerTitle_IsUnlocked(0x18) != 0) {
+    if (PlayerTitle_IsUnlocked(TITLE_ALL_PEOPLE) != 0) {
         return;
     }
     {
@@ -25,5 +22,5 @@ void PlayerTitle_CheckDuelists(int unusedDuelist) {
             }
         }
     }
-    PlayerTitle_Unlock(0x18);
+    PlayerTitle_Unlock(TITLE_ALL_PEOPLE);
 }

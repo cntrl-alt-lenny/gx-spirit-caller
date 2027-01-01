@@ -11,15 +11,11 @@ struct Gt2Socket;
 
 int Dwc_EndMatch(void) {
     DwcSession *session;
-    int state;
 
-    if (gDwcControl == 0 || Dwc_HasError()) {
-        goto noMatch;
-    }
-    session = gDwcControl;
-    state = session->state;
-    if (state != DWC_SESSION_MATCHING && state != DWC_SESSION_MATCHED) {
-    noMatch:
+    /* session is set inside the test: set after it, the pointer would be loaded a second time. */
+    if (gDwcControl == 0 || Dwc_HasError() != 0
+        || ((session = gDwcControl)->state != DWC_SESSION_MATCHING
+            && session->state != DWC_SESSION_MATCHED)) {
         return -1;
     }
 

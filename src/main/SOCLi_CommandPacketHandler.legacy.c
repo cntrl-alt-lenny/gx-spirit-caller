@@ -1,7 +1,5 @@
-/* SOCLi_CommandPacketHandler: worker thread. Peek a task, run it, then take it off the queue
- * and deliver its result with interrupts off. A null task ends the thread. The
- * loop never exits at the bottom, so the epilogue after it (0x0206be1c) is
- * unreachable. */
+/* The thread of a command pipe. It runs the oldest task, and only then takes it off the queue and
+ * delivers its result, with interrupts off. A null task ends the thread. */
 #include "game/thread_ops.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>

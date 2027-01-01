@@ -4,38 +4,39 @@
 
 typedef unsigned char u8;
 
-void NNSi_G3dFuncSbc_MTX(G3dRenderState *o) {
-    if (!(o->flags & 0x200) && (o->flags & 1)) {
-        u8 st;
-        int busy;
-        int v;
-        if (o->callback[G3D_SBC_MTX] != 0) {
-            st = o->callbackTiming[G3D_SBC_MTX];
+/* The matrix command: loads the matrix in slot pc[1] of the stack, if the node shows. */
+void NNSi_G3dFuncSbc_MTX(G3dRenderState *state) {
+    if (!(state->flags & G3D_STATE_SKIP_DRAWING) && (state->flags & G3D_STATE_VISIBLE)) {
+        u8 timing;
+        int skip;
+        int matrix;
+        if (state->callback[G3D_SBC_MTX] != 0) {
+            timing = state->callbackTiming[G3D_SBC_MTX];
         } else {
-            st = 0;
+            timing = 0;
         }
-        if (st == 1) {
-            o->flags &= ~0x40;
-            o->callback[G3D_SBC_MTX](o);
-            if (o->callback[G3D_SBC_MTX] != 0) {
-                st = o->callbackTiming[G3D_SBC_MTX];
+        if (timing == 1) {
+            state->flags &= ~G3D_STATE_SKIP;
+            state->callback[G3D_SBC_MTX](state);
+            if (state->callback[G3D_SBC_MTX] != 0) {
+                timing = state->callbackTiming[G3D_SBC_MTX];
             } else {
-                st = 0;
+                timing = 0;
             }
-            busy = o->flags & 0x40;
+            skip = state->flags & G3D_STATE_SKIP;
         } else {
-            busy = 0;
+            skip = 0;
         }
-        if (busy == 0) {
-            v = o->pc[1];
-            if (!(o->flags & 0x100)) {
-                NNS_G3dGeBufferOP_N(0x14, &v, 1);
+        if (skip == 0) {
+            matrix = state->pc[1];
+            if (!(state->flags & G3D_STATE_NO_GE_COMMANDS)) {
+                NNS_G3dGeBufferOP_N(0x14, &matrix, 1);
             }
         }
-        if (st == 3) {
-            o->flags &= ~0x40;
-            o->callback[G3D_SBC_MTX](o);
+        if (timing == 3) {
+            state->flags &= ~G3D_STATE_SKIP;
+            state->callback[G3D_SBC_MTX](state);
         }
     }
-    o->pc += 2;
+    state->pc += 2;
 }

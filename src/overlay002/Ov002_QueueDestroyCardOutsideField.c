@@ -1,6 +1,5 @@
 #include "game/ov002_effect.h"
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
 #include "game/card_text.h"
@@ -11,8 +10,6 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
-
-enum { EVENT_LEFT_FOR_PILE = 30 };      /* the destination is the graveyard or the removed cards */
 
 /* A trigger word: 0x200000 is for a card on the field, 0x400000 for one that is not. */
 #define PILE_TRIGGER (EVENT_LEFT_FOR_PILE << 25)

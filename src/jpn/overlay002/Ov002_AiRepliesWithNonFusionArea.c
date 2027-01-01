@@ -1,5 +1,5 @@
 #include "../game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 
 u32 Ov002_AiRepliesWithNonFusionArea(Ov002Effect *effect, Ov002Effect *previous) {
     switch (previous->id) {

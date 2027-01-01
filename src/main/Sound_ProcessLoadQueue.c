@@ -1,6 +1,14 @@
 #include "game/sound_load.h"
 #include "game/sound_mutexes.h"
 
+#include <nitro/os_thread.h>
+#include <nitro/os_irq.h>
+#include <nitro/os_sync.h>
+#include <nnsys/fnd.h>
+#include <nnsys/snd_arc.h>
+#include "game/sound.h"
+#include "game/hw_registers.h"
+
 /* One pass of the load thread (Sound_RunLoadThread): finishes the requests whose blocks are
  * loaded, then reads the waiting blocks from the card, highest priority first. Returns 1 if there
  * may be more to do.
@@ -10,19 +18,10 @@
  * Sound_PrepareBankWaveData, among others, store 0x81 there, and neither takes gSoundLoaderMutex
  * itself. Sound_LoadData and Sound_LoadSoundData take it around resource preparation.
  *
- * Sound_UnlockForWaitingLoad unlocks the mutex itself before it returns 1, so the two early returns after it
- * do not.
+ * Sound_UnlockForWaitingLoad unlocks the mutex itself before it returns 1, so the two early
+ * returns after it do not.
  *
  * finishRequest: the original has one copy of this block. */
-#include <nitro/os_thread.h>
-#include <nitro/os_irq.h>
-#include <nitro/os_sync.h>
-#include <nnsys/fnd.h>
-#include <nnsys/snd_arc.h>
-#include "game/sound.h"
-
-#define REG_VCOUNT (*(volatile unsigned short *)0x04000006)
-
 int Sound_ProcessLoadQueue(void) {
     int i;
     int active = 0;
@@ -90,7 +89,7 @@ finishRequest:
     }
     if (active <= 0) {
         gSoundLoadState.requestFlags = 0;
-        OS_UnlockMutex((OSMutex *)&gSoundLoaderMutex);
+        OS_UnlockMutex(&gSoundLoaderMutex);
         return 0;
     } else {
         int completed, count;
@@ -139,7 +138,7 @@ finishRequest:
                 block->slot = freeSlot;
                 freeSlot->owner = block;
                 freeSlot->priority = block->priority;
-                freeSlot->state = 1;
+                freeSlot->state = SOUND_READ_ACTIVE;
                 block->state = SOUND_BLOCK_READING;
             }
             case SOUND_BLOCK_READING:
@@ -149,17 +148,20 @@ finishRequest:
                     block->slot = 0;
                     continue;
                 }
-                if (slot->state == 1) {
+                if (slot->state == SOUND_READ_ACTIVE) {
                     int amount = block->remaining;
                     int position = block->size - amount;
                     if (amount != 0) {
                         int lines;
-                        if (amount > 0x200) {
-                            amount = 0x200;
+                        if (amount > SOUND_READ_CHUNK) {
+                            amount = SOUND_READ_CHUNK;
                             if (position == 0) {
-                                amount = -512;
+                                /* Negative: may stop at the next multiple of 512 in the card. */
+                                amount = -SOUND_READ_CHUNK;
                             }
                         }
+                        /* No read on scan lines 183 to 223 of the 263-line frame: the slot
+                         * is given back and the block waits for the next pass. */
                         lines = 182 - REG_VCOUNT;
                         if (lines <= -42) {
                             lines += 263;
@@ -169,20 +171,21 @@ finishRequest:
                             block->slot->owner = 0;
                             block->slot = 0;
                         } else {
-                            int result = Sound_ReadArchiveFile((int *)slot, block->id,
+                            int result = Sound_ReadArchiveFile(&slot->romBase, block->id,
                                                        SOUND_BLOCK_DATA(block), amount, position,
                                                        block->fileOffset);
                             if (result < 0) {
-                                slot->state = -1;
+                                slot->state = SOUND_READ_FAILED;
                             } else {
                                 block->remaining -= result;
-                                slot->state = 0;
+                                slot->state = SOUND_READ_DONE;
                             }
                         }
                     }
                 }
+                /* SOUND_READ_FAILED or SOUND_READ_DONE */
                 if ((unsigned int)(slot->state + 1) <= 1) {
-                    if (slot->state != 0) {
+                    if (slot->state != SOUND_READ_DONE) {
                         block->state = SOUND_BLOCK_FAILED;
                     } else {
                         block->state = SOUND_BLOCK_WAITING;
@@ -192,7 +195,7 @@ finishRequest:
                             count--;
                             irq = OS_DisableIrq();
                             block->state = SOUND_BLOCK_READY;
-                            if (!(block->id & SOUND_ID_BUILT)) {
+                            if (!(block->id & SOUND_ID_FULL)) {
                                 NNS_SndArcSetFileAddress(block->id,
                                                          SOUND_BLOCK_DATA(block));
                             }
@@ -206,6 +209,6 @@ finishRequest:
             }
         }
     }
-    OS_UnlockMutex((OSMutex *)&gSoundLoaderMutex);
+    OS_UnlockMutex(&gSoundLoaderMutex);
     return 1;
 }

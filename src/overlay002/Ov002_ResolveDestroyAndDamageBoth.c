@@ -3,11 +3,6 @@
 #include "game/ov002_costs.h"
 #include "game/ov002_events.h"
 
-/*
- * Ov002_BeginEventGroup  Opens a group of events.
- * Ov002_EndEventGroup  Closes it.
- */
-
 /* Tries to destroy the face-up target. If that succeeds, requests damage to both players, the
  * opponent first: the target's ATK for Ring of Destruction, else 1000. */
 int Ov002_ResolveDestroyAndDamageBoth(Ov002Effect *effect) {

@@ -211,6 +211,7 @@ void Ov003_AddCoins(Janken *janken) {
             if (side == SIDE_PLAYER) {
                 engine = ENGINE_SUB;
                 coin = data->playerHand + COIN_HAND;
+                /* 28 off here and on again below: it only matches so, as in three cases below. */
                 y = COIN_EDGE_Y - 28;
                 frame = 0;
             } else {

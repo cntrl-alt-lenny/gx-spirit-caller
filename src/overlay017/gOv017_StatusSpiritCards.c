@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov017_core.h"
 
 /* The cards of the 16 spirits: 0 is no spirit. gOv017_ListSpiritCards is the same. */

@@ -6,8 +6,8 @@
 #include "game/sound.h"
 #include "game/library_objects.h"
 
-/* Assigns to a loaded bank the wave archives it names. */
-static inline int link_refs(int bankNo) {
+/* Assigns to a loaded bank the wave archives it names: up to four, 0xffff for none. */
+static inline int linkWaveArchives(int bankNo) {
     SoundBankInfo *info;
     void *bank;
     unsigned int i;
@@ -23,8 +23,10 @@ static inline int link_refs(int bankNo) {
     for (i = 0; i < 4; ++i) {
         if (info->waveArcNo[i] != 0xffff) {
             SoundWaveArcInfo *waveArcInfo = NNS_SndArcGetWaveArcInfo(info->waveArcNo[i]);
+
             if (waveArcInfo != 0) {
                 void *waveArc = NNS_SndArcGetFileAddress(waveArcInfo->fileId);
+
                 if (waveArc == 0) {
                     return 0;
                 }
@@ -82,6 +84,7 @@ int Sound_LoadInstrumentWaves(SoundLoadRequest *request, int flags) {
         int count = SND_GetWaveDataCount(waveArc);
         int twice = count * 2;
         int bytes = count * 4;
+
         if (waveArc->waveOffset[twice] == 0) {
             Copy32(waveArc->waveOffset, waveArc->waveOffset + waveArc->waveCount, bytes);
             Fill32(0, waveArc->waveOffset, bytes);
@@ -91,10 +94,12 @@ int Sound_LoadInstrumentWaves(SoundLoadRequest *request, int flags) {
     }
     if (!(request->steps & SOUND_BANK_WAVES_LISTED)) {
         int waveArcNo = work->waveArcNo;
+
         Snd_ResetInstrumentCursor(&cursor, bank);
         while (SND_GetNextInstData(bank, &inst, &cursor)) {
             if (inst.type == 1 && inst.param.waveArcSlot == 0) {
                 unsigned int waveNo = inst.param.waveNo;
+
                 if (waveNo >= (unsigned int)work->waveCount) {
                     return -1;
                 }
@@ -117,6 +122,7 @@ int Sound_LoadInstrumentWaves(SoundLoadRequest *request, int flags) {
         int irq = OS_DisableIrq();
         int i;
         int ok;
+
         for (i = 0; i < work->waveCount; ++i) {
             block = waves[i];
             if (block != 0) {
@@ -129,7 +135,7 @@ int Sound_LoadInstrumentWaves(SoundLoadRequest *request, int flags) {
                 }
             }
         }
-        ok = link_refs(work->bankNo);
+        ok = linkWaveArchives(work->bankNo);
         if (!ok) {
             OS_RestoreIrq(irq);
             return -1;

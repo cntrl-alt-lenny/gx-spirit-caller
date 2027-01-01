@@ -11,12 +11,12 @@
 #include <nitro/os_sync.h>
 #include <runtime/string.h>
 #include "game/wireless.h"
+#include "game/hw_registers.h"
 
 #define PARENT_MAX 32
 #define QUEUE_LENGTH 32
 #define PACKET_SIZE 16     /* two bytes of header, then the data */
 #define PARENT_TIMEOUT 150 /* frames until a parent is forgotten */
-#define REG_IME (*(volatile u16 *)0x04000208)
 
 /* The high byte of the header. Longer data has all its packets but the last on CHANNEL_PART. */
 #define CHANNEL_PART 255

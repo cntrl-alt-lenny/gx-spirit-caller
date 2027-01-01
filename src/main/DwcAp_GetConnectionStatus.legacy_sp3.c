@@ -1,6 +1,5 @@
-/* DwcAp_GetConnectionStatus: classify DwcAp_GetState()'s status byte into a small
- * category code via a sequence of unsigned range/equality checks,
- * falling through to DwcAp_GetConnectionError() (tail call) for anything unmatched. */
+/* How far the connection is, from the detailed state: 0 not begun, 1 to 3 on the way, 5 connected,
+ * 4 for three states that are neither (meaning open), and the error, below 0, after a failure. */
 
 #include "game/dwc_ap.h"
 

@@ -1,11 +1,11 @@
+/* Loader of overlays and files. Its state is defined here, because the original loads the address
+ * twice in three functions. mwccarm 2.0 does that only in the file that defines the variable. */
 #include "game/picture_files.h"
 #include "game/file_io.h"
 #include "game/heap_ops.h"
 #include "game/system_start.h"
 #include "game/language_paths.h"
 
-/* Loader of overlays and files. Its state is defined here, because the original loads the address
- * twice in three functions. mwccarm 2.0 does that only in the file that defines the variable. */
 #include <nitro/fs.h>
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
@@ -155,9 +155,11 @@ void *File_Load(const char *path, int alignment, int group) {
         File_Read(&file, &header, offset);
         DC_StoreRange(&header, offset);
         dst = Memory_AllocForGroup(UNPACKED_SIZE(header), alignment, group);
+        /* offset is 4 here: it serves as the alignment */
         available = Heap_GetLargestAlignedSpace(gMemoryState.heap, offset);
         if (available >= size) {
             void *buffer = Memory_AllocForGroup(size, alignment, group);
+
             FS_SeekFile(&file, 0, 0);
             File_Read(&file, buffer, size);
             FS_CloseFile(&file);
@@ -186,6 +188,7 @@ void *File_Load(const char *path, int alignment, int group) {
     } else {
         int size = file.open.file.bottom - file.open.file.top;
         void *buffer = Memory_AllocForGroup(size, alignment, group);
+
         File_Read(&file, buffer, size);
         FS_CloseFile(&file);
         DC_FlushRange(buffer, size);
@@ -244,9 +247,11 @@ int File_LoadTo(const char *path, void *dst, int unused) {
 
         File_Read(&file, &header, offset);
         DC_StoreRange(&header, offset);
+        /* offset is 4 here: it serves as the alignment, twice */
         available = Heap_GetLargestAlignedSpace(gMemoryState.heap, offset);
         if (available >= size) {
             void *buffer = Memory_AllocForGroup(size, offset, 0);
+
             FS_SeekFile(&file, 0, 0);
             File_Read(&file, buffer, size);
             FS_CloseFile(&file);
@@ -274,6 +279,7 @@ int File_LoadTo(const char *path, void *dst, int unused) {
         return UNPACKED_SIZE(header);
     } else {
         int size = file.open.file.bottom - file.open.file.top;
+
         File_Read(&file, dst, size);
         FS_CloseFile(&file);
         DC_StoreRange(dst, size);
@@ -300,6 +306,7 @@ int String_Find(const char *text, const char *pattern) {
         if (pattern[0] == text[i]) {
             int j;
             int different = 0;
+
             for (j = 0; j < length; j++) {
                 if (text[i + j] != pattern[j]) {
                     different = 1;
@@ -326,6 +333,7 @@ void Overlay_Request(int first, int second, SceneStep start) {
 /* Does the change, if one was asked for. */
 void Overlay_RunRequest(void) {
     MemoryState *memory = &gMemoryState;
+
     if (!gMemoryState.pending) {
         return;
     }

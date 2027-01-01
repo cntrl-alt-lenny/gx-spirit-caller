@@ -9,26 +9,25 @@
 #include "game/ov002_prompt.h"
 #include "game/ov002_queue.h"
 #include "game/ov002_queue_moves.h"
+#include "game/ov002_result.h"
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-/* Trigger words of cards that are not in a slot: category 2, with the area in place of the slot. */
-#define OFF_FIELD_TRIGGER_BITS(event, area) (((event) << 25) | (2 << 21) | ((area) << 16))
-enum { ACTION_DRAW = 12 };                      /* DUEL.selectedAction */
-
-/* The steps of the Draw Phase. Steps 7 and 8 repeat until no chain comes. Returns 1 when the phase
- * is over or skipped. */
+/* Runs the Draw Phase, one step of DUEL.stepState per call. Returns 1 when it is over or skipped.
+ * 0: enter the phase, or skip it. 1: two effects about the hand (0x1911, 0x1504). 2: Penalty Game
+ * skips the draw. 3: cards that can act before the draw. 4-5: the player draws or uses a card.
+ * 6: draw. 7-8: the event and its chains, until no chain comes. */
 int Ov002_RunDrawPhase(void) {
     int player = DUEL.turnPlayer;
     u32 flags = SLOT(player, PLAYER_EFFECTS).flags;
-    int skipTurn = (flags >> 24) & 1;
+    int skipTurn = (flags >> PLAYER_TURN_SKIPPED_BIT) & 1;
     int blockedOrGraveIndex;                    /* step 0: the draw is skipped; step 3: an index */
     int skipDraw;
     int copy;
     Ov002Player *row;
     u32 trigger;
 
-    if ((flags & 1) || skipTurn) {
+    if ((flags & (1 << PLAYER_SKIP_DRAW_BIT)) || skipTurn) {
         blockedOrGraveIndex = 1;
     } else {
         blockedOrGraveIndex = 0;
@@ -39,13 +38,14 @@ int Ov002_RunDrawPhase(void) {
         if (skipDraw | Ov002_SlotHasEffect(player, PLAYER_EFFECTS, RECKLESS_GREED)) {
             if (PLAYER_TYPE[player] == COMPUTER_PLAYER && Ov002_IsLockedByYataGarasu(player)) {
                 Ov002_QueueCommand(
-                        (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_LOSE_DUEL), 5, 0, 0);
+                        (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_LOSE_DUEL),
+                        RESULT_YATA_LOCK, 0, 0);
             } else if (skipTurn) {
                 Ov002_ShowPrompt(player, 0x132);
             } else {
                 Ov002_ShowPrompt(player, 0x133);
             }
-            Ov002_QueueSetPlayerFlag(player, 0, 0);
+            Ov002_QueueSetPlayerFlag(player, PLAYER_SKIP_DRAW_BIT, 0);
             return 1;
         }
         Ov002_QueueCommand(

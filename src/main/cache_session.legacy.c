@@ -1,51 +1,52 @@
 #include "game/secure_session.h"
 #include "game/cps.h"
 
-/* cache_session: store (g, key, port) in the 4-entry cache: reuse the entry
- * matching (key, port), else the first free one, else the oldest. */
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
+#define AGE_OF_FREE 0xffffffff /* a free entry is taken before the oldest one */
 
-
-void cache_session(CpsSsl *g, unsigned int key, unsigned int port) {
+/* Keeps the id and the master secret of a session for next time: in the entry with this address and
+ * port, else in a free one, else in the oldest. */
+void cache_session(CpsSsl *ssl, unsigned int address, unsigned int port) {
     CpsSslSession *best;
     int irq;
     unsigned int now;
     int i;
-    unsigned int best_age;
-    CpsSslSession *e;
+    unsigned int bestAge;
+    CpsSslSession *entry;
 
     irq = OS_DisableIrq();
     now = (unsigned int)(OS_GetTick() >> 16);
     best = gSslSessionCache;
-    best_age = 0;
+    bestAge = 0;
     i = 0;
-    e = gSslSessionCache;
-    for (; i < 4; i++, e++) {
-        if (e->used != 0 && key != 0 && key == e->address && port != 0 && port == e->port) {
-            best = e;
+    entry = gSslSessionCache;
+    for (; i < CPS_SSL_SESSION_COUNT; i++, entry++) {
+        if (entry->used != 0 && address != 0 && address == entry->address && port != 0 &&
+            port == entry->port) {
+            best = entry;
             break;
         }
-        if (best_age != 0xffffffff) {
-            if (e->used == 0) {
-                best_age = 0xffffffff;
-                best = e;
+        if (bestAge != AGE_OF_FREE) {
+            if (entry->used == 0) {
+                bestAge = AGE_OF_FREE;
+                best = entry;
             } else {
-                unsigned int age = now - e->tick;
+                unsigned int age = now - entry->tick;
 
-                if (age > best_age) {
-                    best_age = age;
-                    best = e;
+                if (age > bestAge) {
+                    bestAge = age;
+                    best = entry;
                 }
             }
         }
     }
-    MI_CpuCopyBytes((char *)g + 0x74, best, 0x20);
-    MI_CpuCopyBytes(g, best->masterSecret, 0x30);
+    MI_CpuCopyBytes(ssl->at74.sessionId, best->id, CPS_SSL_SESSION_ID_SIZE);
+    MI_CpuCopyBytes(ssl->masterSecret, best->masterSecret, CPS_SSL_SECRET_SIZE);
     best->tick = now;
     best->used = 1;
-    best->address = key;
+    best->address = address;
     best->port = port;
     OS_RestoreIrq(irq);
 }

@@ -19,11 +19,11 @@ int Ov002_ResolveAcidTrapHole(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         if (Ov002_IsTargetStillThere(effect, 0, 0) &&
-                DUEL.players[player & 1].slots[(short)slot].value != 0 &&
-                DUEL.players[player & 1].slots[(short)slot].active == 0) {
+                DUEL.players[player & 1].slots[(short)slot].battlePosition != 0 &&
+                DUEL.players[player & 1].slots[(short)slot].faceUp == 0) {
             Ov002_BeginEventGroup();
             Ov002_FlipCardByEffect(effect, player, slot, 1);
-            Ov002_QueueSetSlotFlag(player, slot, 2, 1);
+            Ov002_QueueSetSlotFlag(player, slot, SLOT_SUMMON_PENDING_BIT, 1);
             return 0x7f;
         }
         return 0;
@@ -35,7 +35,7 @@ int Ov002_ResolveAcidTrapHole(Ov002Effect *effect) {
     case 0x7e:
         if (Ov002_GetSlotDefense(player, slot) > 2000) {
             Ov002_FlipCardByEffect(effect, player, slot, 0);
-            Ov002_QueueSetSlotFlag(player, slot, 2, 0);
+            Ov002_QueueSetSlotFlag(player, slot, SLOT_SUMMON_PENDING_BIT, 0);
         } else {
             Ov002_TryDestroySlot(effect, player, slot);
         }

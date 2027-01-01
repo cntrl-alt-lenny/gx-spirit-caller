@@ -18,7 +18,7 @@ int Ov002_TriggerEffectFromCounter(int cardId) {
         side = DUEL.turnPlayer ^ pass;
         for (slot = firstSlot; slot <= lastSlot; slot++) {
             if (cardId == Ov002_GetSlotCardId(side, slot) && SLOT(side, slot).faceUp &&
-                    !(((SLOT(side, slot).flags >> 1) | (SLOT(side, slot).flags >> 2)) & 1) &&
+                    !SLOT_PENDING(SLOT(side, slot).flags) &&
                     SLOT(side, slot).counter) {
                 Ov002_TryTriggerEffect(((side << 31) & 0x80000000) | 0x200000 |
                                                ((slot << 16) & 0x1f0000) | (unsigned short)cardId,

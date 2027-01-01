@@ -19,7 +19,7 @@ int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot) 
         if (card->card.id != 0 && CURSOR_SLOT(row).faceUp != 0) {
             u32 flags = CURSOR_SLOT(row).flags;
 
-            if (!(((flags >> 1) | (flags >> 2)) & 1)) {
+            if (!SLOT_PENDING(flags)) {
                 if (type == Ov002_GetSlotType(player, slot)) {
                     count++;
                 }

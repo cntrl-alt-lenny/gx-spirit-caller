@@ -3,32 +3,34 @@
 
 typedef unsigned short u16;
 
-u16 FX_Atan2Idx(int x, int y) {
-    int base, add, n;
+/* The angle of the point (x, y); 0x10000 is a full turn. Works like FX_Atan2, but the larger side
+ * ends up in `x`. */
+u16 FX_Atan2Idx(int y, int x) {
+    int base, add, numerator;
 
-    if (x > 0) {
-        if (y > 0) {
-            if (y > x) {
-                n = x;
+    if (y > 0) {
+        if (x > 0) {
+            if (x > y) {
+                numerator = y;
                 base = 0;
                 add = 1;
-            } else if (y < x) {
-                n = y;
-                y = x;
+            } else if (x < y) {
+                numerator = x;
+                x = y;
                 base = 0x4000;
                 add = 0;
             } else {
                 return 0x2000;
             }
-        } else if (y < 0) {
-            y = -y;
-            if (y < x) {
-                n = y;
-                y = x;
+        } else if (x < 0) {
+            x = -x;
+            if (x < y) {
+                numerator = x;
+                x = y;
                 base = 0x4000;
                 add = 1;
-            } else if (y > x) {
-                n = x;
+            } else if (x > y) {
+                numerator = y;
                 base = 0x8000;
                 add = 0;
             } else {
@@ -37,31 +39,31 @@ u16 FX_Atan2Idx(int x, int y) {
         } else {
             return 0x4000;
         }
-    } else if (x < 0) {
-        x = -x;
-        if (y < 0) {
-            y = -y;
-            if (y > x) {
+    } else if (y < 0) {
+        y = -y;
+        if (x < 0) {
+            x = -x;
+            if (x > y) {
                 base = -0x8000;
-                n = x;
+                numerator = y;
                 add = 1;
-            } else if (y < x) {
-                n = y;
-                y = x;
+            } else if (x < y) {
+                numerator = x;
+                x = y;
                 base = -0x4000;
                 add = 0;
             } else {
                 return 0xa000;
             }
-        } else if (y > 0) {
-            if (y < x) {
-                n = y;
-                y = x;
+        } else if (x > 0) {
+            if (x < y) {
+                numerator = x;
+                x = y;
                 base = -0x4000;
                 add = 1;
-            } else if (y > x) {
+            } else if (x > y) {
                 base = 0;
-                n = x;
+                numerator = y;
                 add = 0;
             } else {
                 return 0xe000;
@@ -70,16 +72,16 @@ u16 FX_Atan2Idx(int x, int y) {
             return 0xc000;
         }
     } else {
-        if (y >= 0) {
+        if (x >= 0) {
             return 0;
         }
         return 0x8000;
     }
-    if (y == 0) {
+    if (x == 0) {
         return 0;
     }
     if (add) {
-        return base + gAtanIndexTable[Fx_Divide(n, y) >> 5];
+        return base + gAtanIndexTable[Fx_Divide(numerator, x) >> 5];
     }
-    return base - gAtanIndexTable[Fx_Divide(n, y) >> 5];
+    return base - gAtanIndexTable[Fx_Divide(numerator, x) >> 5];
 }

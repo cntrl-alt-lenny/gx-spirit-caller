@@ -1,5 +1,6 @@
 #include "game/datagrams.h"
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 
 /* Gives up on the host: a join fails, a search looks for another one. The callers give a profile
  * id, which is not used. Returns 0 when the matching has failed. */
@@ -11,7 +12,7 @@ int DwcMatch_RestartOrFail(int unused) {
         if (DWC_MATCH->peerCount != 0) {
             DwcMatch_CloseAllPeers();
         }
-        DwcMatch_Fail(6, -80430);
+        DwcMatch_Fail(DWC_ERROR_NETWORK, DWC_DETAIL_HOST_LOST);
         return 0;
     }
 

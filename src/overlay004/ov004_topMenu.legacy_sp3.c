@@ -1,3 +1,4 @@
+#include "game/ov004_cursor_moves.h"
 #include "game/ov004_setup_geometry.h"
 #include "game/ov004_setup_state.h"
 #include "game/ov004_strings.h"
@@ -13,7 +14,7 @@ void Ov004_OpenTopMenu(void) {
     Ov004_LoadTopMenu();
     Ov004_ShowTitle(UI_TITLE_WIFI);
     Ov004_OpenTopMessage(MSG_TOP_MENU, -1, 0);
-    Ov004_ShowTopPicture(4);
+    Ov004_ShowTopPicture(UI_PICTURE_TOP);
     Ov004_ShowCursor(gOv004_TopMenuCursorRects[gOv004_TopMenuChoice].left,
                      gOv004_TopMenuCursorRects[gOv004_TopMenuChoice].right,
                      gOv004_TopMenuCursorRects[gOv004_TopMenuChoice].top,
@@ -39,7 +40,7 @@ void Ov004_FadeInTopMenu(void) {
     Ov004_StartFade(UI_FADE_FROM_WHITE, UI_TOP, UI_BG0, 8);
     Ov004_StartFade(UI_FADE_FROM_WHITE, UI_BOTTOM, UI_BG2 | UI_OBJ, 8);
     Ov004_ShowLayers(UI_TOP, UI_BG0);
-    Ov004_ShowLayers(UI_BOTTOM, 0x14);
+    Ov004_ShowLayers(UI_BOTTOM, UI_BG2 | UI_OBJ);
     Ov004_SetScreen(Ov004_WaitForTopMenuFade);
 }
 
@@ -55,7 +56,7 @@ void Ov004_WaitForTopMenuFade(void) {
 }
 
 void Ov004_WaitForTopMenuBar(void) {
-    if (Ov004_GetBarResult() == -2) {
+    if (Ov004_GetBarResult() == UI_BAR_SLIDING) {
         return;
     }
     Ov004_UnlockButtonBar();
@@ -75,7 +76,7 @@ void Ov004_ReadTopMenuInput(void) {
 
     for (i = 0; i < 2; i++) {
         if (Ov004_IsRectTouched(&gOv004_TopMenuButtons[i])) {
-            Ov004_AnswerButtonBar(1);
+            Ov004_AnswerButtonBar(UI_BAR_RIGHT);
             gOv004_TopMenuChoice = i;
             Ov004_ShowCursor(gOv004_TopMenuCursorRects[gOv004_TopMenuChoice].left,
                              gOv004_TopMenuCursorRects[gOv004_TopMenuChoice].right,
@@ -86,27 +87,27 @@ void Ov004_ReadTopMenuInput(void) {
     }
 
     if (Ov004_IsKeyPressed(UI_KEY_A)) {
-        Ov004_AnswerButtonBar(1);
+        Ov004_AnswerButtonBar(UI_BAR_RIGHT);
         return;
     }
     if (Ov004_IsKeyPressed(UI_KEY_B)) {
-        Ov004_AnswerButtonBar(0);
+        Ov004_AnswerButtonBar(UI_BAR_LEFT);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_UP)) {
-        Ov004_MoveTopMenuCursor(1);
+        Ov004_MoveTopMenuCursor(UI_MOVE_UP);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_DOWN)) {
-        Ov004_MoveTopMenuCursor(3);
+        Ov004_MoveTopMenuCursor(UI_MOVE_DOWN);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_LEFT)) {
-        Ov004_MoveTopMenuCursor(0);
+        Ov004_MoveTopMenuCursor(UI_MOVE_LEFT);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_RIGHT)) {
-        Ov004_MoveTopMenuCursor(2);
+        Ov004_MoveTopMenuCursor(UI_MOVE_RIGHT);
     }
 }
 
@@ -115,11 +116,11 @@ void Ov004_UpdateTopMenu(void) {
 
 void Ov004_HandleTopMenuAnswer(void) {
     switch (Ov004_GetBarResult()) {
-    case 0:
+    case UI_BAR_LEFT:
         Ov004_PlaySound(UI_SOUND_BACK);
         Ov004_SetScreen(Ov004_FadeOutProgram);
         break;
-    case 1:
+    case UI_BAR_RIGHT:
         Ov004_PlaySound(UI_SOUND_DECIDE);
         Ov004_LightTopMenuChoice();
         Ov004_SetScreen(Ov004_CloseTopMenu);
@@ -166,11 +167,12 @@ void Ov004_LeaveTopMenu(void) {
     }
 }
 
+/* The two buttons lie side by side: only left and right move the cursor. */
 void Ov004_MoveTopMenuCursor(int mode) {
-    if (mode == 1) {
+    if (mode == UI_MOVE_UP) {
         return;
     }
-    if (mode == 3) {
+    if (mode == UI_MOVE_DOWN) {
         return;
     }
     gOv004_TopMenuChoice ^= 1;

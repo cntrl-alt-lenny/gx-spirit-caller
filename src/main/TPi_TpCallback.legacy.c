@@ -1,4 +1,5 @@
 #include "game/touch_driver.h"
+#include "game/shared_work.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -16,6 +17,8 @@ typedef union {
 
 extern void OS_HaltForever(void);
 
+/* Takes the answers of the other processor about the touch screen: stores a reading, notes whether
+ * automatic sampling runs, or keeps the error, and tells the callback. */
 void TPi_TpCallback(int unused, unsigned int value, int error) {
     u16 command = (u16)value;
     u16 op = (command & 0x7f00) >> 8;
@@ -24,11 +27,11 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
     if (error) {
         gTpWork.errors |= 1 << op;
         if (gTpWork.callback) {
-            gTpWork.callback(op, 4, 0);
+            gTpWork.callback(op, TP_RESULT_CHANNEL_FAILED, 0);
         }
         return;
     }
-    if (op == 16) {
+    if (op == TP_AUTO_SAMPLE) {
         PackedTouchSample raw;
         TouchSample *sample;
 
@@ -37,14 +40,14 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
             gTpWork.index = 0;
         }
         sample = &gTpWork.samples[gTpWork.index];
-        raw.halves[0] = *(u16 *)0x027fffaa;
-        raw.halves[1] = *(u16 *)0x027fffac;
+        raw.halves[0] = SHARED_TOUCH[0];
+        raw.halves[1] = SHARED_TOUCH[1];
         sample->x = raw.fields.x;
         sample->y = raw.fields.y;
         sample->touch = (u8)raw.fields.touch;
         sample->validity = (u8)raw.fields.validity;
         if (gTpWork.callback) {
-            gTpWork.callback(op, 0, (u8)gTpWork.index);
+            gTpWork.callback(op, TP_RESULT_OK, (u8)gTpWork.index);
         }
         return;
     }
@@ -54,11 +57,11 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
     switch (command & 0xff) {
     case 0:
         switch (op) {
-        case 0: {
+        case TP_REQUEST_SAMPLE: {
             PackedTouchSample raw;
 
-            raw.halves[0] = *(u16 *)0x027fffaa;
-            raw.halves[1] = *(u16 *)0x027fffac;
+            raw.halves[0] = SHARED_TOUCH[0];
+            raw.halves[1] = SHARED_TOUCH[1];
             gTpWork.samplingStatus = 0;
             gTpWork.sample.x = raw.fields.x;
             gTpWork.sample.y = raw.fields.y;
@@ -66,16 +69,16 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
             gTpWork.sample.validity = (u8)raw.fields.validity;
             break;
         }
-        case 1:
+        case TP_REQUEST_AUTO_START:
             gTpWork.samplingStatus = 2;
             break;
-        case 2:
+        case TP_REQUEST_AUTO_STOP:
             gTpWork.samplingStatus = 0;
             break;
         }
         gTpWork.pendingRequests &= ~(1 << op);
         if (gTpWork.callback) {
-            gTpWork.callback(op, 0, 0);
+            gTpWork.callback(op, TP_RESULT_OK, 0);
         }
         return;
     case 4:

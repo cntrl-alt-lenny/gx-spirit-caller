@@ -1,8 +1,7 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-/* Disconnects from the network and waits for the result. Returns 0 for message 14 or -1 on
- * failure. */
+/* Disconnects from the network and waits for the result. Returns 0, or -1 on failure. */
 int Ov004_LeaveAossNetwork(void) {
     int running;
     int result = -1;
@@ -13,7 +12,7 @@ int Ov004_LeaveAossNetwork(void) {
         do {
             OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
             switch ((u32)message) {
-            case 14:
+            case DRIVER_MESSAGE_LEFT:
                 result = 0;
                 running = 0;
                 break;

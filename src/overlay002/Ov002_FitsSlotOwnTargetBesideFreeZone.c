@@ -1,31 +1,27 @@
-/* Ov002_FitsSlotOwnTargetBesideFreeZone: gate chain -- effect->player must equal player, idx must
- * be <5, Ov002_CanTargetSlot(effect,player,idx) must be nonzero, and
- * Ov002_IsSlotUnaffectedByEffect(effect,player,idx) must be ZERO. Then, if idx<4 and
- * Ov002_IsZoneFreeIncludingBattle(player,idx+1) is nonzero, return 1; else if idx>0
- * and Ov002_IsZoneFreeIncludingBattle(player,idx-1) is nonzero, return 1; else 0. */
 #include "ov002_core.h"
 #include "game/ov002_effect.h"
 
-int Ov002_FitsSlotOwnTargetBesideFreeZone(Ov002Effect *effect, int player, int idx) {
+/* A monster of the player that the effect can reach, with a free monster zone next to it. */
+int Ov002_FitsSlotOwnTargetBesideFreeZone(Ov002Effect *effect, int player, int slot) {
     if (effect->player != player) {
         return 0;
     }
-    if (idx >= 5) {
+    if (slot >= 5) {
         return 0;
     }
-    if (Ov002_CanTargetSlot(effect, player, idx) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    if (Ov002_IsSlotUnaffectedByEffect(effect, player, idx) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
-    if (idx < 4) {
-        if (Ov002_IsZoneFreeIncludingBattle(player, idx + 1) != 0) {
+    if (slot < 4) {
+        if (Ov002_IsZoneFreeIncludingBattle(player, slot + 1) != 0) {
             return 1;
         }
     }
-    if (idx > 0) {
-        if (Ov002_IsZoneFreeIncludingBattle(player, idx - 1) != 0) {
+    if (slot > 0) {
+        if (Ov002_IsZoneFreeIncludingBattle(player, slot - 1) != 0) {
             return 1;
         }
     }

@@ -7,8 +7,8 @@ extern void MI_Zero36B(void *dst);
 
 /* The node transform command: gets the node's transform (recorded, animated or from the model) and
  * sends it. mode is the option of the command: 0x40 and 0x60 restore a matrix first, 0x20 and 0x60
- * store one afterwards. With state flag 0x400 the transform is skipped: 0x20 and 0x60 then restore
- * the matrix of slot pc[4] and store nothing, and 0x40 only steps over the command. */
+ * store one afterwards. With G3D_STATE_SKIP_TRANSFORM, 0x20 and 0x60 only restore the matrix of slot
+ * pc[4], and 0x40 only steps over the command. */
 void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
     int node = state->pc[1];
     int length = 4;
@@ -21,8 +21,8 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
     int a, b;
 
     state->node = node;
-    state->flags |= 0x10;
-    if (state->flags & 0x400) {
+    state->flags |= G3D_STATE_NODE_SET;
+    if (state->flags & G3D_STATE_SKIP_TRANSFORM) {
         if (mode == 0x40 || mode == 0x60) {
             length++;
         }
@@ -51,16 +51,16 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
         }
     }
     state->jointResult = &state->tmpJointResult;
-    if (state->callback[6] != 0) {
-        timing = state->callbackTiming[6];
+    if (state->callback[G3D_SBC_NODE_TRANSFORM] != 0) {
+        timing = state->callbackTiming[G3D_SBC_NODE_TRANSFORM];
     } else {
         timing = 0;
     }
     if (timing == 1) {
         state->flags &= ~G3D_STATE_SKIP;
-        state->callback[6](state);
-        if (state->callback[6] != 0) {
-            timing = state->callbackTiming[6];
+        state->callback[G3D_SBC_NODE_TRANSFORM](state);
+        if (state->callback[G3D_SBC_NODE_TRANSFORM] != 0) {
+            timing = state->callbackTiming[G3D_SBC_NODE_TRANSFORM];
         } else {
             timing = 0;
         }
@@ -88,7 +88,7 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
                 nodeData = (unsigned short *)(nodes + *(int *)entry);
                 data = (short *)(nodeData + 2);
                 if (*nodeData & 1) {
-                    result->flags |= 4;
+                    result->flags |= G3D_JOINT_TRANS_ZERO;
                 } else {
                     result->translation[0] = ((int *)data)[0];
                     result->translation[1] = ((int *)data)[1];
@@ -96,7 +96,7 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
                     data += 6;
                 }
                 if (*nodeData & 2) {
-                    result->flags |= 2;
+                    result->flags |= G3D_JOINT_ROT_ZERO;
                 } else if (*nodeData & 8) {
                     pivot = (*nodeData & 0xf0) >> 4;
                     a = data[0];
@@ -133,9 +133,9 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
     }
     if (timing == 2) {
         state->flags &= ~G3D_STATE_SKIP;
-        state->callback[6](state);
-        if (state->callback[6] != 0) {
-            timing = state->callbackTiming[6];
+        state->callback[G3D_SBC_NODE_TRANSFORM](state);
+        if (state->callback[G3D_SBC_NODE_TRANSFORM] != 0) {
+            timing = state->callbackTiming[G3D_SBC_NODE_TRANSFORM];
         } else {
             timing = 0;
         }
@@ -151,7 +151,7 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
     state->jointResult = 0;
     if (timing == 3) {
         state->flags &= ~G3D_STATE_SKIP;
-        state->callback[6](state);
+        state->callback[G3D_SBC_NODE_TRANSFORM](state);
         skip = state->flags & G3D_STATE_SKIP;
     } else {
         skip = 0;

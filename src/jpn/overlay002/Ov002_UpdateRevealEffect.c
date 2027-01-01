@@ -1,7 +1,7 @@
 struct Ov002BoardEntries;
 #include "../game/ov002_strings.h"
 #include "../game/ov002_view.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
 #include "../game/scene2d.h"

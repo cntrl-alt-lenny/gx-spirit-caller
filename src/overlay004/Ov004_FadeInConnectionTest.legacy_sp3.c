@@ -8,7 +8,7 @@ void Ov004_FadeInConnectionTest(void) {
     Ov004_GetScreenArgs(0, &value);
     if (value == 0) {
         Ov004_StartFade(UI_FADE_FROM_WHITE, UI_TOP, UI_BG0, 8);
-        Ov004_ShowLayers(UI_TOP, 1);
+        Ov004_ShowLayers(UI_TOP, UI_BG0);
     }
     Ov004_SetScreen(Ov004_WaitForConnectionTestFade);
 }

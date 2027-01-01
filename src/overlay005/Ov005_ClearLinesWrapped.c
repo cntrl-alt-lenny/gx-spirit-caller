@@ -1,6 +1,6 @@
 #include "game/ov005_local.h"
 
-/* The same with any y: the picture has 256 lines and starts again behind the last one. */
+/* Ov005_ClearLines for any y: the picture has 256 lines and starts again behind the last one. */
 void Ov005_ClearLinesWrapped(TreeList *list, int page, int y, int count) {
     int start = y & 0xff;
 

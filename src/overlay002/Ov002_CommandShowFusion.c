@@ -19,16 +19,16 @@ void Ov002_CommandShowFusion(void) {
 
     switch (state) {
     case 0:
-        Ov002_StartScreenCommand(0x41, player, cardId, 0);
+        Ov002_StartScreenCommand(SCREEN_NOTICE_FUSION, player, cardId, 0);
         COMMAND_QUEUE.step = COMMAND_QUEUE.step + 1;
         return;
 
     case 1: {
         int i;
-        if (Ov002_IsScreenCommandBusy(0x41) != 0) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_NOTICE_FUSION) != 0) {
             return;
         }
-        Ov002_StartScreenCommand(0x35, player, fusionCopy, materialCount);
+        Ov002_StartScreenCommand(SCREEN_FUSION, player, fusionCopy, materialCount);
         for (i = 0; i < materialCount; i++) {
             Ov002CardWord *ownerCard = Ov002_GetListCard(i);
             Ov002CardWord *indexCard = Ov002_GetListCard(i);
@@ -40,7 +40,7 @@ void Ov002_CommandShowFusion(void) {
     }
 
     default:
-        if (Ov002_IsScreenCommandBusy(0x35) != 0) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_FUSION) != 0) {
             return;
         }
         if (player == gOv002_DuelInfo.localPlayer) {

@@ -1,4 +1,3 @@
-#include "game/ov002_decision_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_field.h"
 #include "game/ov002_effects.h"
@@ -39,7 +38,7 @@ int Ov002_UpdateDisabledSlotEffects(void) {
             disabled = 0;
             cardId = card->id;
             if (cardId && CURRENT_SLOT(row).faceUp &&
-                !(((CURRENT_SLOT(row).flags >> 1) | (CURRENT_SLOT(row).flags >> 2)) & 1) &&
+                !SLOT_PENDING(CURRENT_SLOT(row).flags) &&
                 !Card_IsNegationException12D3Or147E(cardId)) {
                 if (slot <= LAST_MONSTER_SLOT && Card_IsEffectMonster(cardId) &&
                     !Ov002_SlotHasEffect(player, slot, VEHICROID_CONNECTION_ZONE)) {
@@ -133,8 +132,7 @@ int Ov002_UpdateDisabledSlotEffects(void) {
                                     if (otherPlayer != player &&
                                         Card_GetType(cardId) != CARD_TYPE_TRAP) {
                                         u32 flags = CURRENT_SLOT(otherRow).flags;
-                                        if (CURRENT_SLOT(otherRow).faceUp & ~((flags >> 6) & 1) &
-                                            ~(((flags >> 1) | (flags >> 2)) & 1)) {
+                                        if (EFFECT_ACTIVE(CURRENT_SLOT(otherRow).faceUp, flags)) {
                                             if (Ov002_HasDisablingLinkFromSlot(
                                                         player, slot, otherPlayer, otherSlot)) {
                                                 disabled = 1;
@@ -145,8 +143,7 @@ int Ov002_UpdateDisabledSlotEffects(void) {
                                 case 0x172e:
                                     if (otherPlayer != player) {
                                         u32 flags = CURRENT_SLOT(otherRow).flags;
-                                        if (CURRENT_SLOT(otherRow).faceUp & ~((flags >> 6) & 1) &
-                                            ~(((flags >> 1) | (flags >> 2)) & 1)) {
+                                        if (EFFECT_ACTIVE(CURRENT_SLOT(otherRow).faceUp, flags)) {
                                             if (Ov002_HasDisablingLinkFromSlot(
                                                         player, slot, otherPlayer, otherSlot)) {
                                                 disabled = 1;
@@ -157,8 +154,7 @@ int Ov002_UpdateDisabledSlotEffects(void) {
                                 case 0x1a1d:
                                     if (CURRENT_SLOT(otherRow).counter == BATTERYMAN_D) {
                                         u32 flags = CURRENT_SLOT(otherRow).flags;
-                                        if (CURRENT_SLOT(otherRow).faceUp & ~((flags >> 6) & 1) &
-                                            ~(((flags >> 1) | (flags >> 2)) & 1)) {
+                                        if (EFFECT_ACTIVE(CURRENT_SLOT(otherRow).faceUp, flags)) {
                                             if (Ov002_HasDisablingLinkFromSlot(
                                                         player, slot, otherPlayer, otherSlot)) {
                                                 disabled = 1;
@@ -182,7 +178,7 @@ int Ov002_UpdateDisabledSlotEffects(void) {
                     disabled = 1;
                 }
             }
-            if (disabled != ((CURRENT_SLOT(row).flags >> 6) & 1)) {
+            if (disabled != ((CURRENT_SLOT(row).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                 Ov002_SetSlotEffectsDisabled(player, slot, disabled);
                 changed = 1;
             }

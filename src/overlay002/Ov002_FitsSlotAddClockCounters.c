@@ -10,7 +10,7 @@ int Ov002_FitsSlotAddClockCounters(Ov002Effect *unusedEffect, int player, int sl
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if ((SLOT(player, slot).flags >> 6) & 1) {
+    if ((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
         return 0;
     }
     return SLOT(player, slot).card.id == CLOCK_TOWER_PRISON;

@@ -10,7 +10,7 @@ int Ov004_StopWarpClient(void) {
     if (gOv004_WarpThreadStarted != 0) {
         step = gOv004_WarpStep;
         gOv004_WarpStopping = 1;
-        while (gOv004_WarpStep >= 1 && gOv004_WarpStep <= 5) {
+        while (gOv004_WarpStep >= WARP_STEP_STARTED && gOv004_WarpStep <= WARP_STEP_HAS_KEY) {
             OS_Sleep(100);
         }
         OS_Sleep(500);
@@ -32,5 +32,5 @@ int Ov004_StopWarpClient(void) {
         gOv004_WarpDriverStarted = 0;
         return result;
     }
-    return -10;
+    return WARP_WRONG_MOMENT;
 }

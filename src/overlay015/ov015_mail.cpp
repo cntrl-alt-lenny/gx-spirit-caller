@@ -26,7 +26,7 @@ extern "C" {
 struct Mail {
     u16 message : 8; /* its row in the files */
     u16 group : 8;   /* always 0 */
-    u16 unk2;        /* likely the day it came, from SysWork_GetDay */
+    u16 day;         /* the day it came, from SysWork_GetDay */
     u16 isNew : 1;   /* until Mail_ClearDayMarks clears it for all of them */
     u16 opened : 1;
     u16 listed : 1;
@@ -294,7 +294,7 @@ int Ov015_ReadMessage(int message, void *dest) {
     Ov015_GetMailPath(path, MAIL_FILE_TEXT);
     FS_OpenFile(&file, path);
     FS_SeekFile(&file, offset, 0);
-    DC_FlushRange(dest, 0x200);
+    DC_FlushRange(dest, 0x200); /* always 0x200 bytes, whatever the size */
     File_Read(&file, dest, size);
     FS_CloseFile(&file);
     return size;
@@ -375,7 +375,7 @@ void Ov015_OpenMail(int id, char **tiles) {
     TileArea area;
 
     mail = Mail_Get(id - 1);
-    Ov005_GetItemGroup(gOv015_MailScreen.tree, id);
+    Ov005_GetItemGroup(gOv015_MailScreen.tree, id); /* the result is not used */
     vram = Vram_GetSubBg0TileBase();
     subject = Ov015_GetMailRow(id, 0, 0);
     length = Ov015_ReadMessage(mail->message, 0);
@@ -519,7 +519,7 @@ char *Ov015_GetMailRow(int id, int *newIcon, int *letterIcon) {
     Mail *mail;
     char *subject;
 
-    Ov005_GetItemValue(gOv015_MailScreen.tree, id);
+    Ov005_GetItemValue(gOv015_MailScreen.tree, id); /* the results of both are not used */
     Ov005_GetItemGroup(gOv015_MailScreen.tree, id);
     if (id == 0) {
         return 0;
@@ -992,10 +992,10 @@ int Ov015_LoadMailGraphics(void) {
     /* The same picture on two layers: BG2 covers what the list has outside its window. */
     Ov015_LoadBackground(SUB_BG2, 1, BG_FILE_NORMAL);
     Ov015_LoadBackground(SUB_BG3, 1, BG_FILE_NORMAL);
-    REG_DB_WININ = (REG_DB_WININ & ~0x3f) |
+    REG_DB_WININ = (REG_DB_WININ & ~WINDOW_0_MASK) |
                    (PLANE_BG0 | PLANE_BG1 | PLANE_BG3 | PLANE_OBJ | WINDOW_EFFECTS);
-    REG_DB_WINOUT =
-            (REG_DB_WINOUT & ~0x3f) | (PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
+    REG_DB_WINOUT = (REG_DB_WINOUT & ~WINDOW_0_MASK) |
+                    (PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
     REG_DB_WIN0H = WINDOW_LIMITS(4, BAR_X);
     REG_DB_WIN0V = WINDOW_LIMITS(LIST_TOP, LIST_BOTTOM);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~WINDOWS_MASK) | WINDOW_0_ON;
@@ -1021,8 +1021,8 @@ int Ov015_LoadMailGraphics(void) {
 
     gOv015_MailScreen.fadeLength = SCREEN_FADE;
     gOv015_MailScreen.fade = SCREEN_FADE;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     screen->bar->disabled = 1;
     screen->cursor.disabled = 1;
     return 1;
@@ -1065,11 +1065,11 @@ int Ov015_FadeMailIn(void) {
         screen->fade = 0;
     }
     brightness = -(screen->fade * 16) / screen->fadeLength;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (screen->fade == 0) {
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
         screen->bar->disabled = 0;
         screen->cursor.disabled = 0;
         screen->page = PAGE_LIST;
@@ -1252,13 +1252,13 @@ int Ov015_FadeMailOut(void) {
         screen->fade = 0;
     }
     brightness = -16 - -(screen->fade * 16) / screen->fadeLength;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (screen->fade == 0) {
         SET_PLANES(REG_DISPCNT, 0);
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
         SET_PLANES(REG_DB_DISPCNT, 0);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
         done = 1;
     }
     return done;

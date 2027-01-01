@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_core.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_ai_targets.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_prediction.h"
@@ -13,7 +13,7 @@ int Ov002_AiChooseSlotPosition(int player, int slot) {
     int id = Ov002_GetSlotCardId(player, slot);
     int i, opponentOnly, tribute, position;
 
-    if (!((DUEL.players[player & 1].slots[slot].flags >> 6) & 1)) {
+    if (!((DUEL.players[player & 1].slots[slot].flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
         switch (id) {
         case BLAST_SPHERE:
         case 0x1370:

@@ -6,11 +6,11 @@
 
 /* Queue sound data and manage the load thread. */
 
-extern void Sound_FillStreamBuffers(int arg);
+extern void Sound_FillStreamBuffers(int once);
 extern SoundLoadRequest *Sound_FindDataSlot(int soundId);
 extern void Sound_FlushCommandsAndWait(void);
 extern SoundLoadRequest *Sound_GetNextLoadRequest(SoundLoadRequest *prev);
-extern void *Sound_GetStream(int idx);
+extern struct SoundStreamPlayer *Sound_GetStream(int idx);
 extern int Sound_GetStreamShortageLevel(void);
 /* Set up the block list, read slots and load requests. */
 extern int Sound_InitLoadState(const char *path, const char *vowPath);

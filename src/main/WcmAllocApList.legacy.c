@@ -1,6 +1,5 @@
-/* WcmAllocApList: allocate the first free 0xd0-byte slot of the table at
- * gWcmWork + 0x2270 and append it to the list; NULL when the table is
- * missing or too small, the last slot when none is free. */
+/* A free place in the list of access points, joined to its end. NULL if there is no list or as many
+ * points are counted as fit; the last place, not joined, if none is marked as free. */
 #include "game/wireless_scan.h"
 #include <nitro/wcm.h>
 

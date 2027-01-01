@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_turn.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_ai_targets.h"
 #include "../game/ov002_field_counts.h"
 #include "../game/ov002_prediction.h"

@@ -65,10 +65,10 @@ void Ov002_CommandMoveCopyAndSetSummonFlags(void) {
         Ov002_PlaceCardAt(dst.player, dst.area,
                 (u16)((unsigned char)faceUp | ((unsigned char)battlePosition << 8)),
                 &gOv002_MovingCard);
-        Ov002_WriteSlotFlag(player, slot, 2, 1);
+        Ov002_WriteSlotFlag(player, slot, SLOT_SUMMON_PENDING_BIT, 1);
         Ov002_StartScreenCommand(
                 0x18, (u16)COPY(COMMAND_QUEUE.card) | 0x20000, *(u16 *)&src, *(u16 *)&dst);
-        Ov002_WriteSlotFlag(player, slot, 8, 1);
+        Ov002_WriteSlotFlag(player, slot, SLOT_WAS_FACE_UP_BIT, 1);
         COMMAND_QUEUE.step++;
         break;
     }

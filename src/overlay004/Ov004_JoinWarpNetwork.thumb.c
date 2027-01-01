@@ -5,7 +5,7 @@
  * null-description guard returns 0. */
 int Ov004_JoinWarpNetwork(void) {
     int running = 1;
-    int result = -2;
+    int result = WARP_NO_NETWORK;
     int message;
     ClientTimer alarm;
     ClientNetwork *desc = &gOv004_WarpScans[gOv004_WarpNetworkIndex];
@@ -14,35 +14,35 @@ int Ov004_JoinWarpNetwork(void) {
         return 0;
     }
     if (Ov004_JoinWarpWcm(desc, 0, 0x30000) == 0) {
-        return -2;
+        return WARP_NO_NETWORK;
     }
     OS_CreateAlarm(&alarm);
-    OS_SetAlarm(&alarm, MS_TO_TICKS(8000), Ov004_PostWarpAlarm, (void *)18);
+    OS_SetAlarm(&alarm, MS_TO_TICKS(8000), Ov004_PostWarpAlarm, (void *)DRIVER_MESSAGE_JOIN_ALARM);
     do {
         if (Ov004_GetWarpTime() >= gOv004_WarpDeadline) {
-            result = -3;
+            result = WARP_NOT_FOUND;
             break;
         }
         if (gOv004_WarpStopping != 0) {
-            result = -8;
+            result = WARP_STOPPED;
             break;
         }
         OS_Sleep(10);
         while ((message = Ov004_TakeWarpMessage()) != 0) {
             switch (message) {
-            case 4:
-            case 5:
-            case 18:
-            case 19:
+            case DRIVER_MESSAGE_SCAN_ROUND:
+            case DRIVER_MESSAGE_FOUND:
+            case DRIVER_MESSAGE_JOIN_ALARM:
+            case DRIVER_MESSAGE_SCAN_ALARM:
                 break;
-            case 12:
+            case DRIVER_MESSAGE_JOINED:
                 running = 0;
-                result = 1;
+                result = WARP_OK;
                 break;
-            case 13:
+            case DRIVER_MESSAGE_JOIN_FAILED:
                 if (gOv004_WarpStopping != 0) {
                     running = 0;
-                    result = -8;
+                    result = WARP_STOPPED;
                 } else if (Ov004_JoinWarpWcm(desc, 0, 0x30000) == 0) {
                     return result;
                 }
@@ -59,7 +59,7 @@ int Ov004_JoinWarpNetwork(void) {
     if (result > 0) {
         gOv004_WarpHasJoined = 1;
         if (SOC_Startup(&gOv004_WarpSocketConfig) < 0) {
-            result = -2;
+            result = WARP_NO_NETWORK;
         } else {
             gOv004_WarpSocketsRunning = 1;
         }

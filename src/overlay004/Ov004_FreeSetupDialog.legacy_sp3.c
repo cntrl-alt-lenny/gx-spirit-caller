@@ -1,10 +1,10 @@
 #include "ov004_wifi.h"
-
+#include "game/hw_registers.h"
 
 void Ov004_FreeSetupDialog(UiTask *task, void *arg) {
     int i;
 
-    *(volatile u32 *)0x4000000 &= ~0xe000;
+    REG_DISPCNT &= ~0xe000;
     Ov004_FreeSprite(gOv004_SetupDialog->panel);
     Ov004_FreeSprite(gOv004_SetupDialog->label);
     for (i = 0; i < gOv004_SetupDialogButtonCounts.values[gOv004_SetupDialog->layout]; i++) {

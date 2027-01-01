@@ -1,6 +1,6 @@
 #include "game/ov006_tables.h"
 
-/* The same modes, while LIST_RELATED is on the page. */
+/* Deck building and deck tuning, while LIST_RELATED is on the page. */
 ButtonSprite gOv006_ButtonsRelated[LIST_BUTTONS] = {
     { 231, 167, 3, 2, 0, 16, 17 },   /* BUTTON_BACK */
     {   0,   1, 3, 2, 0,  0,  1 },   /* BUTTON_RECIPES */

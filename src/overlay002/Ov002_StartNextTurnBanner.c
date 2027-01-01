@@ -13,10 +13,6 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-/* The sub engine's BG2 and BG3 control registers, as in scene2d.h. */
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
-
 struct SoundEntry;
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, int centerX, int centerY,

@@ -3,9 +3,9 @@
 int Ov004_EndWhParentMp(void) {
     int result;
 
-    Ov004_SetWhState(3);
+    Ov004_SetWhState(RADIO_WAITING);
     result = WM_EndMP(Ov004_HandleWhParentMpEnded);
-    if (result == 2) {
+    if (result == RADIO_ACCEPTED) {
         return 1;
     }
     Ov004_SetWhError(result);

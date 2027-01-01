@@ -119,6 +119,8 @@ int Ov003_PlayJanken(Janken *janken) {
                     data->opponentHand = rand() % HANDS;
                 }
             }
+            /* Rock 0, scissors 1, paper 2: each beats the next one. 1: the player won, 0: draw,
+             * -1: lost. */
             data->result = (data->opponentHand - data->playerHand + 7) % HANDS - 1;
             data->order = data->result < 0;
             G2d_RestartCellAnimation(janken->coins[SIDE_OPPONENT].coin
@@ -223,11 +225,11 @@ int Ov003_PlayJanken(Janken *janken) {
             PLAY_SOUND(SOUND_ZONE2);
         }
         janken->timer += janken->timer < 32;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, (32 - janken->timer) >> 1);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, (32 - janken->timer) >> 1);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, (32 - janken->timer) >> 1);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, (32 - janken->timer) >> 1);
         if (janken->timer >= 32) {
-            GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-            GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+            GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+            GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
             janken->step = STEP_END;
             janken->timer = 0;
         }

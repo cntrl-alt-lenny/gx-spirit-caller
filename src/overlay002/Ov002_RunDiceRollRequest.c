@@ -1,3 +1,4 @@
+#include "game/card_ids.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_display_commands.h"
 #include "game/ov002_events.h"
@@ -5,8 +6,6 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
-
-enum { DICE_RE_ROLL = 0x16a5 };
 
 extern int Card_IsArchfiend(int id);
 

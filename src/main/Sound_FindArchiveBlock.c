@@ -8,7 +8,7 @@ SoundArcBlock *Sound_FindArchiveBlock(int id) {
     SoundArcBlock *block;
     void *list;
 
-    if (!(id & SOUND_ID_BUILT)) {
+    if (!(id & SOUND_ID_FULL)) {
         void *data = NNS_SndArcGetFileAddress(id);
         if (data) {
             return (SoundArcBlock *)((char *)data - SOUND_BLOCK_HEADER_SIZE);

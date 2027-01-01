@@ -1,5 +1,7 @@
 #include "game/ov019_core.h"
 
+/* Entry n has the tiles of slot n % DRAWN_ROWS. For entry n - 1 the callers give
+ * n + DRAWN_ROWS - 1, which is the same slot and never negative. */
 #define DRAW_ENTRY(n, slot) \
     Ov019_DrawListRow(list, list->entries[(n) % list->count].duelist, (slot) % DRAWN_ROWS)
 
@@ -67,7 +69,7 @@ int Ov019_ReadListInput(DuelistList *list) {
                     list->top--;
                     n = list->top;
                     if (n - 1 >= 0) {
-                        DRAW_ENTRY(n - 1, n + 7);
+                        DRAW_ENTRY(n - 1, n + (DRAWN_ROWS - 1));
                     }
                     Ov019_SetScrollBar(list);
                     PLAY_SOUND(SOUND_CURSOR);
@@ -96,7 +98,7 @@ int Ov019_ReadListInput(DuelistList *list) {
                     for (i = 0; i < ROWS; i++) {
                         n = list->top;
                         if (n - 1 + i >= 0) {
-                            DRAW_ENTRY(n - 1 + i, n + i + 7);
+                            DRAW_ENTRY(n - 1 + i, n + i + (DRAWN_ROWS - 1));
                         }
                     }
                     Ov019_SetScrollBar(list);
@@ -129,7 +131,7 @@ int Ov019_ReadListInput(DuelistList *list) {
             case SCROLL_BACK_ONE:
                 n = list->top;
                 if (n - 1 >= 0) {
-                    DRAW_ENTRY(n - 1, n + 7);
+                    DRAW_ENTRY(n - 1, n + (DRAWN_ROWS - 1));
                 }
                 list->scrolling = SCROLL_BACK_ONE;
                 return 0;
@@ -142,7 +144,7 @@ int Ov019_ReadListInput(DuelistList *list) {
                 for (i = 0; i < ROWS; i++) {
                     n = list->top;
                     if (n - 1 + i >= 0) {
-                        DRAW_ENTRY(n - 1 + i, n + i + 7);
+                        DRAW_ENTRY(n - 1 + i, n + i + (DRAWN_ROWS - 1));
                     }
                 }
                 list->scrolling = SCROLL_BACK_PAGE;
@@ -159,7 +161,7 @@ int Ov019_ReadListInput(DuelistList *list) {
                     for (i = 0; i < DRAWN_ROWS; i++) {
                         n = list->top;
                         if (n - 1 + i >= 0) {
-                            DRAW_ENTRY(n - 1 + i, n + i + 7);
+                            DRAW_ENTRY(n - 1 + i, n + i + (DRAWN_ROWS - 1));
                         }
                     }
                 }

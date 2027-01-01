@@ -1,6 +1,5 @@
+#include "game/shared_work.h"
 #include "game/system_start.h"
-
-#define CARD_BUS_LOCK 0x027fffe0 /* an OSLockWord that both processors use */
 
 struct OSLockWord;
 extern int Os_UnlockWord(int id, struct OSLockWord *lock, void (*callback)(void)); /* lock number, address of the lock, callback */

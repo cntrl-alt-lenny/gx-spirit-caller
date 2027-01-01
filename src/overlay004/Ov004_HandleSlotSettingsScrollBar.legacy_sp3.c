@@ -14,26 +14,26 @@ void Ov004_HandleSlotSettingsScrollBar(void) {
     }
 
     switch (Ov004_GetScrollEvent()) {
-    case 0:
+    case SCROLL_EVENT_NONE:
         break;
-    case 1:
+    case SCROLL_EVENT_GRABBED:
         gOv004_SlotSettings->dragging = 1;
         break;
-    case 2:
+    case SCROLL_EVENT_DRAGGED:
         if (gOv004_SlotSettings->dragDelay != 0) {
             break;
         }
         Ov004_HideCursor();
-        gOv004_SlotSettingsScroll = Ov004_GetScrollPosition() * 145 / 55;
+        gOv004_SlotSettingsScroll = Ov004_GetScrollPosition() * SLOT_SCROLL_END / 55;
         Ov004_DrawSlotSettings();
         gOv004_SlotSettings->dragDelay = 4;
         break;
-    case 3:
+    case SCROLL_EVENT_MOVED:
         gOv004_SlotSettings->dragging = 0;
-        gOv004_SlotSettingsScroll = Ov004_GetScrollPosition() * 145 / 55;
+        gOv004_SlotSettingsScroll = Ov004_GetScrollPosition() * SLOT_SCROLL_END / 55;
         Ov004_PlaySound(UI_SOUND_SCROLL);
         Ov004_DrawSlotSettings();
-        offset = FX_ModS32(gOv004_SlotSettingsScroll, 29);
+        offset = FX_ModS32(gOv004_SlotSettingsScroll, SLOT_ROW_HEIGHT);
         if (offset == 0) {
             Ov004_UpdateSlotSettingsItem();
         } else if (offset < 16) {
@@ -44,7 +44,7 @@ void Ov004_HandleSlotSettingsScrollBar(void) {
                 Ov004_AddTask(UI_TASKS_FRAME, Ov004_SlideSlotSettingsDown, 0, UI_TASK_PRIORITY);
         }
         break;
-    case 4:
+    case SCROLL_EVENT_UP:
         if (gOv004_SlotSettingsScroll == 0) {
             if (gOv004_SlotSettings->atEnd == 0) {
                 Ov004_PlaySound(UI_SOUND_REFUSED);
@@ -56,8 +56,8 @@ void Ov004_HandleSlotSettingsScrollBar(void) {
                 Ov004_AddTask(UI_TASKS_FRAME, Ov004_SlideSlotSettingsUp, 0, UI_TASK_PRIORITY);
         }
         break;
-    case 6:
-        if (gOv004_SlotSettingsScroll == 145) {
+    case SCROLL_EVENT_DOWN:
+        if (gOv004_SlotSettingsScroll == SLOT_SCROLL_END) {
             if (gOv004_SlotSettings->atEnd == 0) {
                 Ov004_PlaySound(UI_SOUND_REFUSED);
                 gOv004_SlotSettings->atEnd = 1;
@@ -68,8 +68,8 @@ void Ov004_HandleSlotSettingsScrollBar(void) {
                 Ov004_AddTask(UI_TASKS_FRAME, Ov004_SlideSlotSettingsDown, 0, UI_TASK_PRIORITY);
         }
         break;
-    case 5:
-    case 7:
+    case SCROLL_EVENT_UP_RELEASED:
+    case SCROLL_EVENT_DOWN_RELEASED:
         gOv004_SlotSettings->atEnd = 0;
         break;
     }

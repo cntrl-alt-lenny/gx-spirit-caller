@@ -13,14 +13,14 @@ int Ov004_JoinAossWcm(ClientNetwork *desc, void *wepKey, u32 mode) {
     }
     Copy32(desc, gOv004_AossJoinDesc, sizeof(*desc));
     if (Ov004_StartAossWcmTransition() == 1) {
-        gOv004_AossDriverState = 8;
+        gOv004_AossDriverState = DRIVER_JOINING;
         OS_RestoreIrq(irq);
         return 1;
     }
-    if (gOv004_AossDriverState == 3) {
+    if (gOv004_AossDriverState == DRIVER_IDLE) {
         if (WCM_ConnectAsync((struct WcmBssDesc *)gOv004_AossJoinDesc, gOv004_AossJoinKey,
-                             gOv004_AossJoinMode) == 3) {
-            gOv004_AossDriverState = 8;
+                             gOv004_AossJoinMode) == WCM_RESULT_STARTED) {
+            gOv004_AossDriverState = DRIVER_JOINING;
             OS_RestoreIrq(irq);
             return 1;
         }

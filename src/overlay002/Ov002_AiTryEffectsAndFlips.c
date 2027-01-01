@@ -2,7 +2,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_card_search.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_field_selection.h"
@@ -11,7 +11,6 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_summon_rules.h"
 
-enum { AI_CARD_RULE_COUNT = 276 };
 /* The list of every card in an area that has an action available. */
 enum { LIST_AREA_ACTIONS = 0xfffe };
 /* Actions of a Monster slot, as recorded. */
@@ -35,7 +34,7 @@ int Ov002_AiTryEffectsAndFlips(int player) {
     unsigned i;
     const Ov002AiRule *rule = (const Ov002AiRule *)gOv002_AiCardRules;
 
-    for (i = 0; i < AI_CARD_RULE_COUNT; i++, rule++) {
+    for (i = 0; i < AI_CARD_RULES; i++, rule++) {
         if (Ov002_AiTryActivateCard(player, rule)) {
             return 1;
         }

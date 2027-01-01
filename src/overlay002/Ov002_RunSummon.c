@@ -19,8 +19,12 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
         int kindAndParameter,
         unsigned short value);
 
+/* Runs the current summon a step further. Returns 0 when there is none.
+ * First the choices (tributes, costs), then the placement by its kind, or the wait for the other
+ * console to do it. When the monster is there, the cards that react to it are triggered, the event
+ * is recorded, and Dora of Fate and the two monsters that destroy themselves get their turn. */
 int Ov002_RunSummon(void) {
-    Ov002Selection *summon = &SUMMON;
+    Ov002Selection *summon = &SUMMON; /* the same record; the build depends on where each is used */
     int eventKind;
     int id;
     int faceUp;

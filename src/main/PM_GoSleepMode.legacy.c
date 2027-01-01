@@ -1,12 +1,9 @@
 #include "game/power.h"
 #include "game/power_state.h"
+#include "game/shared_work.h"
+#include "game/hw_registers.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_IME (*(volatile u16 *)0x04000208)
-#define REG_IF (*(volatile u32 *)0x04000214)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 
 #define IRQ_ALL 0x3fffff
 #define IRQ_IPC_RECEIVE 0x40000 /* a message from the other processor */
@@ -14,10 +11,6 @@
 
 #define DISPLAY_MODE_MASK 0x30000 /* of DISPCNT; the sub engine has only the lower bit */
 #define DB_DISPLAY_MODE_MASK 0x10000
-
-#define FRAME_COUNT (*(volatile u32 *)0x027ffc3c)
-#define BOOT_SOURCE (*(u16 *)0x027ffc40)
-#define BOOT_WITHOUT_CARD 2
 
 /* Of `flags`. The two are taken out when there is no such card. */
 #define SLEEP_FLAG_CARD 8

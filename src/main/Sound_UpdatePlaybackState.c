@@ -4,68 +4,70 @@
 #include "game/sound_stream.h"
 #include "game/sound.h"
 
-typedef unsigned char u8;
 extern int Sound_SetVolume(int id, int volume, unsigned short frames);
 struct SoundStreamPlayer;
 extern void Sound_StopEntryStream(struct SoundStreamPlayer **p, int fadeFrames);
 
-/* Steps 1 to 3 fade out and pause. On resume, streams restart and sequences
- * may reload waves and unpause. Some kinds jump straight to step 6.
- * Bit 7 marks a step already entered. A second request can reverse the transition. */
+/* Moves the pause or resume of an entry on by one step. Returns 1 while the entry is pausing,
+ * paused, resuming or still loading, else 0.
+ * PAUSE_FADE_OUT to PAUSE_HELD fade out and pause. On resume, streams restart and sequences
+ * may reload waves and unpause. Some kinds jump straight to PAUSE_FADE_IN.
+ * A second request can reverse the transition.
+ * The Sound_Set... functions take an identifier or, as here, the address of an entry. */
 int Sound_UpdatePlaybackState(SoundEntry *entry) {
     int flags = entry->flags;
     int state;
     int kind;
 
-    if (flags & SOUND_ENTRY_STOPPING) {
+    if (flags & SOUND_STOPPING) {
         return 0;
     }
     if (entry->load->state != SOUND_REQUEST_READY) {
         return 1;
     }
-    if (flags & (SOUND_ENTRY_PAUSE_REQUEST | SOUND_ENTRY_RESUME_REQUEST)) {
+    if (flags & (SOUND_PAUSE_REQUEST | SOUND_RESUME_REQUEST)) {
         entry->nextPauseState = 0;
-        if (flags & SOUND_ENTRY_PAUSE_REQUEST) {
-            flags &= ~SOUND_ENTRY_PAUSE_REQUEST;
-            if (flags & SOUND_ENTRY_PAUSING) {
-                if ((entry->pauseState & 15) >= 4) {
-                    entry->nextPauseState = 1;
+        if (flags & SOUND_PAUSE_REQUEST) {
+            flags &= ~SOUND_PAUSE_REQUEST;
+            if (flags & SOUND_PAUSING) {
+                if ((entry->pauseState & PAUSE_STEP_MASK) >= PAUSE_RELOAD) {
+                    entry->nextPauseState = PAUSE_FADE_OUT;
                 }
             } else {
-                entry->pauseState = 1;
-                flags |= SOUND_ENTRY_PAUSING;
+                entry->pauseState = PAUSE_FADE_OUT;
+                flags |= SOUND_PAUSING;
             }
         } else {
-            flags &= ~SOUND_ENTRY_RESUME_REQUEST;
-            if (flags & SOUND_ENTRY_PAUSING) {
-                if ((entry->pauseState & 15) < 4) {
-                    entry->nextPauseState = 4;
+            flags &= ~SOUND_RESUME_REQUEST;
+            if (flags & SOUND_PAUSING) {
+                if ((entry->pauseState & PAUSE_STEP_MASK) < PAUSE_RELOAD) {
+                    entry->nextPauseState = PAUSE_RELOAD;
                 }
             } else {
-                entry->pauseState = 4;
-                flags |= SOUND_ENTRY_PAUSING;
+                entry->pauseState = PAUSE_RELOAD;
+                flags |= SOUND_PAUSING;
             }
         }
         entry->flags = flags;
     }
-    if (!(flags & SOUND_ENTRY_PAUSING)) {
+    if (!(flags & SOUND_PAUSING)) {
         return 0;
     }
-    flags = entry->flags & ~SOUND_ENTRY_PAUSED;
+    flags = entry->flags & ~SOUND_PAUSED;
     state = entry->pauseState;
-    if (state == 3) {
-        flags |= SOUND_ENTRY_PAUSED;
+    if (state == PAUSE_HELD) {
+        flags |= SOUND_PAUSED;
     }
     entry->flags = flags;
-    if (!(state & 0x80) && entry->nextPauseState) {
+    if (!(state & PAUSE_STEP_ENTERED) && entry->nextPauseState) {
         state = entry->pauseState = entry->nextPauseState;
         entry->nextPauseState = 0;
     }
     kind = SOUND_ID_KIND(entry->id);
-    switch (state & 15) {
-    case 1:
-        if (!(state & 0x80)) {
-            entry->pauseState |= 0x80;
+    switch (state & PAUSE_STEP_MASK) {
+    case PAUSE_FADE_OUT:
+        if (!(state & PAUSE_STEP_ENTERED)) {
+            entry->pauseState |= PAUSE_STEP_ENTERED;
             entry->pauseVolume = 0;
             Sound_SetVolume((int)entry, entry->volume, entry->pauseFrames);
         }
@@ -73,37 +75,37 @@ int Sound_UpdatePlaybackState(SoundEntry *entry) {
             int delay = entry->pauseFrames - 1;
             entry->pauseFrames = delay;
             if (delay + 1 <= 0) {
-                Sound_SetPauseState(entry, 2, 6);
+                Sound_SetPauseState(entry, PAUSE_STOP, PAUSE_FADE_IN);
             }
         }
         break;
-    case 2:
-        if (!(state & 0x80)) {
-            entry->pauseState |= 0x80;
+    case PAUSE_STOP:
+        if (!(state & PAUSE_STEP_ENTERED)) {
+            entry->pauseState |= PAUSE_STEP_ENTERED;
         }
         if (kind == SOUND_KIND_STREAM) {
             entry->streamPosition = Sound_GetStreamPosition(entry->stream);
             Sound_StopEntryStream(&entry->stream, 0);
-        } else if (!(entry->flags & 2) && kind == SOUND_KIND_SEQ) {
+        } else if (!(entry->flags & SOUND_UNK_2) && kind == SOUND_KIND_SEQUENCE) {
             NNS_SndPlayerPause(&entry->sequence, 1);
             Sound_ReleaseOrReloadWaves(entry->load, 0, 1);
         }
-        entry->flags |= SOUND_ENTRY_PAUSED;
+        entry->flags |= SOUND_PAUSED;
         Sound_UpdateCurrentMusicSlot();
         Sound_ResumeWaitingMusic();
-        Sound_SetPauseState(entry, 3, 4);
+        Sound_SetPauseState(entry, PAUSE_HELD, PAUSE_RELOAD);
         break;
-    case 3:
+    case PAUSE_HELD:
         return 1;
-    case 4:
-        if (!(state & 0x80)) {
+    case PAUSE_RELOAD:
+        if (!(state & PAUSE_STEP_ENTERED)) {
             if (kind != SOUND_KIND_STREAM) {
-                if (kind != SOUND_KIND_SEQ || (entry->flags & 2)) {
-                    Sound_SetPauseState(entry, 6, 1);
+                if (kind != SOUND_KIND_SEQUENCE || (entry->flags & SOUND_UNK_2)) {
+                    Sound_SetPauseState(entry, PAUSE_FADE_IN, PAUSE_FADE_OUT);
                     break;
                 }
-                if (entry->load->loadFlags & 0x80) {
-                    entry->pauseState |= 0x80;
+                if (entry->load->loadFlags & SOUND_LOAD_UNK_80) {
+                    entry->pauseState |= PAUSE_STEP_ENTERED;
                     break;
                 }
                 if (!Sound_ReleaseOrReloadWaves(entry->load, 0, 0)) {
@@ -119,25 +121,25 @@ int Sound_UpdatePlaybackState(SoundEntry *entry) {
                     return 1;
                 }
             }
-            entry->pauseState |= 0x80;
+            entry->pauseState |= PAUSE_STEP_ENTERED;
         } else {
             int ready = 0;
             if (entry->load->state == SOUND_REQUEST_READY) {
                 ready = 1;
             }
             if (ready & 1) {
-                Sound_SetPauseState(entry, 5, 2);
+                Sound_SetPauseState(entry, PAUSE_RESTART, PAUSE_STOP);
             }
         }
         break;
-    case 5:
-        if (!(state & 0x80)) {
-            entry->pauseState |= 0x80;
+    case PAUSE_RESTART:
+        if (!(state & PAUSE_STEP_ENTERED)) {
+            entry->pauseState |= PAUSE_STEP_ENTERED;
             if (kind == SOUND_KIND_STREAM) {
                 if (!Sound_StartStream(entry->stream)) {
-                    entry->pauseState &= ~0x80;
+                    entry->pauseState &= ~PAUSE_STEP_ENTERED;
                 } else {
-                    Sound_SetPauseState(entry, 6, 2);
+                    Sound_SetPauseState(entry, PAUSE_FADE_IN, PAUSE_STOP);
                 }
             } else {
                 NNS_SndPlayerPause(&entry->sequence, 0);
@@ -147,15 +149,16 @@ int Sound_UpdatePlaybackState(SoundEntry *entry) {
         } else {
             if (--entry->pauseTimer == 0) {
                 Sound_SetTempo((int)entry, 0x100);
-                Sound_SetPauseState(entry, 6, 2);
+                Sound_SetPauseState(entry, PAUSE_FADE_IN, PAUSE_STOP);
             }
         }
         break;
-    case 6:
-        entry->flags &= ~0x100;
+    case PAUSE_FADE_IN:
+        entry->flags &= ~SOUND_HAS_LINK;
         Sound_StopFlaggedMusic(entry->resumeFrames);
-        entry->pauseVolume = 0x7f;
+        entry->pauseVolume = SOUND_VOLUME_MAX;
         Sound_SetVolume((int)entry, entry->volume, entry->resumeFrames);
+        /* Clears SOUND_SUSPENDED and the five pause bits: paused, 2, pausing and both requests. */
         entry->flags &= 0xffffefe0;
         entry->pauseState = 0;
         Sound_UpdateCurrentMusicSlot();
@@ -163,4 +166,3 @@ int Sound_UpdatePlaybackState(SoundEntry *entry) {
     }
     return 1;
 }
-

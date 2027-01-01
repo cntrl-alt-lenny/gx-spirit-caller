@@ -7,9 +7,6 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_selection.h"
 
-/* No card can answer this event, see Ov002_CanReplyToChainLink. */
-enum { EVENT_FORCED_ACTIVATION = 34 };
-
 extern unsigned int Card_GetType(int id);
 
 /* Reveal the target. Try to activate an unprotected Trap or try to destroy it in

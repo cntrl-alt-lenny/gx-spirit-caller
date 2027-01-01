@@ -44,7 +44,7 @@ int Ov002_RecheckTrapMonsterZones(void) {
                         Ov002_QueueSetSlotFlag(player, backSlot, 20, 1);
                         return 1;
                     }
-                    if ((CURSOR_SLOT(cursor).flags >> 6) & 1) {
+                    if ((CURSOR_SLOT(cursor).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
                         if (Card_GetIcon(id) == 4) {
                             Ov002_MoveSlotByEffect(&effect, player, slot, player, backSlot);
                         } else {

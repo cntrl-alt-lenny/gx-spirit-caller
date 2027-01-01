@@ -1,7 +1,6 @@
 #include "game/ov006_core.h"
 
-/* Shared value 3 chooses the picture of the list: with the first or the second tab in front, or
- * without tabs. */
+/* The picture of the list has the first or the second tab in front, or no tabs. */
 int Ov006_UpdateRecipeBackground(RecipePage *page) {
     int picture;
 
@@ -25,7 +24,7 @@ int Ov006_UpdateRecipeBackground(RecipePage *page) {
             picture = 2;
         }
         ScriptObject_SetValue(object, VALUE_FLAGS, OBJECT_SHOWN | 0x800);
-        Script_SetSharedValue(3, picture);
+        Script_SetSharedValue(SHARED_PICTURE, picture);
     }
     return 1;
 }

@@ -12,6 +12,9 @@ struct Ov002ButtonPanel;
 extern int Touch_IsPressedTwice(void);
 struct SoundEntry;
 
+/* One step of the board: first the icon for waiting on the opponent (after 30 steps), then touch or
+ * keys when it is the local player's choice, then the hands, cards, piles and timers. Last it shows
+ * the text of the card under the cursor, if this player may see it. */
 void Ov002_UpdateBoard(Ov002BoardView *board) {
     int player, index;
     int x, y, releaseX, releaseY;
@@ -36,6 +39,7 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
         }
         board->opponentWait = 0;
     }
+    /* A switch, not an if: the build depends on it. */
     switch (gOv002_DuelScene.inputDelay > 0) {
     case 0:
         if ((Ov002_IsWaitingForPlayer(DUEL_INFO.localPlayer) || board->opponentWait >= 15) &&
@@ -54,7 +58,7 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
                         gOv002_CardInfo.dirty = 1;
                         gOv002_BoardView_MarkersBase.relations[0][0] = 0xffff;
                         if (Touch_IsPressed()) {
-                            Sound_PlayEffect(0x38, -1, 0, 3);
+                            Sound_PlayEffect(SOUND_CURSOR, -1, 0, 3);
                         }
                     }
                     if (!hit) {
@@ -99,7 +103,7 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
         Ov002_UpdateHandView(&board->entries.hands[player]);
     }
     for (player = 0; player < 2; player++) {
-        for (index = 0; index < 5; index++) {
+        for (index = 0; index < MONSTER_SLOTS; index++) {
             Ov002_UpdateBoardCard(&board->entries.extra[player][index]);
         }
         for (index = 0; index <= FIELD_SLOT; index++) {
@@ -107,7 +111,7 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
         }
     }
     for (player = 0; player < 2; player++) {
-        for (index = 0; index < 4; index++) {
+        for (index = 0; index < PILE_VIEWS; index++) {
             Ov002_UpdatePileView(&board->entries.piles[player][index]);
         }
     }
@@ -143,7 +147,7 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
         flags.location = card->location;
         if (flags.location.faceUp ||
                 ((DUEL_INFO.localPlayer == flags.location.player &&
-                flags.location.area != DECK) || TURN.duelKind == 3)) {
+                flags.location.area != DECK) || TURN.duelKind == PUZZLE_DUEL)) {
             Ov002_ShowCardTextForId(&gOv002_CardTextView, card->cardId);
             return;
         }

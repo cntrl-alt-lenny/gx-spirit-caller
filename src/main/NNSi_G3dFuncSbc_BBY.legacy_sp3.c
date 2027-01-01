@@ -3,7 +3,7 @@
 #include "game/model_matrices.h"
 #include "game/billboard_commands.h"
 
-#include "game/dma.h"
+#include "game/hw_registers.h"
 
 #include <nitro/g3.h>
 #include <nitro/mi.h>
@@ -24,6 +24,9 @@ extern void MTX_Copy43To44_(struct Mtx43 *src, struct Mtx44 *dst);
 extern void MTX_Concat44(Matrix44 *left, Matrix44 *right, Matrix44 *out);
 extern int VEC_Mag(Vec3 *v);
 
+/* The billboard that turns only about its own y axis: takes place and scale from the matrix in use,
+ * and replaces its rotation. The bits 0x40 and 0x20 of `mode` load a matrix first and store the
+ * result after. */
 void NNSi_G3dFuncSbc_BBY(G3dRenderState *render, int mode) {
     int restoreIndex, storeIndex;
     struct BillboardMatrix matrix, modelView, camera;
@@ -32,7 +35,7 @@ void NNSi_G3dFuncSbc_BBY(G3dRenderState *render, int mode) {
     Vec3 *out = gG3dBbyGeCommands.rotation;
     int callbackTiming, skip;
 
-    if (render->flags & 0x200) {
+    if (render->flags & G3D_STATE_SKIP_DRAWING) {
         if (mode == 0x40 || mode == 0x60) {
             commandSize++;
         }
@@ -44,7 +47,7 @@ void NNSi_G3dFuncSbc_BBY(G3dRenderState *render, int mode) {
     }
     if (mode == 0x40 || mode == 0x60) {
         commandSize++;
-        if (!(render->flags & 0x100)) {
+        if (!(render->flags & G3D_STATE_NO_GE_COMMANDS)) {
             if (mode == 0x40) {
                 restoreIndex = render->pc[2];
             } else {
@@ -59,22 +62,22 @@ void NNSi_G3dFuncSbc_BBY(G3dRenderState *render, int mode) {
         callbackTiming = 0;
     }
     if (callbackTiming == 1) {
-        render->flags &= ~0x40;
+        render->flags &= ~G3D_STATE_SKIP;
         render->callback[G3D_SBC_BBY](render);
         if (render->callback[G3D_SBC_BBY] != 0) {
             callbackTiming = render->callbackTiming[G3D_SBC_BBY];
         } else {
             callbackTiming = 0;
         }
-        skip = render->flags & 0x40;
+        skip = render->flags & G3D_STATE_SKIP;
     } else {
         skip = 0;
     }
-    if (!(render->flags & 0x100) && !skip) {
+    if (!(render->flags & G3D_STATE_NO_GE_COMMANDS) && !skip) {
         NNS_G3dGeFlushBuffer();
-        *(volatile int *)GX_FIFO_ADDRESS = 0x151110;
-        *(volatile int *)GX_FIFO_ADDRESS = 0;
-        *(volatile int *)GX_FIFO_ADDRESS = 0;
+        REG_GXFIFO = 0x151110;
+        REG_GXFIFO = 0;
+        REG_GXFIFO = 0;
         while (G3X_GetClipMtx(matrix.m) != 0) {
         }
         if (gG3dGlobal.flags & 1) {
@@ -100,31 +103,31 @@ void NNSi_G3dFuncSbc_BBY(G3dRenderState *render, int mode) {
             out[1].y = out[2].z;
         }
         if (gG3dGlobal.flags & 1) {
-            *(volatile int *)GX_FIFO_ADDRESS = 0x171012;
-            MIi_CpuSend32(gG3dBbyGeCommands.popAndMode, (void *)GX_FIFO_ADDRESS, 8);
-            MIi_CpuSend32(G3d_GetInverseModelViewMatrix(), (void *)GX_FIFO_ADDRESS, 0x30);
-            *(volatile int *)GX_FIFO_ADDRESS = 0x1b19;
-            MIi_CpuSend32(gG3dBbyGeCommands.rotation, (void *)GX_FIFO_ADDRESS, 0x3c);
+            REG_GXFIFO = 0x171012;
+            MIi_CpuSend32(gG3dBbyGeCommands.popAndMode, (void *)REG_ADDR_GXFIFO, 8);
+            MIi_CpuSend32(G3d_GetInverseModelViewMatrix(), (void *)REG_ADDR_GXFIFO, 0x30);
+            REG_GXFIFO = 0x1b19;
+            MIi_CpuSend32(gG3dBbyGeCommands.rotation, (void *)REG_ADDR_GXFIFO, 0x3c);
         } else if (gG3dGlobal.flags & 2) {
-            *(volatile int *)GX_FIFO_ADDRESS = 0x171012;
-            MIi_CpuSend32(gG3dBbyGeCommands.popAndMode, (void *)GX_FIFO_ADDRESS, 8);
-            MIi_CpuSend32(NNS_G3dGlbGetInvV(), (void *)GX_FIFO_ADDRESS, 0x30);
-            *(volatile int *)GX_FIFO_ADDRESS = 0x1b19;
-            MIi_CpuSend32(gG3dBbyGeCommands.rotation, (void *)GX_FIFO_ADDRESS, 0x3c);
+            REG_GXFIFO = 0x171012;
+            MIi_CpuSend32(gG3dBbyGeCommands.popAndMode, (void *)REG_ADDR_GXFIFO, 8);
+            MIi_CpuSend32(NNS_G3dGlbGetInvV(), (void *)REG_ADDR_GXFIFO, 0x30);
+            REG_GXFIFO = 0x1b19;
+            MIi_CpuSend32(gG3dBbyGeCommands.rotation, (void *)REG_ADDR_GXFIFO, 0x3c);
         } else {
-            MIi_CpuSend32(&gG3dBbyGeCommands, (void *)GX_FIFO_ADDRESS, 0x48);
+            MIi_CpuSend32(&gG3dBbyGeCommands, (void *)REG_ADDR_GXFIFO, 0x48);
         }
     }
     if (callbackTiming == 3) {
-        render->flags &= ~0x40;
+        render->flags &= ~G3D_STATE_SKIP;
         render->callback[G3D_SBC_BBY](render);
-        skip = render->flags & 0x40;
+        skip = render->flags & G3D_STATE_SKIP;
     } else {
         skip = 0;
     }
     if (mode == 0x20 || mode == 0x60) {
         commandSize++;
-        if (!skip && !(render->flags & 0x100)) {
+        if (!skip && !(render->flags & G3D_STATE_NO_GE_COMMANDS)) {
             storeIndex = render->pc[2];
             NNS_G3dGeBufferOP_N(0x13, &storeIndex, 1);
         }

@@ -1,8 +1,6 @@
 #include "game/buddy_service.h"
 #include "game/file_system.h"
 
-/* Runtime_GetStringLength  the length */
-
 /* The blocks of an archive file (NARC): names, file table and file data. */
 #define NARC_NAMES_BLOCK 0x464e5442 /* 'FNTB' */
 #define NARC_TABLE_BLOCK 0x46415442 /* 'FATB' */

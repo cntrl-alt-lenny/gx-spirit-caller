@@ -3,9 +3,8 @@
 #include "game/dwc_status.h"
 #include "game/status_text.h"
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 #include "game/server_browser.h"
-
-/* Runtime_GetStringLength  strlen */
 
 extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
 extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /* copies bytes */
@@ -32,7 +31,7 @@ void DwcMatch_StartOpponentSearch(int maxMembers, const char *filter,
         size = sizeof(buffer) - size - Runtime_GetStringLength(gDwcMatchFilterJoinText);
         gDwcMatchExtraFilter = Dwc_AllocateMemory(4, size);
         if (gDwcMatchExtraFilter == 0) {
-            DwcMatch_Fail(9, -80001);
+            DwcMatch_Fail(DWC_ERROR_FATAL, DWC_DETAIL_NO_MEMORY);
             return;
         }
         MI_CpuCopyBytes(filter, gDwcMatchExtraFilter, size);

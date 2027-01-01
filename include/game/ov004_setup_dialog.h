@@ -8,6 +8,8 @@
 
 #define DIALOG_BUTTONS 2
 #define DIALOG_DIMMED (-12)         /* brightness of the screen behind it */
+#define DIALOG_TIMED 5              /* the layout without a button: closes by itself */
+#define DIALOG_TIMED_FRAMES 120
 
 /* Answers besides the number of a button. */
 enum {

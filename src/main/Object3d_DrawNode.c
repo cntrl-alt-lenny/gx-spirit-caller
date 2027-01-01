@@ -11,10 +11,13 @@
 
 extern void MI_SendGXCommand(u32 dmaNo, void *src, u32 size);
 
+/* Draws the display lists of a node, then its child and its sibling. drawIndices holds pairs:
+ * material, display list. Models with more matrices than the hardware stack load them by hand
+ * at each restore command (0x14). */
 void Object3d_DrawNode(Object3d *object, int nodeIndex) {
     ModelNode *node;
     int visible;
-    int pos, next, i;
+    int pair, next, i;
     int listIndex;
 
     if (!object) {
@@ -40,11 +43,11 @@ void Object3d_DrawNode(Object3d *object, int nodeIndex) {
         }
     }
     if (node->drawCount > 0 && visible) {
-        pos = node->firstDraw;
+        pair = node->firstDraw;
         i = 0;
-        next = pos + 1;
-        for (; i < node->drawCount; i++, pos += 2, next += 2) {
-            if (Object3d_ApplyMaterial(object, object->model.drawIndices[pos])) {
+        next = pair + 1;
+        for (; i < node->drawCount; i++, pair += 2, next += 2) {
+            if (Object3d_ApplyMaterial(object, object->model.drawIndices[pair])) {
                 listIndex = object->model.drawIndices[next];
                 if (object->useAmbientInLists) {
                     u32 *words;
@@ -58,18 +61,22 @@ void Object3d_DrawNode(Object3d *object, int nodeIndex) {
                         int cmd = words[j];
                         int n = gObject3dCommandParamCounts[cmd];
 
+                        /* 0x30: diffuse and ambient; the ambient half is replaced. */
                         if (cmd == 0x30) {
                             words[j + 1] = (unsigned short)words[j + 1] | (colour << 16);
                         }
                         j += n + 1;
                     }
                 }
-                if (object->textureMatrices && object->textureMatrices[object->model.drawIndices[pos]]) {
-                    G3d_LoadTextureMatrix(object->textureMatrices[object->model.drawIndices[pos]]);
+                if (object->textureMatrices &&
+                    object->textureMatrices[object->model.drawIndices[pair]]) {
+                    G3d_LoadTextureMatrix(
+                        object->textureMatrices[object->model.drawIndices[pair]]);
                     REG_MTX_MODE = MTX_MODE_POSITION_VECTOR;
                 }
                 if (!object->model.matrices) {
-                    MI_SendGXCommand(gGxDmaChannel, object->model.displayLists[listIndex].commands,
+                    MI_SendGXCommand(gGxDmaChannel,
+                        object->model.displayLists[listIndex].commands,
                         object->model.displayLists[listIndex].size);
                 } else {
                     u32 *words;
@@ -106,7 +113,7 @@ void Object3d_DrawNode(Object3d *object, int nodeIndex) {
                         }
                     }
                 }
-                *(volatile u32 *)0x04000480 = 0x7fff;
+                REG_COLOR = 0x7fff;
             }
         }
     }

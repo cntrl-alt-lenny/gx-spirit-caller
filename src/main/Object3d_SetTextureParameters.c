@@ -21,7 +21,7 @@ void Object3d_SetTextureParameters(Object3d *object, ModelTexture *texture, Mode
         return;
     }
     if (texture == 0) {
-        *(volatile unsigned int *)0x040004a8 = 0;
+        REG_TEXIMAGE_PARAM = 0;
         return;
     }
     transparent = colourZero(texture);
@@ -32,7 +32,7 @@ void Object3d_SetTextureParameters(Object3d *object, ModelTexture *texture, Mode
     repeat = Object3d_GetTextureRepeatMask(material->wrapS, material->wrapT);
     sizeT = Object3d_EncodeTextureHeight(texture->height);
     sizeS = Object3d_EncodeTextureWidth(texture->width);
-    *(volatile unsigned int *)0x040004a8 = (address >> 3) | (texture->format << 26) |
+    REG_TEXIMAGE_PARAM = (address >> 3) | (texture->format << 26) |
         (texgen << 30) | (sizeS << 20) | (sizeT << 23) | (repeat << 16) | (flip << 18) |
         (transparent << 29);
     if (texgen != 2 && texgen != 3) {
@@ -42,7 +42,6 @@ void Object3d_SetTextureParameters(Object3d *object, ModelTexture *texture, Mode
         int y = (texture->height >> 1) << 4;
         int x = (texture->width >> 1) << 4;
 
-        *(volatile unsigned int *)0x04000488 = (unsigned short)(short)x |
-            ((unsigned short)(short)y << 16);
+        REG_TEXCOORD = (unsigned short)(short)x | ((unsigned short)(short)y << 16);
     }
 }

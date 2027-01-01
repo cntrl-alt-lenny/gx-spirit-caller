@@ -2,10 +2,10 @@
 
 void Ov000_StopEffect(int screen) {
     switch (screen) {
-    case 0:
+    case SCREEN_MAIN:
         REG_BLDCNT &= ~BLDCNT_EFFECT;
         break;
-    case 1:
+    case SCREEN_SUB:
         REG_DB_BLDCNT &= ~BLDCNT_EFFECT;
         break;
     }

@@ -1,13 +1,15 @@
 #include "ov004_wifi.h"
 
+#define SLIDE_STEP 4                /* pixels in a frame */
+
 void Ov004_SlideAccessPointsDown(UiTask *a, void *arg) {
     int rem;
 
     Ov004_LockScrollBar();
     Ov004_HideCursor();
-    gOv004_AccessPointScroll += 4;
-    rem = FX_ModS32(gOv004_AccessPointScroll, 0x1c);
-    if (rem >= 4) {
+    gOv004_AccessPointScroll += SLIDE_STEP;
+    rem = FX_ModS32(gOv004_AccessPointScroll, NETWORK_ROW_HEIGHT);
+    if (rem >= SLIDE_STEP) {
         Ov004_PlaceAccessPointIcons();
         return;
     }

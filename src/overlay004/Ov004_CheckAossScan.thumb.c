@@ -1,8 +1,7 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-/* Counts the networks in use named "ESSID-AOSS". Returns 0 for exactly one, 4
- * for several and 5 for none. */
+/* Counts the networks in use named "ESSID-AOSS". Returns AOSS_SCAN_.... */
 int Ov004_CheckAossScan(AossScanList *list) {
     int i;
     int count;
@@ -12,7 +11,7 @@ int Ov004_CheckAossScan(AossScanList *list) {
     found = result = 0;
     count = list->count;
     if (count == 0) {
-        return 5;
+        return AOSS_SCAN_NONE;
     }
     if ((u32)count > 64) {
         count = 64;
@@ -26,10 +25,10 @@ int Ov004_CheckAossScan(AossScanList *list) {
         }
     }
     if (found > 1) {
-        result = 4;
+        result = AOSS_SCAN_SEVERAL;
     }
     if (found == 0) {
-        result = 5;
+        result = AOSS_SCAN_NONE;
     }
     return result;
 }

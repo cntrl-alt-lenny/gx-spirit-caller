@@ -24,7 +24,7 @@ int Ov019_AddListSprites(DuelistList *list) {
         button = gOv019_GoButton;
         frame = 0;                  /* crossed out */
         if (list->entries[index].showPlace && list->entries[index].place) {
-            if (SysWork_GetTime() != DAY_OVER || SYSTEM_FLAG_24()) {
+            if (SysWork_GetTime() != TIME_END_OF_DAY || GetSystemWork()->staysUp) {
                 frame = 1;
                 if (Ov019_IsTouchInRect(button)) {
                     frame = 2;

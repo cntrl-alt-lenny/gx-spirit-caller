@@ -1,11 +1,6 @@
 #include "game/touch.h"
 #include "game/ov021_core.h"
 
-/*
- * Keys_Update  reads the keys
- * Touch_Update  reads the touch screen
- */
-
 /* Third step: the roll and the game of pairs, until the roll is over. After a slow frame it
  * updates more than once, and draws once. */
 int Ov021_RunCredits(void) {

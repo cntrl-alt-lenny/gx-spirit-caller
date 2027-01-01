@@ -1,6 +1,5 @@
-/* CTRDGi_UnlockByProcessor: IRQ critical-section tail — run Os_ForwardCartridgeUnlock(a0) once if the
- * guard word is clear, then OS_RestoreIrq(a1->f4). STYLE-A epilogue (1.2/sp2p3).
- * (a0 is forwarded to the guarded call; a1 holds the saved-irq record.) */
+/* Gives the cartridge slot back, unless the record that Cartridge_WaitForLock filled
+ * says that this processor had it already, and restores the interrupts kept in it. */
 #include <nitro/os_irq.h>
 
 extern void Os_ForwardCartridgeUnlock(int);

@@ -1,9 +1,5 @@
-/* OS_ReceiveMessage: OS_ReceiveMessage-style ring-buffer pop. If empty and
- * non-blocking, bail with 0. If empty and blocking, sleep on the thread
- * queue at q+8 until a message arrives. Otherwise (or once available),
- * hand back q->slots[q->first] via out, advance first with wraparound,
- * decrement the count, notify via OS_WakeupThread, and return 1.
- */
+/* Takes the oldest message of the queue and returns 1. If there is none it waits for one, or returns
+ * 0 if bit 0 of `flags` is clear. Then wakes the threads that wait to send. */
 #include <nitro/os_irq.h>
 
 #include <nitro/os_message.h>

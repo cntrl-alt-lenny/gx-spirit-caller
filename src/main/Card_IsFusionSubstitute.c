@@ -1,5 +1,5 @@
 #include "game/card_tests.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 
 int Card_IsFusionSubstitute(int card) {
     switch (card) {

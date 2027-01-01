@@ -1,5 +1,5 @@
 #include "game/ov002_prediction.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_attack.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_slot_effects.h"
@@ -32,8 +32,7 @@ int Ov002_AiSelectAttack(int player, int mode) {
         if (!Ov002_HasAttackOption(player, i, 1)) {
             continue;
         }
-        /* bit 22: SLOT_ATTACK_USED */
-        if (mode < 0 && ((SLOT(player, i).flags >> 22) & 1)) {
+        if (mode < 0 && ((SLOT(player, i).flags >> SLOT_ATTACK_USED_BIT) & 1)) {
             unsigned int flags, faceUp;
             int id;
 
@@ -45,8 +44,9 @@ int Ov002_AiSelectAttack(int player, int mode) {
             }
             flags = SLOT(player, i).flags;
             faceUp = SLOT(player, i).faceUp;
-            faceUp &= ~((flags >> 6) & 1);
-            if (faceUp & ~(((flags >> 1) | (flags >> 2)) & 1)) {
+            /* EFFECT_ACTIVE in two steps, as the original has it. */
+            faceUp &= ~((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1);
+            if (faceUp & ~SLOT_PENDING(flags)) {
                 id = Ov002_GetSlotCardId(player, i);
                 if (Ov002_AiIsMultipleAttackMonster(id)) {
                     switch (id) {
@@ -78,7 +78,7 @@ int Ov002_AiSelectAttack(int player, int mode) {
             if (attack >= 0xffff) {
                 attack = 0xffff;
             }
-            if (!((SLOT(player, slot).flags >> 6) & 1)) {
+            if (!((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                 switch (Ov002_GetSlotCardId(player, slot)) {
                 case ASURA_PRIEST:
                 case 0x1644:

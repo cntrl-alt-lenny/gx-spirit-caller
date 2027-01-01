@@ -21,7 +21,7 @@ void Ov002_CommandShowHandCard(void) {
     case 1:
         if (handIndex >= 0) {
             Ov002_StartScreenCommand(0x11, player, handIndex, 0);
-            SLOT(player, PLAYER_EFFECTS).flags |= 4;
+            SLOT(player, PLAYER_EFFECTS).flags |= PLAYER_HAND_SHOWN;
         }
         COMMAND_QUEUE.step++;
         break;

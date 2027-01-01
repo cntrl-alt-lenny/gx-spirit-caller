@@ -6,6 +6,7 @@
 #include "game/model_matrices.h"
 
 #include "game/display_tables.h"
+#include "game/hw_registers.h"
 
 #include <nitro/g3.h>
 #include <nnsys/g3d_ge.h>
@@ -110,13 +111,13 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
             }
             NNS_G3dGeFlushBuffer();
             /* With the projection set to identity, the clip matrix is the position matrix. */
-            *(int *)0x04000440 = 0;
-            *(int *)0x04000444 = 0;
-            *(int *)0x04000454 = 0;
+            REG_MTX_MODE = 0;
+            REG_MTX_PUSH = 0;
+            REG_MTX_IDENTITY = 0;
             while (G3X_GetClipMtx(matrix)) {
             }
-            *(int *)0x04000448 = 1;
-            *(int *)0x04000440 = 3;
+            REG_MTX_POP = 1;
+            REG_MTX_MODE = 3;
             NNS_G3dGeBufferOP_N(0x16, matrix, 0x10);
             origin = packTexCoord(matrix[12] >> 4, matrix[13] >> 4);
             NNS_G3dGeBufferOP_N(0x22, &origin, 1);

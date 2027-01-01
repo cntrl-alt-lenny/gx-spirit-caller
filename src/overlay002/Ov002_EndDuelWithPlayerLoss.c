@@ -1,5 +1,6 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_queue.h"
+#include "game/ov002_result.h"
 
 void Ov002_EndDuelWithPlayerLoss(int loser) {
     int winner;
@@ -17,6 +18,7 @@ void Ov002_EndDuelWithPlayerLoss(int loser) {
         winner = WIN_OTHER;
     }
     DUEL.winner = winner;
-    Ov002_QueueCommand((u16)((loser != 0 ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_LOSE_DUEL), 0xb,
+    Ov002_QueueCommand((u16)((loser != 0 ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_LOSE_DUEL),
+            RESULT_PLAYER_LOSS,
             unused, unused);
 }

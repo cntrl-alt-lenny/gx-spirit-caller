@@ -9,6 +9,6 @@ int Ov002_ResolveSkillDrain(Ov002Effect *effect) {
     if (effect->copy != COPY(SLOT(effect->player, slot).card)) {
         return 0;
     }
-    Ov002_QueueSetSlotFlag(effect->player, slot, 6, effect->effectNegated);
+    Ov002_QueueSetSlotFlag(effect->player, slot, SLOT_EFFECTS_DISABLED_BIT, effect->effectNegated);
     return 0;
 }

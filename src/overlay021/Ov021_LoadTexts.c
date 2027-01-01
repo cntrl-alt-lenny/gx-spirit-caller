@@ -1,8 +1,6 @@
 #include "game/text.h"
 #include "game/ov021_core.h"
 
-/* Text_LoadFontsTo  loads fonts, one bit for each */
-
 /* First step: fonts and texts. */
 int Ov021_LoadTexts(void) {
     Text_LoadFontsTo(4, gOv021_FontBuffer, 0x80000);

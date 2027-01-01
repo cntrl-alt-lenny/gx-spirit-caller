@@ -12,7 +12,10 @@ enum { ASK_ONE = 10, CHOOSE_ONE, RECORD_ONE };
 enum { ASK_TWO = 20, CHOOSE_TWO, RECORD_TWO, DOUBLE_FOR_TWO };
 enum { ASK_THREE = 30, CHOOSE_THREE, RECORD_THREE, DOUBLE_FOR_THREE };
 
-/* A double tribute stores the same location twice. Cancelling a pick restarts that group. */
+/* Chooses the tributes for SUMMON.card into SUMMON.list: 1 when done, -1 when the player declines.
+ * Phase 0 takes the group for the Level: none, one or two; the group for three is set by a caller.
+ * Each group asks, chooses, records, and asks whether a monster counts as two. A double tribute
+ * stores the same place twice. Cancelling a pick restarts that group. */
 int Ov002_ChooseSummonTributes(void) {
     switch (SUMMON.phase) {
     case 0:

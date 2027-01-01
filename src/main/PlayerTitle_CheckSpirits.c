@@ -7,7 +7,7 @@ void PlayerTitle_CheckSpirits(int unused0) {
     unsigned char duelists[13];
     int unlocked;
 
-    unlocked = PlayerTitle_IsUnlocked(0xb);
+    unlocked = PlayerTitle_IsUnlocked(TITLE_ALL_SPIRITS);
     if (unlocked != 0) {
         return;
     }
@@ -30,7 +30,7 @@ void PlayerTitle_CheckSpirits(int unused0) {
         int result = 0;
         unsigned char *p = duelists;
 
-        for (j = 0; j < 13; j++, p++) {
+        for (j = 0; j < sizeof(duelists); j++, p++) {
             duelist = *p;
             int a = Duelist_GetRecord(duelist, 2);
             int b = Duelist_GetRecord(duelist, result);
@@ -42,5 +42,5 @@ void PlayerTitle_CheckSpirits(int unused0) {
             }
         }
     }
-    PlayerTitle_Unlock(0xb);
+    PlayerTitle_Unlock(TITLE_ALL_SPIRITS);
 }

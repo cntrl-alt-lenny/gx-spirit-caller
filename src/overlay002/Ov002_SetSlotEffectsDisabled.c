@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_turn_view.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_effects.h"
@@ -13,15 +12,15 @@ extern int Card_GetSpellCounterLimit(int card);
 extern int Card_HasUncappedCounters(int x);
 void Ov002_SetSlotEffectsDisabled(int a, int b, int c) {
     int id;
-    if (c == ((gOv002_Duel.players[a & 1].slots[b].flags >> 6) & 1)) {
+    if (c == ((gOv002_Duel.players[a & 1].slots[b].flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
         return;
     }
     id = Ov002_GetSlotCardId(a, b);
-    Ov002_QueueSetSlotFlag(a, b, 6, c);
-    if (gOv002_Duel.players[a & 1].slots[b].active == 0) {
+    Ov002_QueueSetSlotFlag(a, b, SLOT_EFFECTS_DISABLED_BIT, c);
+    if (gOv002_Duel.players[a & 1].slots[b].faceUp == 0) {
         return;
     }
-    if (b <= 4) {
+    if (b <= LAST_MONSTER_SLOT) {
         if (c != 0) {
             switch (id) {
             case JINZO:
@@ -72,7 +71,7 @@ void Ov002_SetSlotEffectsDisabled(int a, int b, int c) {
                 Ov002_QueueUpdateEffectNodeToClear(a, b, id, 1);
                 break;
             case PUMPKING_THE_KING_OF_GHOSTS:
-                Ov002_QueueSetSlotFlag(a, b, 5, 0);
+                Ov002_QueueSetSlotFlag(a, b, SLOT_EFFECT_MARK_BIT, 0);
                 Ov002_QueueRemoveSlotEffect(a, b, id, 1);
                 break;
             case 0x120e:
@@ -93,7 +92,7 @@ void Ov002_SetSlotEffectsDisabled(int a, int b, int c) {
                 Ov002_QueueRemoveFieldLinksFromSlot(a, b);
                 break;
             case SLATE_WARRIOR:
-                Ov002_QueueSetSlotFlag(a, b, 5, 0);
+                Ov002_QueueSetSlotFlag(a, b, SLOT_EFFECT_MARK_BIT, 0);
                 break;
             case RELINQUISHED:
             case THOUSAND_EYES_RESTRICT:
@@ -101,7 +100,7 @@ void Ov002_SetSlotEffectsDisabled(int a, int b, int c) {
             case CYBERDARK_EDGE:
             case CYBERDARK_KEEL:
             case CYBERDARK_DRAGON:
-                Ov002_DestroyLinkedSlotsByKind(a, b, 13);
+                Ov002_DestroyLinkedSlotsByKind(a, b, CAPTURE_LINK);
                 break;
             case 0x12a6:
                 Ov002_DestroyLinkedSlotsByKind(a, b, 12);

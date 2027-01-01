@@ -1,7 +1,5 @@
 #include "game/ov002_duel_labels.h"
 #include "game/ov002_player_fields.h"
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_core.h"
@@ -27,6 +25,11 @@ extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
 extern int Card_IsAmazoness(int id), Card_IsElementalHero(int id), Card_IsGadget(int id);
 
+/* Works out type, attribute, level, ATK and DEF of the monster in a slot; all 0 for an empty slot.
+ * In order: the base values, the monster's own rule, the cards on the field, the field spells, the
+ * effects and links on the slot from first to last, and the sum. Three pairs collect the changes
+ * (own, equip cards, others), as an effect that sets a value clears some or all of them.
+ * Reverse Trap turns the sum round. `locked` means that the values cannot change. */
 void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
     int equipAttack, equipDefense, attack, auraAttack;
     int defense, auraDefense, fieldAttack, fieldDefense, reverse, locked;
@@ -841,7 +844,8 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
         case 9:
             {
                 if (PLAYER(side).slots[sourceSlot].card.id != 0 &&
-                        !((PLAYER(side).slots[sourceSlot].flags >> 6) & 1)) {
+                        !((PLAYER(side).slots[sourceSlot].flags >> SLOT_EFFECTS_DISABLED_BIT) &
+                                1)) {
                     switch (Ov002_GetSlotCardId(side, sourceSlot)) {
                     case CASTLE_OF_DARK_ILLUSIONS:
                         if (stats->kind == 2) {
@@ -924,7 +928,8 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             {
                 int id = PLAYER(side).slots[sourceSlot].card.id;
                 if (id != 0 && PLAYER(side).slots[sourceSlot].faceUp != 0 &&
-                        !((PLAYER(side).slots[sourceSlot].flags >> 6) & 1)) {
+                        !((PLAYER(side).slots[sourceSlot].flags >> SLOT_EFFECTS_DISABLED_BIT) &
+                                1)) {
                     switch (Card_GetType(id)) {
                     case 23:
                         if ((stats->mask28 & ((player != side) + 1)) <= 0) {
@@ -1189,7 +1194,8 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
         case 12:
             {
                 if (PLAYER(side).slots[sourceSlot].card.id != 0 &&
-                        !((PLAYER(side).slots[sourceSlot].flags >> 6) & 1) &&
+                        !((PLAYER(side).slots[sourceSlot].flags >> SLOT_EFFECTS_DISABLED_BIT) &
+                                1) &&
                         (stats->mask24 & ((player != side) + 1)) <= 0) {
                     equipAttack += 200;
                 }

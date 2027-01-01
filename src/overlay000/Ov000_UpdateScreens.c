@@ -14,10 +14,10 @@ void Ov000_UpdateScreens(void) {
         screen = &gOv000_Screens.states[i];
         if (screen->planes != screen->lastPlanes) {
             switch (i) {
-            case 0:
+            case SCREEN_MAIN:
                 REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(screen->planes);
                 break;
-            case 1:
+            case SCREEN_SUB:
                 REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(screen->planes);
                 break;
             }
@@ -33,10 +33,10 @@ void Ov000_UpdateScreens(void) {
                 int first = screen->blendFirst;
 
                 switch (i) {
-                case 0:
+                case SCREEN_MAIN:
                     G2x_SetBlendAlpha_(&REG_BLDCNT, first, second, weight1, weight2);
                     break;
-                case 1:
+                case SCREEN_SUB:
                     G2x_SetBlendAlpha_(&REG_DB_BLDCNT, first, second, weight1, weight2);
                     break;
                 }
@@ -50,10 +50,10 @@ void Ov000_UpdateScreens(void) {
 
                 /* The bit of blending is masked away, not picked out, so the else never runs. */
                 switch (i) {
-                case 0:
+                case SCREEN_MAIN:
                     effect = REG_BLDCNT & ~BLDCNT_BLEND;
                     break;
-                case 1:
+                case SCREEN_SUB:
                     effect = REG_DB_BLDCNT & ~BLDCNT_BLEND;
                     break;
                 default:
@@ -65,20 +65,20 @@ void Ov000_UpdateScreens(void) {
                     int first = screen->blendFirst;
 
                     switch (i) {
-                    case 0:
+                    case SCREEN_MAIN:
                         G2x_SetBlendAlpha_(&REG_BLDCNT, first, second, weight1, weight2);
                         break;
-                    case 1:
+                    case SCREEN_SUB:
                         G2x_SetBlendAlpha_(&REG_DB_BLDCNT, first, second, weight1,
                             weight2);
                         break;
                     }
                 } else {
                     switch (i) {
-                    case 0:
+                    case SCREEN_MAIN:
                         REG_BLDALPHA = weight1 | weight2 << 8;
                         break;
-                    case 1:
+                    case SCREEN_SUB:
                         REG_DB_BLDALPHA = weight1 | weight2 << 8;
                         break;
                     }
@@ -91,10 +91,10 @@ void Ov000_UpdateScreens(void) {
             screen->brightChanged = 0;
             if (screen->wholeScreen) {
                 switch (i) {
-                case 0:
+                case SCREEN_MAIN:
                     (void)REG_BLDCNT;
                     break;
-                case 1:
+                case SCREEN_SUB:
                     (void)REG_DB_BLDCNT;
                     break;
                 }
@@ -102,11 +102,11 @@ void Ov000_UpdateScreens(void) {
                     int brightness = screen->brightness;
 
                     switch (i) {
-                    case 0:
-                        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
+                    case SCREEN_MAIN:
+                        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
                         break;
-                    case 1:
-                        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+                    case SCREEN_SUB:
+                        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
                         break;
                     }
                 }
@@ -116,10 +116,10 @@ void Ov000_UpdateScreens(void) {
                 int planes = screen->brightPlanes;
 
                 switch (i) {
-                case 0:
+                case SCREEN_MAIN:
                     G2x_SetPlaneBrightness(&REG_BLDCNT, planes, brightness);
                     break;
-                case 1:
+                case SCREEN_SUB:
                     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, planes, brightness);
                     break;
                 }
@@ -130,11 +130,11 @@ void Ov000_UpdateScreens(void) {
                     int brightness = screen->brightness;
 
                     switch (i) {
-                    case 0:
-                        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
+                    case SCREEN_MAIN:
+                        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
                         break;
-                    case 1:
-                        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+                    case SCREEN_SUB:
+                        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
                         break;
                     }
                 }
@@ -144,10 +144,10 @@ void Ov000_UpdateScreens(void) {
                 int planes = screen->brightPlanes;
 
                 switch (i) {
-                case 0:
+                case SCREEN_MAIN:
                     G2x_SetPlaneBrightness(&REG_BLDCNT, planes, brightness);
                     break;
-                case 1:
+                case SCREEN_SUB:
                     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, planes, brightness);
                     break;
                 }

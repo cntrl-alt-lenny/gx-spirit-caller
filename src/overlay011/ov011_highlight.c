@@ -1,14 +1,14 @@
 /* The highlight: a second picture of the island or the area on a layer of its own, in which the
  * chosen area or spot is lighter. */
+#include "game/hw_registers.h"
 #include "game/ov011_core.h"
 
 struct Mtx22; /* <nitro/fx_mtx.h>: the four elements of `matrix` */
 extern void G2x_SetBGyAffine_(u32 reg, const struct Mtx22 *matrix, int centreX, int centreY, int x,
     int y);
-#define BG3_AFFINE 0x04000030
 
 void Ov011_HideHighlight(void) {
-    Ov000_HidePlanes(0, HIGHLIGHT_PLANES);
+    Ov000_HidePlanes(SCREEN_MAIN, HIGHLIGHT_PLANES);
 }
 
 /* The picture of the island for a moment of the change to an area: it grows around the chosen area.
@@ -21,7 +21,7 @@ void Ov011_ZoomIntoArea(int viewTimer) {
     scale = FX(1) + 10 * (viewTimer + (int)(((long long)viewTimer * viewTimer + 0x800) >> 12));
     index = gOv011_MapScene.work.highlight - 1;
     SpriteList_MakeMatrix(scale, scale, 0, matrix);
-    G2x_SetBGyAffine_(BG3_AFFINE, (const struct Mtx22 *)matrix, centres.centres[index][0],
+    G2x_SetBGyAffine_(REG_ADDR_BG3PA, (const struct Mtx22 *)matrix, centres.centres[index][0],
         centres.centres[index][1],
         gOv011_MapScene.work.scroll.x >> 12, gOv011_MapScene.work.scroll.y >> 12);
 }
@@ -73,14 +73,14 @@ void Ov011_FadeHighlight(void) {
                     map->newHighlight = 0;
                 }
                 value = (SINE((map->fade << 14) / 255) * 16) >> 12;
-                Ov000_RemoveBlendPlanes(0, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
-                Ov000_AddBlendPlanes(0, PLANE_BG3, PLANE_BG1);
-                Ov000_SetBlendWeights(0, value, 16 - value);
+                Ov000_RemoveBlendPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
+                Ov000_AddBlendPlanes(SCREEN_MAIN, PLANE_BG3, PLANE_BG1);
+                Ov000_SetBlendWeights(SCREEN_MAIN, value, 16 - value);
             }
         } else {
             map->newHighlight = 0;
         }
-        Ov000_ShowPlanes(0, map->view == VIEW_AREA ? PLANE_BG0 : PLANE_BG3);
+        Ov000_ShowPlanes(SCREEN_MAIN, map->view == VIEW_AREA ? PLANE_BG0 : PLANE_BG3);
     }
     if (map->view != VIEW_AREA) {
         return;
@@ -88,9 +88,9 @@ void Ov011_FadeHighlight(void) {
     if (map->spot) {
         switch (map->highlightPhase) {
         case HIGHLIGHT_START:
-            Ov000_RemoveBlendPlanes(0, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
-            Ov000_AddBlendPlanes(0, PLANE_BG0, PLANE_BG1);
-            Ov000_ShowPlanes(0, PLANE_BG0);
+            Ov000_RemoveBlendPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
+            Ov000_AddBlendPlanes(SCREEN_MAIN, PLANE_BG0, PLANE_BG1);
+            Ov000_ShowPlanes(SCREEN_MAIN, PLANE_BG0);
             map->highlightPhase++;
             /* fall through */
         case HIGHLIGHT_BLINK:
@@ -101,7 +101,7 @@ void Ov011_FadeHighlight(void) {
             value = map->fade;
             if (value >= 0) {
                 value = (SINE((value << 15) / 255) * 10) >> 12;
-                Ov000_SetBlendWeights(0, value, 16 - value);
+                Ov000_SetBlendWeights(SCREEN_MAIN, value, 16 - value);
             }
             break;
         case HIGHLIGHT_END:
@@ -109,7 +109,7 @@ void Ov011_FadeHighlight(void) {
             if (value < 0) {
                 value = 0;
                 map->highlightPhase = HIGHLIGHT_OFF;
-                Ov000_HidePlanes(0, PLANE_BG0);
+                Ov000_HidePlanes(SCREEN_MAIN, PLANE_BG0);
             }
             {
                 int weight;
@@ -117,12 +117,12 @@ void Ov011_FadeHighlight(void) {
                 map->fade = value;
                 weight = SINE((value << 15) / 255);
                 weight = (weight * 10) >> 12;
-                Ov000_SetBlendWeights(0, weight, 16 - weight);
+                Ov000_SetBlendWeights(SCREEN_MAIN, weight, 16 - weight);
             }
             break;
         }
     } else {
-        Ov000_HidePlanes(0, PLANE_BG0);
+        Ov000_HidePlanes(SCREEN_MAIN, PLANE_BG0);
         if (map->highlightPhase == HIGHLIGHT_BLINK) {
             map->highlightPhase = HIGHLIGHT_START;
             map->fade = 0;

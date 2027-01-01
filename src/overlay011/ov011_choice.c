@@ -81,11 +81,11 @@ void Ov011_ChooseSpot(int atTarget) {
     if (map->highlight != spot) {
         map->highlight = spot;
         map->newHighlight = 1;
-        Ov000_RemoveBlendPlanes(0, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
-        Ov000_AddBlendPlanes(0, HIGHLIGHT_PLANES, PLANE_BG1);
-        Ov000_SetBlendWeights(0, 0, 16);
+        Ov000_RemoveBlendPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
+        Ov000_AddBlendPlanes(SCREEN_MAIN, HIGHLIGHT_PLANES, PLANE_BG1);
+        Ov000_SetBlendWeights(SCREEN_MAIN, 0, 16);
         Ov000_UpdateScreens();
-        Ov000_HidePlanes(0, HIGHLIGHT_PLANES);
+        Ov000_HidePlanes(SCREEN_MAIN, HIGHLIGHT_PLANES);
         map->fade = 0;
         if (!atTarget && map->view == VIEW_ISLAND && Ov000_IsScriptDone() != 0
                 && !map->goalStarted) {
@@ -172,7 +172,7 @@ void Ov011_LoadHighlight(void) {
             load.useArea = 1;
             load.useExtendedPalette = 0;
             load.paletteOffset = 0;
-            load.paletteBytes = 32;
+            load.paletteBytes = PALETTE_SIZE;
         }
         GraphicsLoad_Run(&load);
         Memory_Free(load.file);
@@ -222,7 +222,7 @@ void Ov011_ShowHelpText(void) {
     Ov000_SetMenuTiles(0x120);
     if (gOv011_MapScene.work.view == VIEW_ISLAND) {
         Ov000_DrawText(GameText_Get(TEXT_TOUCH_AN_AREA), 0);
-        Ov000_SetNameColour(9);
+        Ov000_SetNameColour(NAME_COLOUR);
         Ov000_DrawName(GameText_Get(TEXT_SELECT_AREA));
         map->helpShown = 1;
     } else {

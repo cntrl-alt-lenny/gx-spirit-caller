@@ -18,7 +18,7 @@ extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 int WM_StartScanEx(WmCallback callback, WcmScanParam *param) {
     ScanCommand command;
-    int result = WMi_CheckStateEx(3, WM_STATE_IDLE, 3, 5);
+    int result = WMi_CheckStateEx(3, WM_STATE_IDLE, WM_STATE_3, WM_STATE_SCAN);
 
     if (result != WM_ERRCODE_SUCCESS) {
         return result;

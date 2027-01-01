@@ -1,6 +1,6 @@
 #include "game/ov002_prediction.h"
 #include "game/ov002_battle.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_counters.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_slot_effects.h"
@@ -64,7 +64,7 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
     if (out->direct) {
         out->acceptable = 1;
     } else {
-        if (!((SLOT(player, source).flags >> 6) & 1)) {
+        if (!((SLOT(player, source).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
             switch (Ov002_GetSlotCardId(player, source)) {
             case D_D_WARRIOR:
                 out->removeTarget = 1;

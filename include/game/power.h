@@ -31,6 +31,7 @@ typedef struct {
 
 #define PM_SLEEP_START 0x60
 #define PM_SLEEP 0x61 /* (guess) */
+#define PM_COMMAND_62 0x62 /* only received; meaning open */
 #define PM_UTILITY 0x63
 #define PM_SET_LED_PATTERN 0x66
 #define PM_GET_LED_PATTERN 0x67

@@ -27,7 +27,7 @@ void Ov002_UpdateCastleOfDarkIllusions(int player, int slot, int skip) {
     if (skip != 0) {
         return;
     }
-    if (((SLOT(player, slot).flags >> 6) & 1) != 0) {
+    if (((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) != 0) {
         return;
     }
     Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));

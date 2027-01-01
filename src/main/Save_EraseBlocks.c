@@ -1,7 +1,6 @@
 #include "game/save_io.h"
 #include <nitro/os_lock.h>
 
-
 int Save_EraseBlocks(void) {
     int lock;
     int header;
@@ -10,13 +9,13 @@ int Save_EraseBlocks(void) {
 
     if (CARD_IsEnabled()) {
         lock = OS_GetLockID();
-        if (lock != -3) {
+        if (lock != NO_LOCK_ID) {
             int zeros[4] = {0, 0, 0, 0};
 
             Cartridge_LockBackup((u16)lock);
             SAVE_STATE.error |= !readSaveData(0, &header, 4);
             for (i = 0, address = SAVE_ADDRESS(0); i < SAVE_SLOTS; i++) {
-                SAVE_STATE.error |= !writeSaveData(address, zeros, 16);
+                SAVE_STATE.error |= !writeSaveData(address, zeros, sizeof(zeros));
                 address += 0x4000;
             }
             Cartridge_UnlockBackup(lock & 0xffff);

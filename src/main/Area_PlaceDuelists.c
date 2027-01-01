@@ -2,6 +2,8 @@
 #include "game/duelist.h"
 #include "game/system_calls.h"
 #include "game/system_work.h"
+
+/* Picks the duelists of an area and notes with each one's person where and who they are. */
 void Area_PlaceDuelists(int area) {
     SavedSystem *sys = GetSystemWork();
     int count = 0;
@@ -10,10 +12,10 @@ void Area_PlaceDuelists(int area) {
 
     Area_PickDuelists(area, 1, candidates, &count);
     for (i = 0; i < count; i++) {
-        DuelistState *entry = &sys->people[Duelist_GetPerson(candidates[i].id) - 1];
+        DuelistState *person = &sys->people[Duelist_GetPerson(candidates[i].id) - 1];
 
-        entry->area = area;
-        entry->duelist = candidates[i].id;
+        person->area = area;
+        person->duelist = candidates[i].id;
     }
     sys->duelistsPlaced += count;
 }

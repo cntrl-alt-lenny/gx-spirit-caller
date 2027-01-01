@@ -4,6 +4,7 @@
 #include <nitro/os_format.h>
 
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 #include "game/datagrams.h"
 
 extern int Dwc_FindFreeConnectionSlot(void);                   /* a free connection slot, or -1 */
@@ -77,7 +78,7 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
     } else {
         slot = Dwc_FindFreeConnectionSlot();
         if (slot == -1) {
-            DwcMatch_Fail(6, -87100);
+            DwcMatch_Fail(DWC_ERROR_NETWORK, -87100);
             return;
         }
         connectionSlot = Dwc_GetConnectionSlot(slot);
@@ -92,9 +93,9 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
         info->playerId = work->playerIds[DWC_MATCH->peerCount];
         Gt2_SetConnectionData(connection, info);
         if (DWC_MATCH->state == DWC_STATE_ACCEPT_CONNECT) {
-            DwcMatch_AdvancePeerSetup(0);
+            DwcMatch_AdvancePeerSetup(DWC_SETUP_NEXT_PEER);
             return;
         }
-        DwcMatch_AdvancePeerSetup(1);
+        DwcMatch_AdvancePeerSetup(DWC_SETUP_CONNECTED_OUT);
     }
 }

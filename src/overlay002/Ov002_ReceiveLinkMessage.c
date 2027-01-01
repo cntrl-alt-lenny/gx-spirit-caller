@@ -131,7 +131,7 @@ int Ov002_ReceiveLinkMessage(void) {
         DUEL.requestRemote = 1;
         return 1;
     case LINK_ANSWER:
-        COPY_BYTES(gOv002_RequestReplyValues, gOv002_LinkBuffer_Args, 16);
+        COPY_BYTES(gOv002_RequestReplyValues, gOv002_LinkBuffer_Args, sizeof(REQUEST.reply));
         LINK_BUFFER.flags |= LINK_ANSWER_READY;
         return 1;
     case LINK_START:
@@ -164,6 +164,7 @@ int Ov002_ReceiveLinkMessage(void) {
         if (!effect->activationNegated) {
             if (!Card_IsMonster(effect->id) &&
                     DUEL_INFO.localPlayer == (effect->player ^ effect->swapPlayer)) {
+                /* Ov002CardRecord.known: the local player has seen this copy. */
                 *(u16 *)&DUEL.records[effect->copy] |= 0x8000;
             }
             Ov002_RecordSpellTrapActivation(effect, EFFECTS.current);
@@ -186,7 +187,7 @@ int Ov002_ReceiveLinkMessage(void) {
             COPY_BYTES(&LINKS[EFFECTS.count - 1], gOv002_LinkBuffer_Args, sizeof(Ov002Effect));
         }
         return 1;
-    case 6:
+    case 6: /* accepted and ignored */
         return 1;
     case LINK_COMMAND:
         Ov002_ReceiveCommand(

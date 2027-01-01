@@ -16,8 +16,6 @@
 #include <nitro/rtc.h>
 #include <nitro/pxi.h>
 
-/* Cartridge_GetHeaderCopy  the cartridge header */
-
 #include "game/main_loop.h"
 
 /* SharedState.version, by the last letter of the game code. */
@@ -25,7 +23,7 @@ enum { GAME_JAPANESE, GAME_USA, GAME_EUROPEAN };
 #define HEADER_REGION 0xf    /* offset of that letter in the cartridge header */
 #define POWER_GRAPHICS 0x20e /* of POWCNT1: both 2D engines and the 3D engine */
 
-extern void func_0208c840(void);
+extern void func_0208c840(void);        /* does nothing */
 extern void FS_Init(u32 dmaChannel);
 extern void Memory_Init(void);
 extern void *Memory_AllocIrqOff(int size);

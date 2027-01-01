@@ -8,16 +8,20 @@
 #include "game/script_mesh.h"
 #include "object3d.h"
 
-/* ScriptEntry.type; OBJECT_3D and OBJECT_BACKGROUND are in script_player.h. */
-enum { OBJECT_SHARED, OBJECT_CAMERA, OBJECT_LIGHTS, OBJECT_EFFECT = 6 };
-#define OBJECT_SPRITE 5
-
 /* A command word: the number in the top byte, then how to read the operands, then the first one. */
 #define COMMAND(word) ((word) >> 24)
 #define OPERAND_MODE(word) (((word) >> 16) & 0xff)
 #define FIRST_MODE(word) (((word) >> 20) & 15)      /* where two operands have their own mode */
 #define SECOND_MODE(word) (((word) >> 16) & 15)
 #define SCRIPT_KEEP ((int)0x80000000)     /* a command operand: leave the value of the data */
+
+/* SECOND_MODE of command 0x4e, which gives a model, background or sprite its file: where the name
+ * is taken from. */
+enum { NAME_IN_COMMAND, NAME_FROM_LIST, NAME_FROM_PATHS };
+
+/* SECOND_MODE of a motion command (Script_RunMotionCommand): wait until the value is there, start
+ * the move and go on, or stop it. */
+enum { SC_BLOCK, SC_ASYNC, SC_CANCEL };
 
 typedef struct ScriptVec {
     int x, y, z;
@@ -386,6 +390,8 @@ extern int Script_SetWindowMasks(ScriptEffect *effect);
 
 extern int LoadQueue_AddOrReplace(ScriptLoadRequest *request);
 extern int LoadQueue_CancelParts(ScriptLoadCancel *cancel);
+/* LoadQueue_Run: read the next file, or only copy one that is in memory. */
+enum { LOADS_READ = 1, LOADS_COPY = 2 };
 extern int LoadQueue_Run(int mode);
 
 #endif /* GAME_SCRIPT_OBJECTS_H_ */

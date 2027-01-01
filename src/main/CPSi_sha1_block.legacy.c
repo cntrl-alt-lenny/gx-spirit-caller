@@ -7,6 +7,8 @@ extern unsigned int Cps_ExpandSha1Word(unsigned int index, unsigned int *state);
 #define M(b,c,d) (((b) & ((c) | (d))) | ((c) & (d)))
 #define STEP(a,b,c,d,e,w,f,k) e += R(a,5) + f(b,c,d) + (w) + (k); b = R(b,30)
 
+/* Adds one block of 64 bytes to a SHA-1 state; a to e, w and the three functions are named as in the
+ * standard. `w` keeps only the last 16 words, so `j` runs round in it. */
 void CPSi_sha1_block(u32 *state, unsigned char *block) {
     u32 a, b, c, d, e;
     u32 w[16];

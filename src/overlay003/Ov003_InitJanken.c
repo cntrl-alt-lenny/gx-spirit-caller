@@ -53,8 +53,8 @@ int Ov003_InitJanken(void) {
     Ov003_LoadGraphics(&gOv003_Janken);
     G2x_SetPlaneBrightness(&REG_BLDCNT, 0, 0);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0, 0);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     Runtime_SetRandomSeed(gSharedState.frame);
 
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;

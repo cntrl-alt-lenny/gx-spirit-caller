@@ -2,8 +2,6 @@
 #include "game/spirit_tables.h"
 #include "game/system_work.h"
 
-struct SavedSystem;
-
 int Duelist_GetCardGiftChance(int duelist) {
     int value;
     int result;

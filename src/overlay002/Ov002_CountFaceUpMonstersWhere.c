@@ -14,7 +14,7 @@ int Ov002_CountFaceUpMonstersWhere(int player, int (*test)(int cardId)) {
             continue;
         }
         flags = SLOT(player, slot).flags;
-        if (((flags >> 1) | (flags >> 2)) & 1) {
+        if (SLOT_PENDING(flags)) {
             continue;
         }
         if (test(Ov002_GetSlotCardId(player, slot)) != 0) {

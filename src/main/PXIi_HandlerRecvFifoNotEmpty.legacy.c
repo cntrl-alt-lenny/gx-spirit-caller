@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
 
@@ -6,17 +7,17 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
     int status;
 
     for (;;) {
-        if (*(volatile unsigned short *)0x04000184 & 0x4000) {
-            *(volatile unsigned short *)0x04000184 |= 0xc000;
+        if (REG_IPCFIFOCNT & IPCFIFOCNT_ERROR) {
+            REG_IPCFIFOCNT |= IPCFIFOCNT_ENABLE | IPCFIFOCNT_ERROR;
             status = -3;
         } else {
             int irq = OS_DisableIrq();
 
-            if (*(volatile unsigned short *)0x04000184 & 0x100) {
+            if (REG_IPCFIFOCNT & IPCFIFOCNT_RECV_EMPTY) {
                 OS_RestoreIrq(irq);
                 status = -4;
             } else {
-                word.raw = *(volatile unsigned int *)0x04100000;
+                word.raw = REG_IPCFIFORECV;
                 OS_RestoreIrq(irq);
                 status = 0;
             }
@@ -33,15 +34,15 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
                 handler(word.bits.tag, word.bits.data, word.bits.error);
             } else if (word.bits.error == 0) {
                 word.raw |= 0x20;
-                if (*(volatile unsigned short *)0x04000184 & 0x4000) {
-                    *(volatile unsigned short *)0x04000184 |= 0xc000;
+                if (REG_IPCFIFOCNT & IPCFIFOCNT_ERROR) {
+                    REG_IPCFIFOCNT |= IPCFIFOCNT_ENABLE | IPCFIFOCNT_ERROR;
                 } else {
                     int irq = OS_DisableIrq();
 
-                    if (*(volatile unsigned short *)0x04000184 & 2) {
+                    if (REG_IPCFIFOCNT & IPCFIFOCNT_SEND_FULL) {
                         OS_RestoreIrq(irq);
                     } else {
-                        *(volatile unsigned int *)0x04000188 = word.raw;
+                        REG_IPCFIFOSEND = word.raw;
                         OS_RestoreIrq(irq);
                     }
                 }

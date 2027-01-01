@@ -1,12 +1,6 @@
 #include "game/card_properties.h"
 #include "game/ov010_core.h"
 
-/*
- * CardText_Init  sets main's card page up
- * CardText_SetCard  chooses the card
- * Card_LoadTexture128  loads its picture
- */
-
 /* Starts main's page with the text of a card and unpacks the picture of the card. */
 int Ov010_ShowCard(int card) {
     void *file;

@@ -1,5 +1,3 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
@@ -21,6 +19,7 @@ extern int Card_IsToken(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsNormalMonster(int id);
 
+/* How many Life Points the effect gives (above 0) or takes (below 0), for player 0 and player 1. */
 void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     int side = self->player ^ self->swapPlayer;
     int target = self->targets[0] & 1;

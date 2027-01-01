@@ -8,7 +8,7 @@ int Save_EraseFriends(void) {
 
     if (CARD_IsEnabled()) {
         lock = OS_GetLockID();
-        if (lock != -3) {
+        if (lock != NO_LOCK_ID) {
             u32 status;
 
             Cartridge_LockBackup((u16)lock);

@@ -14,7 +14,7 @@
 #define YOUR_PACK_TAG 10
 
 char *Ov000_FillInNames(char *text) {
-    ScriptWork *work = SysWork_GetStoryEvent();
+    StoryRequest *work = SysWork_GetStoryEvent();
     char *copy = Memory_AllocForGroup(Ov000_GetTextLength2(text) + 0x80, -4, 0);
     char *name;
     int from, to;

@@ -6,8 +6,6 @@
 #include "game/secure_session.h"
 #include <runtime/string.h>
 
-/* Runtime_GetStringLength  the length of a string */
-
 #include "game/cps.h"
 
 extern int parse_time(u8 *table, int kind);

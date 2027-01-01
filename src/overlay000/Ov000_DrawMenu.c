@@ -39,7 +39,8 @@ void Ov000_DrawMenu(char *heading, char *choices) {
         Text_SetOwnColours(&window->headingState, 15, 5);
         Text_DrawOwnWithOutline(&window->headingState, heading, (char *)(tiles + memory),
             Ov000_FindCentredX(heading, 12, 256), 2, 12);
-        Text_WriteMap(&window->headingState, Layer_GetMap(LAYER_BG2), tiles >> 5, 13);
+        Text_WriteMap(&window->headingState, Layer_GetMap(LAYER_BG2), tiles >> 5,
+            MENU_PALETTE);
     }
     if (choices != 0) {
         next = tiles + LINE_BYTES;
@@ -60,12 +61,12 @@ void Ov000_DrawMenu(char *heading, char *choices) {
                 map = Layer_GetMap(LAYER_BG2);
                 map += ((layout->choices[i].y + 7) >> 3) * MAP_COLUMNS
                     + ((layout->choices[i].x + 7) >> 3);
-                Text_WriteMap(&window->choiceState, map, tile, 13);
+                Text_WriteMap(&window->choiceState, map, tile, MENU_PALETTE);
                 i++;
                 address += LINE_BYTES;
                 tile += 32 * 2;
             } while (i < window->size + 2);
         }
     }
-    Ov000_ShowPlanes(0, PLANE_BG2);
+    Ov000_ShowPlanes(SCREEN_MAIN, PLANE_BG2);
 }

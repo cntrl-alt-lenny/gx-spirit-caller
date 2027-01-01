@@ -17,8 +17,8 @@ int Sound_GetStreamShortageLevel(void) {
     OS_LockMutex(&gSoundStreamMutex);
     count = 0;
     min = 0x10000;
-    for (i = 0; i < 8; i++, o++) {
-        if (o->flags & 0x8000) {
+    for (i = 0; i < SOUND_STREAM_PLAYER_COUNT; i++, o++) {
+        if (o->flags & SOUND_STREAM_IN_USE) {
             r = Sound_GetStreamReserveLevel(o);
             if (r < min) {
                 min = r;

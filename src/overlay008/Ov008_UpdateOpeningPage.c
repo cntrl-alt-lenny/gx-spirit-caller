@@ -9,6 +9,10 @@ enum { SOUND_CARD_MOVE = 0x33, SOUND_CARD_OPEN = 0x35, SOUND_FUSION2 = 0x3e, SOU
     ((timer) == 351 || (timer) == 300 || (timer) == 248 || (timer) == 196 || (timer) == 144)
 #define IS_CARD_FRAME(timer) \
     ((timer) == 411 || (timer) == 360 || (timer) == 308 || (timer) == 256 || (timer) == 204)
+/* After the last card: the sound for the rarity, and the pack counts as open. */
+#define RARITY_SOUND_FRAME_RARE 114
+#define RARITY_SOUND_FRAME 174
+#define OPENED_FRAME 45
 
 /* One frame of the page. While no script runs it reads the pen and the keys: up, down, L and R move
  * between the packs, left and right between the cards, A opens a pack, X opens all, Y turns the
@@ -149,7 +153,7 @@ int Ov008_UpdateOpeningPage(void) {
             if (IS_CARD_FRAME_RARE(gOv008_OpeningPage.timer)) {
                 PLAY_SOUND(SOUND_CARD_OPEN);
             }
-            if (gOv008_OpeningPage.timer == 114) {
+            if (gOv008_OpeningPage.timer == RARITY_SOUND_FRAME_RARE) {
                 PLAY_SOUND(SOUND_SHINE2);
             }
             break;
@@ -157,7 +161,7 @@ int Ov008_UpdateOpeningPage(void) {
             if (IS_CARD_FRAME(gOv008_OpeningPage.timer)) {
                 PLAY_SOUND(SOUND_CARD_OPEN);
             }
-            if (gOv008_OpeningPage.timer == 174) {
+            if (gOv008_OpeningPage.timer == RARITY_SOUND_FRAME) {
                 PLAY_SOUND(SOUND_FUSION2);
             }
             break;
@@ -165,7 +169,7 @@ int Ov008_UpdateOpeningPage(void) {
             if (IS_CARD_FRAME(gOv008_OpeningPage.timer)) {
                 PLAY_SOUND(SOUND_CARD_OPEN);
             }
-            if (gOv008_OpeningPage.timer == 174) {
+            if (gOv008_OpeningPage.timer == RARITY_SOUND_FRAME) {
                 PLAY_SOUND(SOUND_LEVEL_UP);
             }
             break;
@@ -187,7 +191,7 @@ int Ov008_UpdateOpeningPage(void) {
                 PLAY_SOUND(SOUND_CARD_MOVE);
             }
             break;
-        case 45:
+        case OPENED_FRAME:
             MARK_OPENED(CHOSEN_COPY);
             PLAY_SOUND(SOUND_CARD_MOVE);
             gOv008_OpeningPage.card = 1;

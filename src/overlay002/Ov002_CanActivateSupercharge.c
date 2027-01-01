@@ -4,7 +4,7 @@
 #include "game/ov002_field_counts.h"
 
 int Ov002_CanActivateSupercharge(Ov002Effect *p) {
-    if (p->event != 0x12) {
+    if (p->event != EVENT_ATTACK) {
         return 0;
     }
     if (p->value == 0) {

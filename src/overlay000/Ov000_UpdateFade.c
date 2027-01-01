@@ -19,10 +19,10 @@ void Ov000_UpdateFade(void) {
     brightness = (amount * full) / 255;
     step = fade->step;
 
-    Ov000_AddBrightPlanes(0, PLANES_AND_BACKDROP);
-    Ov000_AddBrightPlanes(1, PLANES_AND_BACKDROP);
-    Ov000_SetBrightness(0, brightness);
-    Ov000_SetBrightness(1, brightness);
+    Ov000_AddBrightPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP);
+    Ov000_AddBrightPlanes(SCREEN_SUB, PLANES_AND_BACKDROP);
+    Ov000_SetBrightness(SCREEN_MAIN, brightness);
+    Ov000_SetBrightness(SCREEN_SUB, brightness);
 
     left = left - (int)step;
     if (left < 0) {

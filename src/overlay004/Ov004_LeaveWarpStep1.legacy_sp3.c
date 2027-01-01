@@ -19,7 +19,7 @@ void Ov004_LeaveWarpStep1(void) {
         Ov004_CloseTopMessage();
         Ov004_HideLayers(UI_TOP, UI_BG0);
     }
-    Ov004_HideLayers(UI_BOTTOM, 0x15);
+    Ov004_HideLayers(UI_BOTTOM, UI_SCREEN_LAYERS);
     if (gOv004_WarpStep1Result == 0) {
         Ov004_EndWarp();
         Ov004_SetScreenEntry(UI_STEPS_CHANGE, UI_BAR_OPEN);

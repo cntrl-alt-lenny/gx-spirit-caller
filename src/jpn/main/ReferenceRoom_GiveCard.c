@@ -1,4 +1,4 @@
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/card_properties.h"
 #include "../game/scene.h"
 #include "../game/system_calls.h"

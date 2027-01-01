@@ -7,10 +7,9 @@ void Ov002_InitCardInfoGraphics(void *unused0) {
     GraphicsLoadRequest first, second, third, fourth, fifth;
 
     void *task;
-    *(volatile unsigned int *)0x04001010 = 0;
-    *(volatile unsigned short *)0x04001008 = (*(volatile unsigned short *)0x04001008 & ~3) | 3;
-    *(volatile unsigned short *)0x04001008 = (*(volatile unsigned short *)0x04001008 & 0x43) |
-            0x1c80;
+    REG_DB_BG0OFS = 0;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & ~3) | 3;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & 0x43) | 0x1c80;
     task = File_Load(gOv002_TextColourPath, 4, 0);
     GraphicsLoad_Init(&first);
     first.file = task;

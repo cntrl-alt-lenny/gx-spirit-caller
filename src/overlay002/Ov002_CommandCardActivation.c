@@ -22,37 +22,37 @@ void Ov002_CommandCardActivation(void) {
     case 0:
         if (area == GRAVE && index >= 0 && index != DUEL.players[player & 1].graveCount - 1) {
             Ov002_MoveGraveCopyToEnd(player, (u16)copy);
-            Ov002_StartScreenCommand(0x16, player, area, copy);
+            Ov002_StartScreenCommand(SCREEN_REORDER_PILE, player, area, copy);
         }
         if (area == REMOVED && index >= 0 && index != DUEL.players[player & 1].removedCount - 1) {
             Ov002_MoveRemovedCopyToEnd(player, (u16)copy);
-            Ov002_StartScreenCommand(0x16, player, area, copy);
+            Ov002_StartScreenCommand(SCREEN_REORDER_PILE, player, area, copy);
         }
         COMMAND_QUEUE.step++;
         break;
     case 1:
-        if (Ov002_IsScreenCommandBusy(0x16) != 0) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_REORDER_PILE) != 0) {
             return;
         }
-        Ov002_StartScreenCommand(0x43, player, cardId, 0);
+        Ov002_StartScreenCommand(SCREEN_NOTICE_CARD_EFFECT, player, cardId, 0);
         COMMAND_QUEUE.step++;
         break;
     case 2:
-        if (Ov002_IsScreenCommandBusy(0x43) != 0) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_NOTICE_CARD_EFFECT) != 0) {
             return;
         }
         if (index < 0 || (area <= FIELD_SLOT && Ov002_GetRawCardIdAt(player, area, index) == 0)) {
             u16 packed = player & 1;
             packed |= 0x20;
-            Ov002_StartScreenCommand(0x20, packed, cardId, copy);
+            Ov002_StartScreenCommand(SCREEN_ACTIVATION, packed, cardId, copy);
         } else {
-            Ov002_StartScreenCommand(0x20,
+            Ov002_StartScreenCommand(SCREEN_ACTIVATION,
                     (u16)((player & 1) | ((area & 31) << 1) | ((index & 255) << 6)), cardId, copy);
         }
         COMMAND_QUEUE.step++;
         break;
     case 3:
-        if (Ov002_IsScreenCommandBusy(0x20) != 0) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_ACTIVATION) != 0) {
             return;
         }
         if (DUEL.phase == MAIN_PHASE_1) {

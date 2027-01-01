@@ -3,8 +3,6 @@
 #include "game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 
-#define RTC_TAG 5
-
 #include "game/rtc_state.h"
 
 void RTC_Init(void) {
@@ -18,7 +16,7 @@ void RTC_Init(void) {
     gRtcState.out = 0;
     gRtcState.out2 = 0;
     PXI_Init();
-    while (PXI_IsCallbackReady(RTC_TAG, 1) == 0) {
+    while (PXI_IsCallbackReady(PXI_TAG_CLOCK, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(RTC_TAG, RtcCommonCallback);
+    PXI_SetFifoRecvCallback(PXI_TAG_CLOCK, RtcCommonCallback);
 }

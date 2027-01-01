@@ -1,6 +1,9 @@
 #include "game/ov006_core.h"
 
 #define MAX_COPIES 3                            /* a card with this limit has no sign */
+#define RELATED_TO_ICONS RELATED_ROWS           /* the card above: behind those of the rows */
+#define NAME_SIZE 12
+#define NAME_SPACE 5                            /* the width of a space in a name */
 
 /* An entry of the map; the rows of the list are four rows of the map apart. TILE_IN_ROW has another
  * column added, as an index of its own: the original adds in that order. */
@@ -16,7 +19,7 @@
 #define AMOUNT(list) Ov006_GetCardAmount(store, (list), card)
 #define SIGN(glyph, x, y) Ov006_DrawGlyph(&gOv006_Glyphs, GLYPHS_LIMIT, (glyph), (x), (y))
 #define TEXT(string, x, y) \
-    Text_DrawWithOutline(&page->text, (string), tiles + TEXT_TILES(0, 0), (x), (y), 12)
+    Text_DrawWithOutline(&page->text, (string), tiles + TEXT_TILES(0, 0), (x), (y), NAME_SIZE)
 
 /* The texts of the rows: below the pictures only signs and numbers, or next to one picture the name
  * of the card, where the copies are, and its values. LIST_RELATED has the card they belong to above
@@ -114,10 +117,10 @@ int Ov006_DrawListRows(ListPage *page) {
                     isNew = Card_IsNew(card);
                     amount = AMOUNT(page->list);
                     if (page->list == LIST_RELATED) {
-                        y = 89 + i * 32;
+                        y = 89 + i * LIST_ROW_STEP;
                         x = xpos;
                     } else {
-                        y = 57 + i * 32;
+                        y = 57 + i * LIST_ROW_STEP;
                         x = xpos;
                     }
                     if (limit < MAX_COPIES && page->mode != PAGE_CARD_LIST) {
@@ -130,7 +133,7 @@ int Ov006_DrawListRows(ListPage *page) {
                             && page->mode != PAGE_CARD_LIST) {
                         Ov006_DrawGlyph(glyphs, GLYPHS_SMALL, amount, x + 5, y + 6);
                     }
-                    xpos += 23;
+                    xpos += LIST_CARD_STEP;
                     column++;
                 } while (column < columns);
             }
@@ -174,17 +177,19 @@ int Ov006_DrawListRows(ListPage *page) {
             icon = Card_GetIcon(card);
             if (page->list == LIST_RELATED) {
                 x = 14;
-                y = 89 + i * 32;
+                y = 89 + i * LIST_ROW_STEP;
                 nameX = 28;
-                nameY = 76 + i * 32;
+                nameY = 76 + i * LIST_ROW_STEP;
                 row = i + 1;
             } else {
                 x = 14;
-                y = 57 + i * 32;
+                y = 57 + i * LIST_ROW_STEP;
                 nameX = 28;
-                nameY = 44 + i * 32;
+                nameY = 44 + i * LIST_ROW_STEP;
                 row = i;
             }
+            /* The room for the name, in bytes for Japanese and in pixels for the others: less where
+             * there is a button for related cards. */
             if (page->mode == PAGE_DECK_EDIT && page->list != LIST_RELATED) {
                 if (view->hasRelated[i] > 0) {
                     maxChars = 26;
@@ -214,7 +219,7 @@ int Ov006_DrawListRows(ListPage *page) {
                 int width;
 
                 len = Runtime_GetStringLength(name);
-                width = Text_GetWidthWithSpaces(name, 12, 5);
+                width = Text_GetWidthWithSpaces(name, NAME_SIZE, NAME_SPACE);
                 if (width > maxWidth || (len > 0 && width <= 0)) {
                     char *end;
 
@@ -227,13 +232,14 @@ int Ov006_DrawListRows(ListPage *page) {
                         len--;
                         MI_CpuCopyBytes(name, buffer, len);
                         *--end = 0;
-                    } while (Text_GetWidthWithSpaces((char *)(int)buffer, 12, 5) > maxWidth - 12);
+                    } while (Text_GetWidthWithSpaces((char *)(int)buffer, NAME_SIZE, NAME_SPACE)
+                             > maxWidth - 12);
                     name = buffer;
                     name[len] = '.';
                     name[len + 1] = '.';
                     name[len + 2] = 0;
                 }
-                Text_SetSpaceWidth(&page->text, 5);
+                Text_SetSpaceWidth(&page->text, NAME_SPACE);
                 TEXT(name, nameX, nameY);
                 Text_SetSpaceWidth(&page->text, -1);
             }
@@ -305,6 +311,8 @@ int Ov006_DrawListRows(ListPage *page) {
                     if (signedAttack < 0) {
                         TILE(row, MAP_AT(22, 8), DIGIT_TILE(GLYPH_QUESTION_MARK));
                     } else {
+                        /* Four digits, without zeros in front; the same below and for the card
+                         * above the rows. */
                         int j;
                         int divisor = 1000;
                         int digit;
@@ -399,20 +407,20 @@ int Ov006_DrawListRows(ListPage *page) {
             int width;
 
             len = Runtime_GetStringLength(name);
-            width = Text_GetWidthWithSpaces(name, 12, 5);
+            width = Text_GetWidthWithSpaces(name, NAME_SIZE, NAME_SPACE);
             if (width > 192 || (len > 0 && width <= 0)) {
                 len = len >= 34 ? 34 : len;
                 do {
                     len--;
                     MI_CpuCopyBytes(name, relatedBuffer, len);
                     relatedBuffer[len] = 0;
-                } while (Text_GetWidthWithSpaces(relatedBuffer, 12, 5) > 180);
+                } while (Text_GetWidthWithSpaces(relatedBuffer, NAME_SIZE, NAME_SPACE) > 180);
                 relatedBuffer[len] = '.';
                 (relatedBuffer + 1)[len] = '.';
                 (relatedBuffer + 2)[len] = 0;
                 name = relatedBuffer;
             }
-            Text_SetSpaceWidth(&page->text, 5);
+            Text_SetSpaceWidth(&page->text, NAME_SPACE);
             TEXT(name, 28, 44);
             Text_SetSpaceWidth(&page->text, -1);
         }
@@ -474,20 +482,20 @@ int Ov006_DrawListRows(ListPage *page) {
                 }
             }
         }
-        Ov006_LoadAttributeIcon(page, attribute, 3);
-        TILE(0, MAP_AT(10, 7), ATTRIBUTE_TILE(3, 0));
-        TILE(0, MAP_AT(11, 7), ATTRIBUTE_TILE(3, 1));
-        TILE(0, MAP_AT(10, 8), ATTRIBUTE_TILE(3, 2));
-        TILE(0, MAP_AT(11, 8), ATTRIBUTE_TILE(3, 3));
+        Ov006_LoadAttributeIcon(page, attribute, RELATED_TO_ICONS);
+        TILE(0, MAP_AT(10, 7), ATTRIBUTE_TILE(RELATED_TO_ICONS, 0));
+        TILE(0, MAP_AT(11, 7), ATTRIBUTE_TILE(RELATED_TO_ICONS, 1));
+        TILE(0, MAP_AT(10, 8), ATTRIBUTE_TILE(RELATED_TO_ICONS, 2));
+        TILE(0, MAP_AT(11, 8), ATTRIBUTE_TILE(RELATED_TO_ICONS, 3));
         if (Card_IsMonster(card)) {
-            Ov006_LoadTypeIcon(page, type, 3);
+            Ov006_LoadTypeIcon(page, type, RELATED_TO_ICONS);
         } else {
-            Ov006_LoadSpellTrapIcon(page, icon, 3);
+            Ov006_LoadSpellTrapIcon(page, icon, RELATED_TO_ICONS);
         }
-        TILE(0, MAP_AT(12, 7), TYPE_TILE(3, 0));
-        TILE(0, MAP_AT(13, 7), TYPE_TILE(3, 1));
-        TILE(0, MAP_AT(12, 8), TYPE_TILE(3, 2));
-        TILE(0, MAP_AT(13, 8), TYPE_TILE(3, 3));
+        TILE(0, MAP_AT(12, 7), TYPE_TILE(RELATED_TO_ICONS, 0));
+        TILE(0, MAP_AT(13, 7), TYPE_TILE(RELATED_TO_ICONS, 1));
+        TILE(0, MAP_AT(12, 8), TYPE_TILE(RELATED_TO_ICONS, 2));
+        TILE(0, MAP_AT(13, 8), TYPE_TILE(RELATED_TO_ICONS, 3));
         page->drawRelatedTo = 0;
     }
     return 1;

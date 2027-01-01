@@ -13,8 +13,6 @@
 #include "game/sound_state.h"
 #include "game/library_objects.h"
 
-/* Runtime_GetStringLength  the length */
-
 typedef unsigned int u32;
 
 /* The start of the caller's memory holds the stacks of the two threads, then the header. */

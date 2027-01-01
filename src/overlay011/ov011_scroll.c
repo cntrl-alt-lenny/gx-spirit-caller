@@ -43,7 +43,7 @@ void Ov011_LimitScroll(void) {
     width = AREA_WIDTH(area) << 3;
     height = AREA_HEIGHT(area) << 3;
     if (map->view == VIEW_AREA && map->area == AREA_NORTH) {
-        if (!SYSTEM_WORK()->northOpen) {
+        if (!GetSystemWork()->northOpen) {
             minY = NORTH_LIMIT;
         } else {
             minX = minY;                        /* changes nothing, but has to be here to match */
@@ -129,7 +129,7 @@ void Ov011_UpdateScroll(void) {
                 timer = 0;
             }
             scale = ((255 - timer) << 14) / 255;
-            scale = 0x1000 - SINE(scale);
+            scale = FX(1) - SINE(scale);
             map->scroll.x = map->playerX
                 + (int)(((long long)map->scrollDistanceX * scale + 0x800) >> 12) - HALF_WIDTH;
             map->scroll.y = map->playerY
@@ -141,7 +141,7 @@ void Ov011_UpdateScroll(void) {
                 timer = 0;
             }
             scale = ((255 - timer) << 14) / 255;
-            scale = 0x1000 - SINE(scale);
+            scale = FX(1) - SINE(scale);
             map->scroll.x = map->target.x
                 + (int)(((long long)map->scrollDistanceX * scale + 0x800) >> 12) - HALF_WIDTH;
             map->scroll.y = map->target.y

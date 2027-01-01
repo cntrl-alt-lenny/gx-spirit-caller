@@ -2,6 +2,7 @@
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 
 /* Forgets the player asked for a match and looks for another one; a joining player fails instead.
  * `arg` is the profile id of the last one, for DwcMatch_RequestNextFriendMatch. Returns 0 after an
@@ -25,7 +26,7 @@ int DwcMatch_RetrySearch(void *arg) {
             return 0;
         }
     } else if (DWC_MATCH->matchType == DWC_MATCH_JOIN) {
-        DwcMatch_Fail(6, -80410);
+        DwcMatch_Fail(DWC_ERROR_NETWORK, -80410);
         return 0;
     }
     return 1;

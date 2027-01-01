@@ -5,22 +5,26 @@
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-int WM_SetGameInfo(WmCallback callback, void *data, unsigned int size, int d, unsigned short e,
-    unsigned char f) {
-    int r = WMi_CheckStateEx(2, 7, 9);
+#define MAX_GAME_INFO_SIZE 0x70
 
-    if (r != 0) {
-        return r;
+/* Changes what the parent's beacon says about the game, while the parent runs. */
+int WM_SetGameInfo(WmCallback callback, void *info, unsigned int size, int gameGroup,
+    unsigned short groupId, unsigned char flags) {
+    int result = WMi_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_PARENT_MP);
+
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     }
-    if (data == 0) {
-        return 6;
+    if (info == 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    if (size > 0x70) {
-        return 6;
+    if (size > MAX_GAME_INFO_SIZE) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    MIi_CpuCopy16(data, gWmGameInfoBuffer, size);
+    MIi_CpuCopy16(info, gWmGameInfoBuffer, size);
     DC_StoreRange(gWmGameInfoBuffer, size);
-    WMi_SetCallbackTable(0x18, (int)callback);
-    r = WMi_SendCommand(0x18, 5, (int)gWmGameInfoBuffer, size, d, e, f);
-    return r == 0 ? 2 : r;
+    WMi_SetCallbackTable(WM_COMMAND_SET_GAME_INFO, (int)callback);
+    result = WMi_SendCommand(WM_COMMAND_SET_GAME_INFO, 5, (int)gWmGameInfoBuffer, size, gameGroup,
+        groupId, flags);
+    return result == WM_ERRCODE_SUCCESS ? WM_ERRCODE_OPERATING : result;
 }

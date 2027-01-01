@@ -1,5 +1,5 @@
-/* The position of a stream in milliseconds (guess): the word at 0x20 of f_78 times 1000, divided by the
- * halfword at 0x1c of f_74. 0 without a stream; 1 if bit 0x4000 of f_b0 is clear or the result is 0. */
+/* The position of a stream in milliseconds. 0 without a stream; 1 if the stream is not
+ * SOUND_STREAM_PREPARED yet or still at its start. */
 
 #include "game/sound_stream.h"
 
@@ -12,7 +12,7 @@ int Sound_GetStreamPosition(SoundStreamPlayer *ctx) {
     if (ctx == 0) {
         return 0;
     }
-    if ((ctx->flags & 0x4000) == 0) {
+    if ((ctx->flags & SOUND_STREAM_PREPARED) == 0) {
         return 1;
     }
     r = _u32_div_f(ctx->cursors[1].pos * 1000, ctx->header->sampleRate);

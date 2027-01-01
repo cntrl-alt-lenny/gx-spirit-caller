@@ -1,7 +1,6 @@
-/* NNSi_SndArcLoadSeq: resolve a node via NNS_SndArcGetSeqInfo, load its bank with
- * NNSi_SndArcLoadBank, then dispatch to Snd_GetOrLoadSequence (odd a1) or NNS_SndArcGetFileAddress
- * (even a1), writing the result through an optional out-param.
- */
+/* Loads the bank of a sequence from the sound archive and, with bit 0 of `flags`, the sequence too;
+ * without it, `out` gets the address of a sequence that is already loaded. Returns 0, or the number
+ * of the step that failed (2 no such sequence, 6 loading it failed). */
 
 #include "game/sound_files.h"
 #include <nnsys/snd_arc.h>

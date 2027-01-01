@@ -1,12 +1,6 @@
 #include "game/ov002_field_counts.h"
 
-/* Ov002_CountFaceUpCardsOf: thunk — tail-call Ov002_CountFaceUpCardsOfExcept with r2=~0x0.
- *
- *     ldr ip, =
- *     mvn r2, #0x0
- *     bx  ip
- */
-
+/* No slot is left out (-1). */
 int Ov002_CountFaceUpCardsOf(int player, int id) {
     return Ov002_CountFaceUpCardsOfExcept(player, id, -1);
 }

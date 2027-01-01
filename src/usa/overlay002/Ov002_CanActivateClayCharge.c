@@ -1,6 +1,6 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_slot_stats.h"
 
 /* An attack must target the player's own Elemental Hero Clayman. */

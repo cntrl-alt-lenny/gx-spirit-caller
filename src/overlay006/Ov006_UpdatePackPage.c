@@ -1,12 +1,10 @@
 #include "game/ov006_core.h"
 
 enum { STEP_START, STEP_LIST, STEP_CLOSE, STEP_DONE };
-/* Bits of shared value 0. */
-enum { SIGNAL_CLOSE = 1, SIGNAL_ALL_CARDS = 0x40 };
 
 /* Returns 1 when the page is finished; its result is in PackPage.result. */
 int Ov006_UpdatePackPage(PackPage *page) {
-    int signals = Script_GetSharedValue(0);
+    int signals = Script_GetSharedValue(SHARED_FLAGS);
 
     switch (page->step) {
     case STEP_START:
@@ -59,7 +57,7 @@ int Ov006_UpdatePackPage(PackPage *page) {
     } else {
         signals &= ~SIGNAL_ALL_CARDS;
     }
-    Script_SetSharedValue(0, signals);
+    Script_SetSharedValue(SHARED_FLAGS, signals);
     page->stepFrame++;
     return 0;
 }

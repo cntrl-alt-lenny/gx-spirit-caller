@@ -8,8 +8,6 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_stats.h"
 
-enum { EVENT_RETURNED_FROM_GRAVE = 0x1a };
-
 extern int Card_IsFusion(int id);
 extern int Card_IsRoid(int id);
 

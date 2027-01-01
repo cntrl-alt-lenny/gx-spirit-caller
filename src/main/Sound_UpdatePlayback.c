@@ -33,6 +33,7 @@ void Sound_UpdatePlayback(void) {
     SoundEntry *entry = gSoundEntries;
 
     if (gSound.flags & SOUND_STATE_RUNNING) {
+        /* i: the frames since the last update, kept to 1..4 */
         i = gSound.pendingFrames;
         if (i == 0) {
             i = 1;
@@ -42,14 +43,14 @@ void Sound_UpdatePlayback(void) {
         }
         gSound.pendingFrames = i;
         changed = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < SOUND_CATEGORY_COUNT; i++) {
             if (Sound_StepLinearRamp(&gSoundCategoryVolumes[i].ramp)) {
                 changed = 1;
             }
         }
-        if (Snd_CountUnsentCommands() < 0xdc) {
+        if (Snd_CountUnsentCommands() < 220) {
             Sound_UpdateStreams();
-            if (Snd_CountUnsentCommands() < 0xc0) {
+            if (Snd_CountUnsentCommands() < 192) {
                 for (n = 0; n < SOUND_ENTRIES; n++, entry++) {
                     int kind;
                     SoundDef *definition;
@@ -66,9 +67,9 @@ void Sound_UpdatePlayback(void) {
                         entry->holdFrames -= gSound.pendingFrames;
                     }
                     kind = SOUND_ID_KIND(entry->id);
-                    if (entry->load && entry->load->state != 1) {
-                        if (entry->load->state == 4) {
-                            entry->load->state = 3;
+                    if (entry->load && entry->load->state != SOUND_REQUEST_READY) {
+                        if (entry->load->state == SOUND_REQUEST_FAILED) {
+                            entry->load->state = SOUND_REQUEST_BANK;
                             if (entry->id & SOUND_ID_EFFECT) {
                                 if (!Sound_StopEffectsAtOrBelowPriority(entry->id, entry)) {
                                     Sound_StopAndRestore(entry, 0);
@@ -87,7 +88,7 @@ void Sound_UpdatePlayback(void) {
                             continue;
                         }
                         entry->flags &= ~SOUND_STARTING;
-                        if (entry->flags & 0x800) {
+                        if (entry->flags & SOUND_UNK_800) {
                             continue;
                         }
                         definition = &gSound.defs[(u16)entry->id];
@@ -136,7 +137,7 @@ setSequenceParams:
                             }
 applyVolumeAndPan:
                             Sound_SetVolume((int)entry, entry->volume, entry->fadeFrames);
-                            if (entry->pan != 0x40) {
+                            if (entry->pan != SOUND_PAN_CENTRE) {
                                 Sound_SetPan((int)entry, entry->pan, 0);
                             }
                             if ((entry->flags & SOUND_HAS_LINK) && entry->link) {
@@ -162,7 +163,7 @@ applyVolumeAndPan:
                         }
                         continue;
                     }
-                    if (entry->flags & (SOUND_WAITING | 0x800)) {
+                    if (entry->flags & (SOUND_WAITING | SOUND_UNK_800)) {
                         continue;
                     }
                     if (kind == SOUND_KIND_WAVE && Sound_StepLinearRamp(&entry->waveVolume)) {

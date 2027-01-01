@@ -1,6 +1,7 @@
 #include "game/os_state.h"
 #include <nitro/os_lock.h>
 #include "game/cartridge_slot.h"
+#include "game/hw_registers.h"
 #include "game/system_start.h"
 #include <nitro/mi.h>
 
@@ -20,8 +21,8 @@ void Os_InitLocks(void) {
     *(unsigned int *)0x027fffb0 = 0xffffffff;
     *(unsigned int *)0x027fffb4 = 0xffff0000;
     Fill32(0, (void *)0x027fffc0, 0x28);
-    *(volatile unsigned short *)0x04000204 |= 0x800;
-    *(volatile unsigned short *)0x04000204 |= 0x80;
+    REG_EXMEMCNT |= EXMEMCNT_CARD_ARM7;
+    REG_EXMEMCNT |= EXMEMCNT_CARTRIDGE_ARM7;
     Os_UnlockWord(0x7e, (struct OSLockWord *)0x027ffff0, 0);
     Os_LockWord(0x7f, 0x027ffff0, 0);
 }

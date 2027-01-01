@@ -1,12 +1,15 @@
 #include "game/glyph_tiles.h"
 #include "game/text.h"
 
+/* A code below 0x80, or any code in half-width mode, comes from the half-width font of the size
+ * (8 to 14; other sizes draw nothing); the others are full-width glyphs. */
 void Text_DrawOutlineGlyph(TextState *text, int code, char *tiles, int x, int y, int size) {
     int glyphBytes;
     int rowBytes;
     char *base = 0;
 
     if (gTextSettings.halfWidth != 0 || code < 0x80) {
+        /* A half-width glyph of size n is n rows of n / 2 bytes. */
         switch (size) {
         case 8:
             glyphBytes = 32;

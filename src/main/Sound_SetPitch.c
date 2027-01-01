@@ -18,7 +18,7 @@ int Sound_SetPitch(int id, int target, unsigned short frames, int relative) {
         Sound_StartLinearRamp(&entry->pitchRamp, target, frames);
     } else {
         entry->pitch = target;
-        if (!(entry->state & (SOUND_WAITING | SOUND_STARTING))) {
+        if (!(entry->flags & (SOUND_WAITING | SOUND_STARTING))) {
             NNS_SndPlayerSetTrackPitch(&entry->sequence, 0xffff, target);
         }
     }

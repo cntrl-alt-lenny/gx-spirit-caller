@@ -10,8 +10,8 @@ int Ov000_OpenWindow(void) {
         window->load();
     } else {
         Ov000_RunWindowFree();
-        MIi_CpuClearFast(0, Layer_GetTiles(LAYER_DB_BG3), 0x20);
-        MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG3), 0x800);
+        MIi_CpuClearFast(0, Layer_GetTiles(LAYER_DB_BG3), TILE_SIZE);
+        MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG3), MAP_SIZE);
     }
     window->loaded = 1;
     return 1;

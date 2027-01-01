@@ -3,18 +3,11 @@
 #include "game/ov020_core.h"
 #include <nitro/std.h>
 #include <runtime/string_size.h>
-
-/*
- * Card_GetName  the name of a card
- * GameText_GetCardType  the name of a monster type, from 1
- * GameText_GetCardAttribute  the name of an attribute, from 1
- */
-
 #include "game/scene2d.h"
 
 /* Expand @cNNNN, @aNN and @tNN into card, attribute and monster type names.
- * @a00 and @t00 select the first entries. With no destination, count bytes
- * excluding the terminator. */
+ * @a00 and @t00 select the first entries, which main counts from 1. With no destination, count
+ * bytes excluding the terminator. */
 int Ov020_ExpandNameCodes(char *dest, signed char *src) {
     signed char *in;
     char *out;

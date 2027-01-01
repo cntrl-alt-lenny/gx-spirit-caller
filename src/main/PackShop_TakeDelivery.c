@@ -2,8 +2,6 @@
 #include "game/shop_stock.h"
 #include "game/save_io.h"
 
-#define PACK_AT(base) ((SavedPack *)((base) + (u32)&((Save *)0)->packs))
-
 void PackShop_TakeDelivery(void) {
     int i;
     int bonus = 0;
@@ -24,11 +22,11 @@ void PackShop_TakeDelivery(void) {
     }
     /* Starting at packs changes the address calculation. Keep the save base here. */
     base = (unsigned char *)&gSave;
-    for (i = 0; i < 26; i++, base += sizeof(SavedPack)) {
+    for (i = 0; i < PACK_COUNT; i++, base += sizeof(SavedPack)) {
         PACK_AT(base)->stock = PACK_AT(base)->stock + (bonus + PACK_AT(base)->delivery);
         PACK_AT(base)->delivery = 0;
-        if (PACK_AT(base)->stock > 50) {
-            PACK_AT(base)->stock = 50;
+        if (PACK_AT(base)->stock > PACK_FULL_STOCK) {
+            PACK_AT(base)->stock = PACK_FULL_STOCK;
         }
         Pack_DrawRarities(i + 1);
     }

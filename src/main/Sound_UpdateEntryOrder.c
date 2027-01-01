@@ -33,7 +33,7 @@ void Sound_UpdateEntryOrder(SoundEntry *p, int clear) {
         old = 0xff;
     }
     do {
-        if (entry->number >= 0 && !(entry->state & SOUND_WAITING)) {
+        if (entry->number >= 0 && !(entry->flags & SOUND_WAITING)) {
             count++;
             if (entry->rangeOrder >= old) {
                 --entry->rangeOrder;

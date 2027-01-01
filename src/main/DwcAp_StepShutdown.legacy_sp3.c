@@ -1,7 +1,5 @@
-/* DwcAp_StepShutdown: snapshot DwcAp_GetState's byte state; 0 or 0x12 just
- * resets it (DwcAp_FreeWorkBlocks) and returns 1; otherwise runs the state
- * machine step (DwcAp_AdvanceShutdown, my own DwcAp_AdvanceShutdown.c) and reports the
- * (possibly updated) byte via DwcAp_SetState, returning 0. */
+/* One step of closing the connection. Returns 1 when it is closed (state 0 or 0x12) and the memory
+ * is free, else 0. */
 #include "game/dwc_ap.h"
 
 extern void DwcAp_SetState(unsigned char level);

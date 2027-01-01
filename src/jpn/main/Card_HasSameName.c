@@ -1,7 +1,5 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
-#include "../game/card_properties.h"
 #include "game/card_ids.h"
+#include "../game/card_properties.h"
 
 /* Deck limits count each group together, even when the card IDs differ. */
 int Card_HasSameName(int first, int second) {

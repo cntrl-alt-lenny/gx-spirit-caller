@@ -31,7 +31,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int
     case STAUNCH_DEFENDER: {
         unsigned int status = SLOT(player, slot).faceUp;
         unsigned int flags = SLOT(player, slot).flags;
-        if (status & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1)) {
+        if (EFFECT_ACTIVE(status, flags)) {
             switch (Ov002_GetSlotCardId(player, slot)) {
             case THE_LEGENDARY_FISHERMAN:
                 if (Ov002_IsCurrentFieldSpell(UMI) != 0) {

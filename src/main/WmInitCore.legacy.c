@@ -9,10 +9,12 @@
 
 #include "game/wireless_library.h"
 
-#define WM_FIFO_CHANNEL 10
-
 extern void MI_DmaFill32(unsigned int dmaNo, void *src, unsigned int value, unsigned int size);
 
+/* Starts the wireless library in the caller's `memory` (a multiple of 32, cleared here). The work
+ * area comes first, then the areas that it points to: shared work, status, 0x100 unknown bytes and
+ * the event buffer. Also fills the queue of free command buffers and opens the channel to the other
+ * processor. Returns WM_ERRCODE_... */
 int WmInitCore(u8 *memory, unsigned int dma, unsigned int size) {
     unsigned int irq;
     int i;
@@ -37,7 +39,7 @@ int WmInitCore(u8 *memory, unsigned int dma, unsigned int size) {
         return WM_ERRCODE_INVALID_PARAM;
     }
     PXI_Init();
-    if (PXI_IsCallbackReady(WM_FIFO_CHANNEL, 1) == 0) {
+    if (PXI_IsCallbackReady(PXI_TAG_WIRELESS, 1) == 0) {
         OS_RestoreIrq(irq);
         return WM_ERRCODE_WM_DISABLE;
     }
@@ -63,7 +65,7 @@ int WmInitCore(u8 *memory, unsigned int dma, unsigned int size) {
         OS_SendMessage(&gWmCommandBufferQueue, command, 1);
         command++;
     }
-    PXI_SetFifoRecvCallback(WM_FIFO_CHANNEL, (void (*)(int, unsigned int, int))WmReceiveFifo);
+    PXI_SetFifoRecvCallback(PXI_TAG_WIRELESS, (void (*)(int, unsigned int, int))WmReceiveFifo);
     gWmInitialized = 1;
     OS_RestoreIrq(irq);
     return WM_ERRCODE_SUCCESS;

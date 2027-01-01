@@ -1,13 +1,14 @@
 #include "game/wireless_library.h"
 #include <nitro/wm.h>
 
+/* Passes four times on to the other processor; which is which does not show here. */
 int WM_SetLifeTime(int callback, int b, int c, int d, unsigned short e) {
-    int r = WMi_CheckIdle();
+    int result = WMi_CheckIdle();
 
-    if (r != 0) {
-        return r;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     }
-    WMi_SetCallbackTable(0x1d, callback);
-    r = WMi_SendCommand(0x1d, 4, b, c, d, e);
-    return r == 0 ? 2 : r;
+    WMi_SetCallbackTable(WM_COMMAND_SET_LIFE_TIME, callback);
+    result = WMi_SendCommand(WM_COMMAND_SET_LIFE_TIME, 4, b, c, d, e);
+    return result == WM_ERRCODE_SUCCESS ? WM_ERRCODE_OPERATING : result;
 }

@@ -7,8 +7,6 @@
 #include "game/format_text.h"
 #include "game/base_ten.h"
 
-/* Runtime_GetStringLength  the length of a text */
-
 #define CHAR_CLASS_UPPER 0x200
 
 unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFormat format) {

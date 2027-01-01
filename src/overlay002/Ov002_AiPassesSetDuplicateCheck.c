@@ -1,5 +1,5 @@
 #include "game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_ai_targets.h"
 
 extern unsigned int Card_GetType(int id);

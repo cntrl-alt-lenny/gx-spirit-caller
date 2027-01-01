@@ -2,7 +2,9 @@
 
 #include "game/card_data.h"
 
-/* The main and side decks share a copy limit. Return at least 1% if any card remains. */
+/* Empties the slots of cards the player does not own, and of copies beyond the owned number
+ * (main and side deck count together). Returns the percentage of cards left, at least 1 if any
+ * is. */
 int Deck_RemoveMissingCards(DeckCards *deck) {
     u32 sideCount = deck->sideCount;
     u32 mainAndFusion = deck->count + deck->fusionCount;
@@ -14,7 +16,7 @@ int Deck_RemoveMissingCards(DeckCards *deck) {
     int fusionCard;
     u32 l;
 
-    Save_IsGameCleared();
+    Save_IsGameCleared();       /* result unused */
     for (i = 0; i < deck->count; i++) {
         card = deck->cards[i];
         if (card != 0) {

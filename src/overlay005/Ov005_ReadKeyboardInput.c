@@ -4,8 +4,8 @@ static inline void leaveKanjiPage(Keyboard *keyboard) {
     Ov005_DrawKeys(keyboard, PAGE_KANA);
     keyboard->page = PAGE_KANA;
     keyboard->scroll = 0;
-    keyboard->column = keyboard->kanaKey / 5;
-    keyboard->row = keyboard->kanaKey % 5;
+    keyboard->column = keyboard->kanaKey / KANA_ROWS;
+    keyboard->row = keyboard->kanaKey % KANA_ROWS;
     keyboard->kanaKey = 0;
     Ov005_SetUpKeyScrollBar(keyboard);
     PLAY_SOUND(SOUND_TAB);
@@ -231,7 +231,8 @@ int Ov005_ReadKeyboardInput(Keyboard *keyboard) {
         if (Ov005_CloseDialog(&gOv005_Dialog)) {
             if (keyboard->kind == KEYBOARD_CONFIRMED_NAME
                 && (gOv005_Dialog.flags & DIALOG_BUTTONS) == DIALOG_YES_NO) {
-                if (1 - gOv005_Dialog.choice) {
+                /* Not CHOICE_NO; a comparison does not match. */
+                if (CHOICE_NO - gOv005_Dialog.choice) {
                     return 1;
                 }
             }

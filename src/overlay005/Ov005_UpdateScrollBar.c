@@ -1,19 +1,14 @@
 #include "game/scene2d.h"
 #include "game/ov005_core.h"
 
-/*
- * Touch_GetPoint  the touched point
- * Touch_IsPressed  touched since the last frame
- * Touch_IsReleased  let go since the last frame
- * Touch_IsHeld  touched now
- */
-
 /* An arrow or a page acts at once, again after 20 frames, and then after every third one. */
-#define REPEATS(bar) ((bar)->timer == 0 || (bar)->timer == 20)
+#define SCROLL_REPEAT_DELAY 20
+#define SCROLL_REPEAT_INTERVAL 3
+#define REPEATS(bar) ((bar)->timer == 0 || (bar)->timer == SCROLL_REPEAT_DELAY)
 static inline void countFrame(ScrollBar *bar) {
     bar->timer++;
-    if (bar->timer > 20) {
-        bar->timer -= 3;
+    if (bar->timer > SCROLL_REPEAT_DELAY) {
+        bar->timer -= SCROLL_REPEAT_INTERVAL;
     }
 }
 

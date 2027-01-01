@@ -157,7 +157,7 @@ void Ov004_SlideSetupDialogIn(UiTask *task, void *arg) {
         return;
     }
     Ov004_PlaceSetupDialog(gOv004_SetupDialogPositions[gOv004_SetupDialog->layout].y);
-    if (gOv004_SetupDialog->layout == 5) {
+    if (gOv004_SetupDialog->layout == DIALOG_TIMED) {
         gOv004_SetupDialog->task = Ov004_AddTask(UI_TASKS_FRAME, Ov004_UpdateTimedSetupDialog, 0,
                                                  UI_TASK_PRIORITY);
     } else {
@@ -194,13 +194,13 @@ void Ov004_UpdateSetupDialog(UiTask *task, void *arg) {
             return;
         }
     }
-    gOv004_SetupDialog->selected = -1;
+    gOv004_SetupDialog->selected = DIALOG_WAITING;
 }
 
 void Ov004_UpdateTimedSetupDialog(UiTask *task, void *arg) {
-    gOv004_SetupDialog->selected = -1;
+    gOv004_SetupDialog->selected = DIALOG_WAITING;
     gOv004_SetupDialog->timer++;
-    if (gOv004_SetupDialog->timer < 0x78) {
+    if (gOv004_SetupDialog->timer < DIALOG_TIMED_FRAMES) {
         return;
     }
     Ov004_RemoveTask(UI_TASKS_FRAME, task);
@@ -245,22 +245,23 @@ void Ov004_PlaceSetupDialog(int y) {
     Ov004_SetWindowRect(UI_BOTTOM, 0, &rect);
 }
 
-void Ov004_HideEntriesOffScreen(void *obj, int top) {
+/* Hides the parts below the screen. Where their y has wrapped round it is less than `top`. */
+void Ov004_HideEntriesOffScreen(UiSprite *sprite, int top) {
     int x;
     int y;
     int count;
     int i;
     int attr;
 
-    count = Ov004_GetSpriteEntryCount(obj);
+    count = Ov004_GetSpriteEntryCount(sprite);
     for (i = 0; i < count; i++) {
-        Ov004_GetSpritePosition(obj, i, &x, &y);
-        if (y >= top && y < 0xc0) {
+        Ov004_GetSpritePosition(sprite, i, &x, &y);
+        if (y >= top && y < UI_SCREEN_HEIGHT) {
             attr = 0;
         } else {
-            attr = 0x200;
+            attr = UI_OAM_HIDDEN;
         }
-        Ov004_SetSpriteEffect(obj, i, attr, 0);
+        Ov004_SetSpriteEffect(sprite, i, attr, 0);
     }
 }
 

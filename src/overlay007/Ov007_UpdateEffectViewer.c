@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/ov007_core.h"
 
 int Ov007_UpdateEffectViewer(void) {
@@ -10,7 +11,7 @@ int Ov007_UpdateEffectViewer(void) {
     Ov007_DrawView(&gOv007_View);
     ScriptPlayer_Draw();
     Object3d_Draw();
-    /* SWAP_BUFFERS: the 3D picture is complete. */
-    *(int *)0x04000540 = (gDepthBufferW << 1) | gManualSort;
+    /* The 3D picture is complete. */
+    REG_SWAP_BUFFERS = (gDepthBufferW << 1) | gManualSort;
     return (isMenuDone != 0 && isViewDone != 0) ? 1 : 0;
 }

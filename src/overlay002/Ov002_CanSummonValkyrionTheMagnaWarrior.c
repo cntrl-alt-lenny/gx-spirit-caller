@@ -1,6 +1,6 @@
 #include "game/ov002_duel_tables.h"
 #include "game/ov002_summon.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_card_search.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_slot_stats.h"

@@ -1,7 +1,9 @@
-
-#include "game/ov004_profile.h"
 /* The functions of the Wi-Fi settings program that are called from a file other than their own.
  * Those that the ov004_setup headers describe are declared there. */
+#ifndef OV004_WIFI_FUNCTIONS_H
+#define OV004_WIFI_FUNCTIONS_H
+
+#include "game/ov004_profile.h"
 
 /* ---- Wait icon ---- */
 
@@ -54,10 +56,10 @@ extern void Ov004_InitTitle(void);
 
 extern void Ov004_UpdateSignalIcon(UiTask *task, void *arg);
 extern void Ov004_HideSignalIcon(void);
+extern void Ov004_ShowSignalIcon(int type);
 
 /* ---- Keyboard ---- */
 
-extern void Ov004_ShowSignalIcon(int type);
 extern void Ov004_FreeKeyboard(UiTask *task, void *arg);
 extern void Ov004_SlideOutKeyRow1(UiTask *task, void *arg);
 extern void Ov004_SlideOutKeyRow2(UiTask *task, void *arg);
@@ -771,7 +773,7 @@ extern void Ov004_BrightenBehindSetupDialog(UiTask *task, void *arg);
 extern void Ov004_SlideSetupDialogOut(UiTask *task, void *arg);
 extern void Ov004_WaitBeforeSetupDialogSlidesOut(UiTask *obj, void *arg);
 extern void Ov004_LightSetupDialogButton(int i);
-extern void Ov004_HideEntriesOffScreen(void *obj, int top);
+extern void Ov004_HideEntriesOffScreen(UiSprite *sprite, int top);
 extern void Ov004_PlaceSetupDialog(int y);
 extern void Ov004_UpdateTimedSetupDialog(UiTask *task, void *arg);
 extern void Ov004_UpdateSetupDialog(UiTask *task, void *arg);
@@ -1005,3 +1007,5 @@ extern UiTask *Ov004_InsertTask(int list, UiTaskFunc func, void *arg, u8 priorit
 extern void Ov004_RunTasks(int list);
 extern void Ov004_FreeTasks(void);
 extern void Ov004_InitTasks(void);
+
+#endif /* OV004_WIFI_FUNCTIONS_H */

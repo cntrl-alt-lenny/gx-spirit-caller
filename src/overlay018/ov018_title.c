@@ -13,15 +13,6 @@
 #include "game/ov018_core.h"
 #include "game/sprite_paths.h"
 
-/*
- * Touch_GetStartPoint  where the touch began
- * Save_Exists  is there a saved game?
- * Save_DeleteAll  starts a new one and forgets the old
- * Save_Read  loads it
- * Sound_SetCaptureEffect  a setting of the sound; not known
- * Sound_GetCurrentMusic  the music that is playing, or -1
- */
-
 /* The menu and whirl for each language. The last two words align the end of .data. */
 struct {
     SpritePaths files[LANGUAGES][SPRITE_SETS];
@@ -489,12 +480,12 @@ void Ov018_ReadMenuTouch(void) {
     for (i = 0, word = words; i < 2; i++, word++) {
         if (x >= word->left && x <= word->right && y >= word->top && y <= word->bottom) {
             if (title->choice == i) {
-                Sound_PlayEffect(SOUND_NEW_GAME, -1, 0, 1);
+                PLAY_SOUND(SOUND_NEW_GAME);
                 title->phaseDone = 1;
                 title->blinkTimer = 0;
                 return;
             } else {
-                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                PLAY_SOUND(SOUND_CURSOR);
                 title->choice = i;
                 title->blinkTimer = 0;
                 return;
@@ -510,7 +501,7 @@ void Ov018_ReadMenuKeys(void) {
 
     pressed = gKeys.pressed;
     if (pressed & KEY_A) {
-        Sound_PlayEffect(SOUND_NEW_GAME, -1, 0, 1);
+        PLAY_SOUND(SOUND_NEW_GAME);
         title->phaseDone = 1;
         title->blinkTimer = 0;
         return;
@@ -520,7 +511,7 @@ void Ov018_ReadMenuKeys(void) {
     }
     repeated = gKeys.repeated;
     if ((repeated & KEY_UP) && title->choice > CHOICE_CONTINUE) {
-        Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+        PLAY_SOUND(SOUND_CURSOR);
         title->choice = title->choice - 1;
         title->blinkTimer = 0;
         return;
@@ -531,7 +522,7 @@ void Ov018_ReadMenuKeys(void) {
     if (title->choice >= CHOICE_NEW_GAME) {
         return;
     }
-    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+    PLAY_SOUND(SOUND_CURSOR);
     title->choice = title->choice + 1;
     title->blinkTimer = 0;
 }
@@ -543,7 +534,7 @@ void Ov018_ReadWarningKeys(void) {
 
     pressed = gKeys.pressed;
     if (pressed & KEY_START) {
-        Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
+        PLAY_SOUND(SOUND_DECIDE);
         title->phaseDone = 1;
         title->blinkTimer = 0;
         return;
@@ -551,7 +542,7 @@ void Ov018_ReadWarningKeys(void) {
     if (!(pressed & KEY_B)) {
         return;
     }
-    Sound_PlayEffect(SOUND_RETURN, -1, 0, 1);
+    PLAY_SOUND(SOUND_RETURN);
     title->skip = 1;
     title->blinkTimer = 0;
 }
@@ -601,7 +592,7 @@ int Ov018_InitTitle(void) {
         | (BG_WIDTH_512 | BG_SLOT_PLUS_2 | BG_256_COLOURS | BG_MAP(28) | BG_TILES(4));
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | (BG_SLOT_PLUS_2 | BG_MAP(30) | BG_TILES(4));
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_256_COLOURS | BG_MAP(31) | BG_TILES(0));
-    SpriteList_Create(2);
+    SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
     G2d_ReserveSpriteSlots(&gOv018_Title.screens[1].manager, 0, 128, 1);
@@ -627,8 +618,8 @@ static inline void startTimer(int frames) {
 /* Second step: loads the sky and the island and makes both screens black. */
 int Ov018_LoadTitleBackgrounds(void) {
     startTimer(FRAMES(30));
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     Ov018_LoadBackground(BG_SKY, LAYER_BG3, 1, 1);
     Ov018_LoadBackground(BG_ISLAND, LAYER_DB_BG3, 1, 1);
     return 1;
@@ -649,8 +640,8 @@ int Ov018_FadeInTitle(void) {
             Sound_SetCaptureEffect(0);
             Sound_PlayMusic(MUSIC_OPENING, 1, 0, -1);
         }
-        ((DisplayControl *)0x04000000)->planes = PLANE_BG3;
-        ((DisplayControl *)0x04001000)->planes = PLANE_BG3;
+        ((DisplayControl *)REG_ADDR_DISPCNT)->planes = PLANE_BG3;
+        ((DisplayControl *)REG_ADDR_DB_DISPCNT)->planes = PLANE_BG3;
         setPriority(&REG_BG0CNT, 0);
         setPriority(&REG_BG1CNT, 1);
         setPriority(&REG_BG2CNT, 2);
@@ -660,7 +651,7 @@ int Ov018_FadeInTitle(void) {
         setPriority(&REG_DB_BG2CNT, 2);
         setPriority(&REG_DB_BG3CNT, 3);
         GX_DispOn();
-        *(u32 *)0x04001000 |= DISPLAY_ON;
+        REG_DB_DISPCNT |= DISPLAY_ON;
     }
 
     timer = title->phaseTimer - ONE_FRAME;
@@ -669,13 +660,13 @@ int Ov018_FadeInTitle(void) {
         title->phaseTimer = 0;
     }
     brightness = -(title->phaseTimer << 4) / title->phaseLength;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (title->phaseTimer != 0) {
         return 0;
     }
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     startTimer(FRAMES(60));
     title->phase = PHASE_START;
     return 1;
@@ -755,7 +746,7 @@ int Ov018_RunTitle(void) {
 
     case PHASE_WHIRL:
         if (title->phaseTimer == title->phaseLength) {
-            Sound_PlayEffect(SOUND_TITLE1, -1, 0, 1);
+            PLAY_SOUND(SOUND_TITLE1);
             showPlanes(&REG_DB_DISPCNT, PLANE_OBJ);
         }
         counts[1] += Ov018_AddWhirlSprites(&title->screens[1].manager, &sprites[1], 0);
@@ -783,7 +774,7 @@ int Ov018_RunTitle(void) {
 
     case PHASE_FLASH:
         if (title->phaseTimer == title->phaseLength) {
-            Sound_PlayEffect(SOUND_TITLE2, -1, 0, 1);
+            PLAY_SOUND(SOUND_TITLE2);
         }
         title->phaseTimer -= ONE_FRAME;
         n = REMAINING(16);
@@ -885,7 +876,7 @@ int Ov018_RunTitle(void) {
     case PHASE_TITLE_FLASH:
         G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG0 | PLANE_BG1, REMAINING(16));
         if (title->phaseTimer == title->phaseLength) {
-            Sound_PlayEffect(SOUND_TITLE3, -1, 0, 1);
+            PLAY_SOUND(SOUND_TITLE3);
             Ov018_LoadBackground(BG_TITLE, LAYER_BG0, 0, 0);
             title->scroll[SCROLL_BG0][0] = 0;
             title->scroll[SCROLL_BG0][1] = 0;
@@ -1003,18 +994,18 @@ int Ov018_RunTitle(void) {
             mapEntry = (u16 *)map + n * 32;
             text = 1;
             for (y = n; y < n + 4; y++) {
-                *mapEntry++ = 0xf000;
+                *mapEntry++ = MAP_PALETTE(15);
                 for (x = 1; x < 31; x++) {
-                    *mapEntry++ = text++ | 0xf000;
+                    *mapEntry++ = text++ | MAP_PALETTE(15);
                 }
-                *mapEntry++ = 0xf000;
+                *mapEntry++ = MAP_PALETTE(15);
             }
             for (y = n + 4; y < 24; y++) {
-                *mapEntry++ = 0xf000;
+                *mapEntry++ = MAP_PALETTE(15);
                 for (x = 1; x < 31; x++) {
-                    *mapEntry++ = text++ | 0xe000;
+                    *mapEntry++ = text++ | MAP_PALETTE(14);
                 }
-                *mapEntry++ = 0xe000;
+                *mapEntry++ = MAP_PALETTE(14);
             }
             Palette_MakeGradient(BG_PALETTE(14), 0x7fff, 0x421);   /* white to dark grey */
             Palette_MakeGradient(BG_PALETTE(15), 0x3ff, 0x1f);     /* yellow to red */
@@ -1065,7 +1056,7 @@ int Ov018_RunTitle(void) {
             int column, row, tile = 1;
             for (row = 0; row < 24; row++) {
                 for (column = 0; column < 32; column++) {
-                    *entry++ = tile | 0xe000;
+                    *entry++ = tile | MAP_PALETTE(14);
                     tile++;
                 }
             }
@@ -1228,7 +1219,7 @@ int Ov018_RunTitle(void) {
         case PHASE_WARNING_IN:
             Sound_FadeOut(SOUND_GROUP(0), 0);
             Sound_FadeOut(SOUND_GROUP(3), 0);
-            Sound_PlayEffect(SOUND_CHAIN, -1, 0, 1);
+            PLAY_SOUND(SOUND_CHAIN);
             title->phase = PHASE_WARNING;
             break;
         case PHASE_WARNING:
@@ -1276,18 +1267,18 @@ int Ov018_FadeOutTitle(void) {
         title->phaseTimer = 0;
     }
     brightness = -16 - -(title->phaseTimer << 4) / title->phaseLength;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (title->phaseTimer != 0) {
         return 0;
     }
     title->phaseTimer = 0;
     title->phaseLength = 0;
     title->phase = PHASE_MENU;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
-    *(u32 *)0x04000000 &= ~PLANES_MASK;
-    *(u32 *)0x04001000 &= ~PLANES_MASK;
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
+    REG_DISPCNT &= ~PLANES_MASK;
+    REG_DB_DISPCNT &= ~PLANES_MASK;
     startTimer(0);
     return 1;
 }

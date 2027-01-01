@@ -1,6 +1,4 @@
-#include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
-
 
 const int gOv002_ValkyrionTributeFilterIds[3] = {
     ALPHA_THE_MAGNET_WARRIOR,

@@ -10,19 +10,18 @@ int Sound_SetEntryPause(SoundEntry *entry, int mode, int pauseFrames, int unk30,
     entry->unk30[0] = unk30;
     entry->resumeFrames = resumeFrames;
 
-    flags = entry->flags & ~(SOUND_ENTRY_RESUME_REQUEST | SOUND_ENTRY_PAUSE_REQUEST);
-    if (flags & SOUND_ENTRY_STOPPING) {
+    flags = entry->flags & ~(SOUND_RESUME_REQUEST | SOUND_PAUSE_REQUEST);
+    if (flags & SOUND_STOPPING) {
         return 0;
     }
 
     if (mode & SOUND_PAUSE) {
-        flags |= SOUND_ENTRY_PAUSE_REQUEST;
+        flags |= SOUND_PAUSE_REQUEST;
     } else {
-        if ((flags & (SOUND_ENTRY_PAUSED | 0x2 | SOUND_ENTRY_PAUSING |
-                      SOUND_ENTRY_PAUSE_REQUEST)) == 0) {
+        if ((flags & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_PAUSING | SOUND_PAUSE_REQUEST)) == 0) {
             return 0;
         }
-        flags |= SOUND_ENTRY_RESUME_REQUEST;
+        flags |= SOUND_RESUME_REQUEST;
     }
     entry->flags = flags;
     return 1;

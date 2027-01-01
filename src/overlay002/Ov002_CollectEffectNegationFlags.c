@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_field_counts.h"
@@ -48,7 +47,7 @@ void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
         other = 1 - player;
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++, row += sizeof(Ov002Slot)) {
             if (Ov002_GetSlotCardId(player, slot) == CYBER_BLADER && CURSOR_SLOT(row).faceUp &&
-                    !(((CURSOR_SLOT(row).flags >> 1) | (CURSOR_SLOT(row).flags >> 2)) & 1) &&
+                    !SLOT_PENDING(CURSOR_SLOT(row).flags) &&
                     !(TURN.leavingSlots & (1 << (slot + offset))) &&
                     !(state->defenceMonstersNegated && CURSOR_SLOT(row).battlePosition) &&
                     !Ov002_IsSlotProhibited(player, slot) &&

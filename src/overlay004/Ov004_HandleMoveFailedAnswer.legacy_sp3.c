@@ -3,11 +3,11 @@
 
 void Ov004_HandleMoveFailedAnswer(void) {
     switch (Ov004_GetBarResult()) {
-    case 1:
+    case UI_BAR_RIGHT:
         gOv004_MoveFailedAnswer = 1;
         Ov004_PlaySound(UI_SOUND_DECIDE);
         break;
-    case 0:
+    case UI_BAR_LEFT:
         gOv004_MoveFailedAnswer = 0;
         Ov004_PlaySound(UI_SOUND_BACK);
         break;

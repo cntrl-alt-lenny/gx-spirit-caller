@@ -18,6 +18,11 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
         int kindAndParameter,
         unsigned short value);
 
+/* Runs a Normal Summon or a Set, one step of SUMMON.phase per call. Returns 1 when it is over.
+ * 0: ask for the position. 1: take the tributes and place the card; some cards keep a value of their
+ * tributes as counters or as a mark. 2: show the summon; a set card goes on with step 9.
+ * 3-7: replies to the summon. 8: send the summon flags.
+ * 9: cards that react to the tributes or the summon, then the monster's own effect. */
 int Ov002_RunNormalSummonOrSet(void) {
     Ov002Selection *summon = &SUMMON;
     Ov002SummonEvent event;

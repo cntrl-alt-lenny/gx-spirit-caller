@@ -61,7 +61,7 @@ int Ov002_RecheckFieldEffects(void) {
             Ov002_QueueSetHandOpen(player, 1);
         } else {
             Ov002_QueueSetHandOpen(player, 0);
-            if ((SLOT(player, PLAYER_EFFECTS).flags >> 2) & 1) {
+            if ((SLOT(player, PLAYER_EFFECTS).flags >> PLAYER_HAND_SHOWN_BIT) & 1) {
                 Ov002_QueueHandShuffle(player);
             }
         }

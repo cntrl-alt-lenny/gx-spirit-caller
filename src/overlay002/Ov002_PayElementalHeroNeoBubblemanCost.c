@@ -1,4 +1,4 @@
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_ai_targets.h"

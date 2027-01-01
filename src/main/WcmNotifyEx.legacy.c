@@ -1,5 +1,4 @@
-/* WcmNotifyEx: pack a 5-field event and pass it to the callback stored at
- * gWcmWork + 0x227c, if one is registered. */
+/* Tells the callback about an event, if there is one. */
 #include "game/wcm_state.h"
 #include "game/wcm_event.h"
 #include "game/library_objects.h"

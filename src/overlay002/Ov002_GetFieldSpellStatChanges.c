@@ -1,5 +1,5 @@
 #include "game/ov002_values.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_core.h"
 #include "game/ov002_slot_stats.h"

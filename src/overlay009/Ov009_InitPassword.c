@@ -6,13 +6,8 @@
 #include "game/ov009_core.h"
 #include <nitro/gx.h>
 
-/*
- * SysWork_GetPartOfDay  0 to 2: which of the three
- * Object3d_Init  makes room for 3D objects
- * Text_LoadFontsTo  loads fonts, one bit for each
- */
-
-/* SEQ_MA1_1 in sound_data.sdat, then _2 and _3; the number counts the sequences in use. */
+/* SEQ_MA1_1 in sound_data.sdat, then _2 and _3, one for each part of the day; the number counts
+ * the sequences in use. */
 #define MUSIC_MA1 15
 
 static inline void setBgPriority(volatile u16 *control, int priority) {
@@ -47,13 +42,13 @@ int Ov009_InitPassword(void) {
         Sound_PlayMusic(SysWork_GetPartOfDay() + MUSIC_MA1, 1, 0, -1);
         gSharedState.creditsByPassword = 0;
     }
-    MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
-    MIi_CpuClearFast(0xc0, (void *)0x07000400, 0x400);
-    MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
-    MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
+    MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
+    MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
+    MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
+    MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
-    MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
+    MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     GX_DisableBankForLCDC();
 
     GX_SetBankForBG(VRAM_C);
@@ -90,7 +85,7 @@ int Ov009_InitPassword(void) {
     REG_DB_DISPCNT |= DISPLAY_ON;
     gManualSort = 1;
     gDepthBufferW = 0;
-    SpriteList_Create(3);
+    SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
     Touch_Init();
 
     ScriptPlayer_Init();
@@ -98,8 +93,8 @@ int Ov009_InitPassword(void) {
     ScriptPlayer_SetObjectLimit(OBJECT_3D, 8);
     Object3d_Init(8);
     TextureVram_Init(VRAM_A | VRAM_B, VRAM_F, 0x18000, 0, 0x3000);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     Ov009_InitKeypad(&gOv009_Keypad);
     Ov009_InitDisplay(&gOv009_Display);
 

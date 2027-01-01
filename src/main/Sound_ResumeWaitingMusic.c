@@ -17,17 +17,17 @@ void Sound_ResumeWaitingMusic(void) {
         for (i = 0; i < SOUND_MUSIC_ENTRIES; i++) {
             p = gSound_MusicEntries[i];
             if (p) {
-                if (p->state & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
-                    if (p->state & SOUND_WAITING) {
+                if (p->flags & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
+                    if (p->flags & SOUND_WAITING) {
                         replace = p;
                     }
-                    if (p->state & SOUND_SUSPENDED) {
+                    if (p->flags & SOUND_SUSPENDED) {
                         if (!pending || p->rangeOrder > pending->rangeOrder) {
                             pending = p;
                         }
                     }
                 } else {
-                    if (!(p->state & SOUND_IS_LINK)) {
+                    if (!(p->flags & SOUND_IS_LINK)) {
                         count++;
                     } else {
                         linked = p;
@@ -41,8 +41,8 @@ void Sound_ResumeWaitingMusic(void) {
         if (replace) {
             SoundEntry *result;
             int slot = replace->channel;
-            result = Sound_PreparePlaybackEntry(replace->id, slot | 0x8000, replace->fadeFrames,
-                replace->options & ~0x6000);
+            result = Sound_PreparePlaybackEntry(replace->id, slot | SOUND_MUSIC_SLOT,
+                replace->fadeFrames, replace->options & ~(0x4000 | SOUND_OPTION_LOAD_FIRST));
             if (result) {
                 if (replace != result) {
                     Sound_StopLinkedEntries(replace, 0);
@@ -65,14 +65,15 @@ void Sound_ResumeWaitingMusic(void) {
             }
             Sound_RequestPauseOrResume((int)pending, 0, pending->pauseFrames, pending->unk30[0],
                 pending->resumeFrames);
-            pending->state &= ~SOUND_SUSPENDED;
+            pending->flags &= ~SOUND_SUSPENDED;
             Sound_UpdateCurrentMusicSlot();
             if (pending->linkedMusic >= 0) {
-                SoundEntry *p = Sound_StartMusicWithOptionalLink(pending->linkedMusic, -1, 0x2601, 0,
-                    pending->resumeFrames, 0xa0);
+                SoundEntry *p = Sound_StartMusicWithOptionalLink(pending->linkedMusic, -1,
+                    SOUND_LINKED_MUSIC_OPTIONS, 0, pending->resumeFrames,
+                    SOUND_MODE_NEW_CHANNEL | SOUND_MODE_KEEP_PLAYING);
                 if (p) {
-                    pending->state |= SOUND_HAS_LINK;
-                    p->state |= SOUND_IS_LINK;
+                    pending->flags |= SOUND_HAS_LINK;
+                    p->flags |= SOUND_IS_LINK;
                 }
                 pending->linkedMusic = -1;
             }

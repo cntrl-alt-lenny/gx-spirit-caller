@@ -1,14 +1,6 @@
 #include "game/graphics_file.h"
 #include "game/ov022_core.h"
 
-/*
- * GraphicsFile_GetPaletteSize  the size of the palette in the file
- * GraphicsFile_GetPalette  its colours
- */
-
-struct GraphicsFile;
-struct GraphicsFile;
-
 /* Loads a background to a layer, and copies its colours if the caller wants them. */
 void Ov022_LoadBackground(int file, int layer, int useSlot2, u16 *colours) {
     GraphicsLoadRequest load;

@@ -1,56 +1,54 @@
 #include "game/duelist.h"
 
-struct SavedSystem;
-
 int Duelist_ListClosetItems(int duelist, unsigned char *items) {
     int count;
 
     GetSystemWork();
     count = 0;
     switch (duelist) {
-    case 0x1b:
+    case 27:
         items[count++] = 1;
         break;
-    case 0x3f:
+    case 63:
         items[count++] = 2;
         break;
-    case 0x1c:
+    case 28:
         items[count++] = 3;
         break;
-    case 0x5e:
+    case 94:
         items[count++] = 4;
         break;
-    case 0x19:
+    case 25:
         items[count++] = 5;
         break;
-    case 0x3e:
+    case 62:
         items[count++] = 9;
         break;
-    case 0x39:
-        items[count++] = 0xa;
+    case 57:
+        items[count++] = 10;
         break;
-    case 0x29:
-        items[count++] = 0x11;
+    case 41:
+        items[count++] = 17;
         break;
-    case 0x36:
-        items[count++] = 0x13;
+    case 54:
+        items[count++] = 19;
         break;
-    case 0x38:
-        items[count++] = 0x14;
+    case 56:
+        items[count++] = 20;
         break;
-    case 0x35:
-        items[count++] = 0x15;
+    case 53:
+        items[count++] = 21;
         break;
-    case 0x3a:
-    case 0x48:
-        items[count++] = 0x16;
+    case 58:
+    case 72:
+        items[count++] = 22;
         break;
-    case 0x31:
+    case 49:
         items[count++] = 6;
-        items[count++] = 0x12;
+        items[count++] = 18;
         break;
     case 5:
-    case 0x4b:
+    case 75:
         items[count++] = 8;
         items[count++] = 7;
         break;

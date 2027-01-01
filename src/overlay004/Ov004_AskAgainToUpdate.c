@@ -12,7 +12,7 @@ int Ov004_AskAgainToUpdate(WifiTask *task) {
     if (flag) {
         return flag;
     }
-    if (CHOICE_NO - gOv004_Dialog.choice) {
+    if (CHOICE_NO - gOv004_Dialog.choice) {     /* not CHOICE_NO; a comparison does not match */
         Wifi_ResetUserRecord(Wifi_GetSession());
         SetState(task, WIFI_CONNECT_FIRST_TIME);
         return 0;

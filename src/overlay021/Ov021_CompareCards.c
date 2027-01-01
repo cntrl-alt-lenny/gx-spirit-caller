@@ -3,6 +3,12 @@
 /* An effect is 49 + the number of the archive of that name in sound_data.sdat. */
 enum { SOUND_CARD_OPEN = 0x35, SOUND_SHINE2 = 0x4a };
 
+/* PairGame.timer, in frames */
+enum {
+    TURN_SOUND_TIME = 15, TURNED_TIME = 30, PAIR_TIME = 45, TURN_BACK_TIME = 60, RESULT_TIME = 90,
+    NEW_ROUND_TIME = 165
+};
+
 /* What happens after a card was turned, by the frame. After the first card the player chooses
  * again; two different cards are turned back; after five pairs there is a new round. */
 int Ov021_CompareCards(PairGame *game) {
@@ -10,9 +16,9 @@ int Ov021_CompareCards(PairGame *game) {
     int i;
     int flags;
 
-    if (game->timer == 15) {
-        Sound_PlayEffect(SOUND_CARD_OPEN, -1, 0, 1);
-    } else if (game->timer == 30) {
+    if (game->timer == TURN_SOUND_TIME) {
+        PLAY_SOUND(SOUND_CARD_OPEN);
+    } else if (game->timer == TURNED_TIME) {
         int tile = game->column + game->row * COLUMNS;
 
         game->faceUp[tile] = 1;
@@ -25,7 +31,7 @@ int Ov021_CompareCards(PairGame *game) {
         } else {
             game->isPair = game->tiles[game->chosen[0]] == game->tiles[game->chosen[1]];
         }
-    } else if (game->timer == 45 && game->isPair != 0) {
+    } else if (game->timer == PAIR_TIME && game->isPair != 0) {
         for (i = 0; i < 2; i++) {
             object = Script_FindObject(game->script, OBJECT_3D, i + PAIR_OBJECT_MARK);
             ScriptObject_SetValue(object, VALUE_X, TILE_X(game->chosen[i] % COLUMNS));
@@ -35,16 +41,16 @@ int Ov021_CompareCards(PairGame *game) {
         }
         game->score++;
         game->pairsFound++;
-        Sound_PlayEffect(SOUND_SHINE2, -1, 0, 1);
+        PLAY_SOUND(SOUND_SHINE2);
         Ov021_DrawScore(game);
-    } else if (game->timer == 60 && game->isPair == 0) {
+    } else if (game->timer == TURN_BACK_TIME && game->isPair == 0) {
         for (i = 0; i < 2; i++) {
             object = Script_FindObject(game->script, OBJECT_3D,
                 game->chosen[i] + PAIR_OBJECT_TILE);
             ScriptObject_SetValue(object, VALUE_FLAGS,
                 (ScriptObject_GetValueThunk(object, VALUE_FLAGS) & ~OBJECT_FACE_UP) | OBJECT_TURN);
         }
-    } else if (game->timer == 90) {
+    } else if (game->timer == RESULT_TIME) {
         if (game->pairsFound >= PAIRS) {
             for (i = 0; i < TILES; i++) {
                 object = Script_FindObject(game->script, OBJECT_3D, i + PAIR_OBJECT_TILE);
@@ -61,7 +67,7 @@ int Ov021_CompareCards(PairGame *game) {
             game->chosenCount = 0;
             game->stateDone = 1;
         }
-    } else if (game->timer == 165) {
+    } else if (game->timer == NEW_ROUND_TIME) {
         Ov021_DealCards(game);
         game->stateDone = 1;
     }

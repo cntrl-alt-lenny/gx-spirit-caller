@@ -54,7 +54,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
         if (targetArea == GRAVE && !Card_IsToken(card->id)) {
             if (area < MONSTER_SLOTS && !(flags & 8) && Card_IsMonster(card->id)) {
                 if (player == targetPlayer) {
-                    SLOT(player, PLAYER_EFFECTS).flags |= 0x2000000;
+                    SLOT(player, PLAYER_EFFECTS).flags |= PLAYER_LOST_MONSTER;
                 }
                 if ((int)Card_GetLevel(card->id) >= 8) {
                     Ov002_AppendSlotEffect(player, PLAYER_EFFECTS, 1, 0x165a, 0);
@@ -123,7 +123,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
             break;
         case HAND:
             targetIndex = DUEL.players[targetPlayer & 1].handCount;
-            Ov002_SetPlayerFlag(targetPlayer, 2, 1);
+            Ov002_SetPlayerFlag(targetPlayer, PLAYER_HAND_SHOWN_BIT, 1);
             break;
         }
         from.player = (u16)player;

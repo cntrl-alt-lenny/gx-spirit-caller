@@ -7,11 +7,6 @@
 #include "game/card_files.h"
 #include "game/ov004_core.h"
 
-/*
- * Interrupts_DisableAll  turns all interrupts off
- * VBlank_StartInterrupt  enable the vertical blank interrupt
- */
-
 #define PROGRAM_HEAP_SIZE 0x40000
 
 /* The program's own numbers for languages and options (ov004_setup_ui.h). */
@@ -30,8 +25,8 @@ int Ov004_RunWifiSettingsScene(void) {
 
     MI_CpuFill8(&gOv004_Scene, 0, sizeof(gOv004_Scene));
     gOv004_Scene.fade = 16;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -gOv004_Scene.fade);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -gOv004_Scene.fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -gOv004_Scene.fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -gOv004_Scene.fade);
     REG_POWCNT1 |= LCD_SWAP;
     Screen_Reset();
     MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
@@ -48,7 +43,7 @@ int Ov004_RunWifiSettingsScene(void) {
     REG_DB_DISPCNT |= DISPLAY_ON;
     Ov004_LoadDialog(&gOv004_Dialog);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
     Save_Write();
     Ov004_CloseDialog(&gOv004_Dialog);

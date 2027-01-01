@@ -27,23 +27,23 @@ int Ov006_CompareCards(const void *a, const void *b) {
         x = Card_GetFrame(cardA);
         y = Card_GetFrame(cardB);
         if (x == FRAME_SPELL) {
-            rankA = 0xfe;
+            rankA = RANK_SPELL;
         } else if (x == FRAME_TRAP) {
-            rankA = 0xff;
+            rankA = RANK_TRAP;
         } else {
-            rankA = 0;
+            rankA = RANK_MONSTER;
         }
         if (y == FRAME_SPELL) {
-            rankB = 0xfe;
+            rankB = RANK_SPELL;
         } else if (y == FRAME_TRAP) {
-            rankB = 0xff;
+            rankB = RANK_TRAP;
         } else {
-            rankB = 0;
+            rankB = RANK_MONSTER;
         }
         if (rankA != rankB) {
             return rankA - rankB;
         }
-        if (rankA == 0) {
+        if (rankA == RANK_MONSTER) {
             x = (short)Card_GetAttackOrUnknown(cardA);
             y = (short)Card_GetAttackOrUnknown(cardB);
             if (x != y) {
@@ -55,23 +55,23 @@ int Ov006_CompareCards(const void *a, const void *b) {
         x = Card_GetFrame(cardA);
         y = Card_GetFrame(cardB);
         if (x == FRAME_SPELL) {
-            rankA = 0xfe;
+            rankA = RANK_SPELL;
         } else if (x == FRAME_TRAP) {
-            rankA = 0xff;
+            rankA = RANK_TRAP;
         } else {
-            rankA = 0;
+            rankA = RANK_MONSTER;
         }
         if (y == FRAME_SPELL) {
-            rankB = 0xfe;
+            rankB = RANK_SPELL;
         } else if (y == FRAME_TRAP) {
-            rankB = 0xff;
+            rankB = RANK_TRAP;
         } else {
-            rankB = 0;
+            rankB = RANK_MONSTER;
         }
         if (rankA != rankB) {
             return rankA - rankB;
         }
-        if (rankA == 0) {
+        if (rankA == RANK_MONSTER) {
             x = (short)Card_GetDefenceOrUnknown(cardA);
             y = (short)Card_GetDefenceOrUnknown(cardB);
             if (x != y) {

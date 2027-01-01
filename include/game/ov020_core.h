@@ -9,9 +9,7 @@
 #define GAME_OV020_CORE_H_
 
 #include "types.h"
-
-/* A step of the scene runs once a frame and returns 1 when it is finished. */
-typedef int (*Ov020Step)(void);
+#include "game/shared_scene.h"
 
 /* The files with the texts of the quiz: gOv020_QuizFiles[]. */
 enum {
@@ -21,9 +19,9 @@ enum {
 
 extern const char *gOv020_BgFiles[6];
 extern const char *gOv020_QuizFiles[8];
-extern Ov020Step gOv020_QuizSteps[];
 
-/* The steps, in order. */
+/* The steps of the scene, in order. */
+extern SceneStep gOv020_QuizSteps[];
 extern int Ov020_InitQuiz(void);
 extern int Ov020_LoadQuizGraphics(void);
 extern int Ov020_FadeInQuiz(void);

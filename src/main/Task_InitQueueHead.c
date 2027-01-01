@@ -1,8 +1,7 @@
-#include "game/system_values.h"
-
-/* The queues of nodes that run every frame. Their state is one variable (Task_InitQueues clears all
- * 0x4f4 bytes of it) and is defined here, because the original loads its address twice there.
+/* The queues of nodes that run every frame. Their state is one variable (Task_InitQueues clears
+ * all 0x4f4 bytes of it) and is defined here, because the original loads its address twice there.
  * mwccarm 2.0 does that only in the file that defines the variable. */
+#include "game/system_values.h"
 
 #include "game/task_node.h"
 
@@ -38,6 +37,7 @@ void Task_InitQueues(void) {
     int i;
     TaskQueue *q = gTaskSystem.queues;
     const unsigned char *mask;
+
     Task_ClearMemory(&gTaskSystem, sizeof(TaskSystem));
     mask = gTaskQueueMasks;
     for (i = 0; i < QUEUES; i++) {
@@ -99,6 +99,7 @@ void Task_DispatchEvent(TaskNode *o, int id, int a, int b) {
 
 void Task_NotifyChildren(TaskNode *h, int id, int a, int b) {
     TaskNode *n;
+
     for (n = h->first; n != 0; n = n->after) {
         Task_DispatchEvent(n, id, a, b);
     }
@@ -173,9 +174,12 @@ TaskNode *Task_ProcessIdleNode(TaskNode *n) {
     return next;
 }
 
+/* flags: bits 56 up the queue, 1 to 12 (0: queue 7); bit 32: put in at once, else at the next
+ * run; the low word becomes TaskNode.flags. Returns node->id, which only the second way sets. */
 unsigned long long Task_ScheduleNode(TaskNode *node, unsigned long long flags,
     void (*on_run)(TaskNode *), int (*check)(TaskNode *)) {
     unsigned int index;
+
     index = flags >> 56;
     if (index == 0) {
         index = 6;
@@ -193,8 +197,8 @@ unsigned long long Task_ScheduleNode(TaskNode *node, unsigned long long flags,
     return node->id;
 }
 
-void Task_DetachChild(TaskNode *node)
-{
+/* Takes the node out of its parent's list of children. */
+void Task_DetachChild(TaskNode *node) {
     unsigned int flags;
     TaskNode *next;
     TaskNode *prev;

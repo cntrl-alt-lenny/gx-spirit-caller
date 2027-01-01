@@ -79,7 +79,8 @@ int Ov005_IsTextAllowed(Keyboard *keyboard, const char *text) {
                 index = File_Load(gOv005_PathBwIndxE, 4, 0);
                 j = 0;
                 isInWord = 1;
-                /* From Shift-JIS to ASCII, capital letters to small ones. */
+                /* From Shift-JIS to ASCII, capital letters to small ones. 0x8140 is the space,
+                 * 0x8190 $ and 0x8197 @; the digits start at 0x824f, A at 0x8260, a at 0x8281. */
                 while (isInWord != 0) {
                     u16 letter = LETTER_AT(text + (i + j) * 2);
 

@@ -1,8 +1,5 @@
-/* NNS_G3dGeSendDL: for count<0x100 (or gGxDmaChannel==-1 sentinel), do a
- * plain word-blit via NNS_G3dGeBufferOP_N. Otherwise flag gNNS_G3dGeIsSendingDL=1 and
- * dispatch to MI_SendGXCommandAsyncFast or MI_SendGXCommandAsync depending on
- * gNNS_G3dGeSendDLFast, both fed the same (gGxDmaChannel, ptr, count,
- * &simpleUnlock_, &gNNS_G3dGeIsSendingDL) argument set. */
+/* Sends a list of 3D commands of `count` bytes: a short one through the command buffer, one of 0x100
+ * bytes or more by DMA if a channel is set. gNNS_G3dGeIsSendingDL is 1 until the DMA is done. */
 #include "game/gx_dma.h"
 #include "game/geometry_state.h"
 #include "game/dma.h"

@@ -1,44 +1,52 @@
 #include "game/sound_playback.h"
 #include "game/sound_state.h"
 
-SoundEntry *Sound_StartMusicWithOptionalLink(int a, int b, int c, int d, int e, int f) {
+/* Starts a piece of music and, if it has a linked piece (linkedMusic >= 0 and no SOUND_LOAD_NOW in
+ * the options), that one too; the two entries point at each other. Returns the link entry if
+ * there is one, else the entry of the music; null when either could not start. */
+SoundEntry *Sound_StartMusicWithOptionalLink(int music, int linkedMusic, int options,
+    int fadeInFrames, int fadeOutFrames, int mode) {
     int flags;
-    SoundEntry *q;
+    SoundEntry *linkEntry;
     int link;
-    SoundEntry *p;
+    SoundEntry *entry;
+
     if (!(gSound.flags & SOUND_STATE_RUNNING)) {
         return 0;
     }
-    if (b >= 0 && !(c & 0x8000)) {
+    if (linkedMusic >= 0 && !(options & SOUND_LOAD_NOW)) {
         link = 1;
     } else {
         link = 0;
     }
-    flags = f;
+    flags = mode;
     if (link && gSound.currentMusic >= 0) {
-        flags |= 0x40;
+        flags |= SOUND_MODE_QUEUE;
     }
+    /* If the current music is a linked piece, the piece that it belongs to stops at once, and the
+     * two are no longer linked. */
     if (gSound.currentMusic >= 0) {
-        q = gSound_MusicEntries[gSound.currentMusic];
-        if ((q->state & SOUND_IS_LINK) && q->link != 0) {
-            Sound_StopLinkedEntries(q->link, -1);
-            q->link = 0;
+        linkEntry = gSound_MusicEntries[gSound.currentMusic];
+        if ((linkEntry->flags & SOUND_IS_LINK) && linkEntry->link != 0) {
+            Sound_StopLinkedEntries(linkEntry->link, -1);
+            linkEntry->link = 0;
         }
     }
-    p = Sound_SelectOrCreateMusicEntry(a, c, d, e, flags);
-    if (!p) {
+    entry = Sound_SelectOrCreateMusicEntry(music, options, fadeInFrames, fadeOutFrames, flags);
+    if (!entry) {
         return 0;
     }
-    if (link && !(gSound.playResult & 0x80)) {
-        q = Sound_SelectOrCreateMusicEntry(-b, 0x2601, d, e, 0xa0);
-        if (!q) {
-            return q;
+    if (link && !(gSound.playResult & SOUND_PLAY_ALREADY)) {
+        linkEntry = Sound_SelectOrCreateMusicEntry(-linkedMusic, SOUND_LINKED_MUSIC_OPTIONS,
+            fadeInFrames, fadeOutFrames, SOUND_MODE_NEW_CHANNEL | SOUND_MODE_KEEP_PLAYING);
+        if (!linkEntry) {
+            return linkEntry;
         }
-        p->state |= SOUND_HAS_LINK;
-        p->link = q;
-        q->state |= SOUND_IS_LINK;
-        q->link = p;
-        return q;
+        entry->flags |= SOUND_HAS_LINK;
+        entry->link = linkEntry;
+        linkEntry->flags |= SOUND_IS_LINK;
+        linkEntry->link = entry;
+        return linkEntry;
     }
-    return p;
+    return entry;
 }

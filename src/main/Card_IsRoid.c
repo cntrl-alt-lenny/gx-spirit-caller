@@ -1,6 +1,5 @@
-#include "game/ov002_display_cards.h"
-#include "game/card_tests.h"
 #include "game/card_ids.h"
+#include "game/card_tests.h"
 
 int Card_IsRoid(int id) {
     switch (id) {

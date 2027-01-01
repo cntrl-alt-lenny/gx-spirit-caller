@@ -1,13 +1,11 @@
 #include "game/ov002_command.h"
 #include "game/ov002_screen.h"
 #include "game/ov002_turn.h"
-
-/* The result that Ov002_EndDuelWithPlayerLoss sends. */
-enum { RESULT_PLAYER_LOSS = 11 };
-
+#include "game/ov002_result.h"
 #include "game/ov002_screen_command.h"
 
-/* COMMAND.a is the reason, RESULT_... It is stored as the result of the other player, who wins. */
+/* COMMAND.a is the reason, RESULT_...; Ov002_EndDuelWithPlayerLoss sends RESULT_PLAYER_LOSS.
+ * It is stored as the result of the other player, who wins. */
 void Ov002_CommandLoseDuel(void) {
     int loser = COMMAND_PLAYER;
     int result = COMMAND.a;

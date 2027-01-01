@@ -3,12 +3,15 @@
 
 #include <nitro/os_irq.h>
 
-void FS_EndOverlay(FsOverlayInfo *range) {
+/* Runs the destructors of all objects that lie in the overlay, and those without an object whose
+ * function lies there. They are first taken out of the chain into a list of their own. After that
+ * it starts again, until it finds none. */
+void FS_EndOverlay(FsOverlayInfo *overlay) {
     for (;;) {
         DestructorNode *head;
         DestructorNode *tail;
-        unsigned start = (unsigned)range->ramStart;
-        unsigned end = start + (range->ramSize + range->bssSize);
+        unsigned start = (unsigned)overlay->ramStart;
+        unsigned end = start + (overlay->ramSize + overlay->bssSize);
 
         head = 0;
         tail = 0;
@@ -20,13 +23,13 @@ void FS_EndOverlay(FsOverlayInfo *range) {
         DestructorNode *node = first;
         while (node != 0) {
             DestructorNode *next;
-            unsigned arg = (unsigned)node->obj;
+            unsigned object = (unsigned)node->obj;
 
-            void (*cb)(void *);
+            void (*destructor)(void *);
             next = node->next;
-            cb = node->dtor;
-            if ((arg == 0 && (unsigned)cb >= start && (unsigned)cb < end) || (arg >= start &&
-                arg < end)) {
+            destructor = node->dtor;
+            if ((object == 0 && (unsigned)destructor >= start && (unsigned)destructor < end) ||
+                (object >= start && object < end)) {
                 if (tail != 0) {
                     tail->next = node;
                 } else {
@@ -51,11 +54,11 @@ void FS_EndOverlay(FsOverlayInfo *range) {
             return;
         }
         do {
-            void (*cb)(void *) = head->dtor;
+            void (*destructor)(void *) = head->dtor;
             DestructorNode *next = head->next;
 
-            if (cb != 0) {
-                cb(head->obj);
+            if (destructor != 0) {
+                destructor(head->obj);
             }
             head = next;
         } while (head != 0);

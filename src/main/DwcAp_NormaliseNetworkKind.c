@@ -1,10 +1,4 @@
-/* DwcAp_NormaliseNetworkKind: `x > 2 ? (x - 3) & 0xff : x`.
- *
- *     cmp r0, #2
- *     subhi r0, r0, #3       ; if x > 2: r0 = x - 3
- *     andhi r0, r0, #0xff    ; if x > 2: r0 &= 0xff
- *     bx lr
- */
+/* From 3 on the kinds count again from 0. */
 #include "game/dwc_ap_scan.h"
 
 unsigned int DwcAp_NormaliseNetworkKind(unsigned int x) {

@@ -28,7 +28,7 @@ int Ov009_DrawDialogCursor(Dialog *dialog) {
             }
             sprite.attr01 = ATTR01_Y(frameY - 2) | (ATTR01_64X32 | ATTR01_X(0x61));
             sprite.attr2 = frame | (ATTR2_PALETTE(FRAME_PALETTE) | ATTR2_PRIORITY(1));
-            MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
             break;
         }
         case DIALOG_YES_NO: {
@@ -67,7 +67,7 @@ int Ov009_DrawDialogCursor(Dialog *dialog) {
                 sprite.attr01 = ATTR01_Y(frameY - 2) | ATTR01_64X32
                     | ATTR01_X(left - 4);
                 sprite.attr2 = frame | (ATTR2_PALETTE(FRAME_PALETTE) | ATTR2_PRIORITY(1));
-                MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+                MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
                 side = 1 - side;
                 tiles += FRAME_CHOSEN - FRAME_OTHER;
             }

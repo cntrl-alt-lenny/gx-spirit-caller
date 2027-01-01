@@ -2,8 +2,6 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_queue.h"
 
-/* Ov002_QueueChangeUncappedCounters  changes the counters of a slot by c */
-
 /* Asks to take one counter off the source, if it is still the same copy and face up. The helper
  * does nothing if there is no counter or Card_HasUncappedCounters rejects the card. */
 int Ov002_ResolveRemoveOneSelfCounter(Ov002Effect *effect) {

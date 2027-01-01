@@ -1,5 +1,5 @@
 /* Require a face-up 0x1a77 before calling Ov002_ResolveSummonNamedListChoice. */
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_effect.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_resolve_summon.h"

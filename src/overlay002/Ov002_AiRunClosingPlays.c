@@ -10,7 +10,7 @@ int Ov002_AiRunClosingPlays(void) {
 
     switch (AI_STATE.substep) {
     case 0:
-        for (i = 0; i < 87; i++) {
+        for (i = 0; i < AI_CLOSING_PLAY_CARDS; i++) {
             if (Ov002_AiTryActivateCard(player, (const Ov002AiRule *)&gOv002_AiClosingPlayCards[i]) != 0) {
                 return 0;
             }

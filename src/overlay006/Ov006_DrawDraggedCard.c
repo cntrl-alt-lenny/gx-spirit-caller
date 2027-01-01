@@ -1,11 +1,6 @@
 #include "game/vram_banks.h"
 #include "game/ov006_core.h"
 
-/*
- * Vram_BeginSubBgPaletteLoad  begins to load extended palettes
- * Vram_EndSubBgPaletteLoad  ends it
- */
-
 #define TILE_SIZE_256 (2 * TILE_SIZE)           /* with 256 colours */
 enum { CARD_WIDTH = 24, CARD_HEIGHT = 32, FILE_SIZE = 32, FILE_LEFT = 2 };
 

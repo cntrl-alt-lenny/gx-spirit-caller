@@ -10,6 +10,7 @@
 #include "game/ov002_counters.h"
 #include "game/ov002_display_commands.h"
 #include "game/ov002_duel_link.h"
+#include "game/ov002_effects.h"
 #include "game/ov002_events.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_leave_field.h"
@@ -18,12 +19,9 @@
 #include "game/ov002_request.h"
 #include "game/ov002_slot_effects.h"
 
-#define FIELD(p, s) (&DUEL.players[(p) & 1].slots[s])
 #define PLAYER_BYTES(p) ((char *)&DUEL + ((p) & 1) * (int)sizeof(Ov002Player))
 #define LIVE_CARD(p, s) (&((Ov002Slot *)(PLAYER_BYTES(p) + 0x30))[s].card)
-#define CARD(p, s) (&SLOT(p, s).card)
 #define HAND_CARD(p, i) (&DUEL.players[(p) & 1].hand[i])
-#define IS_ACTIVE(entry) EFFECT_ACTIVE((entry)->faceUp, (entry)->flags)
 #define NEGATE(link) \
     ((link)->effectNegated = 1, Ov002_DisableSlotCopyAndShowNegation((link)->player, (link)->slot, (link)->copy))
 
@@ -34,7 +32,12 @@ extern int Card_GetSpellCounterLimit(int card);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 
-/* Resolve the newest link first. Recheck the field before removing each link. */
+/* Resolves the chain from the newest link down, one step of EFFECTS.resolveState per call.
+ * 0: wait, and mark the cards that look for a chain of three or more. 1-2: show the link.
+ * 3: is its card negated? 4: cards that negate what targets them. 5: start to resolve.
+ * 6: Ov002_ResolveEffect until it returns 0. 7: cards that react to the resolved link.
+ * 100-101: recheck the field, then the next link. 102-103: after the last link, send the used
+ * cards to the Graveyard and take the marks of this chain away. */
 int Ov002_ResolveChain(void) {
     int current = EFFECTS.count - 1;
     Ov002Effect *link = &LINKS[current];
@@ -59,17 +62,15 @@ int Ov002_ResolveChain(void) {
         if (EFFECTS.count >= 3) {
             for (player = 0; player < 2; player++) {
                 for (slot = 0; slot < MONSTER_SLOTS; slot++) {
-                    if (FIELD(player, slot)->card.id && FIELD(player, slot)->faceUp &&
-                            !(((FIELD(player, slot)->flags >> 1) |
-                                      (FIELD(player, slot)->flags >> 2)) &
-                                    1)) {
+                    if (SLOT(player, slot).card.id && SLOT(player, slot).faceUp &&
+                            !SLOT_PENDING(SLOT(player, slot).flags)) {
                         cardId = Ov002_GetSlotCardId(player, slot);
                         switch (cardId) {
                         case 0x1ae9:
                         case 0x1aea:
                             if (!Ov002_SlotHasEffect(player, slot, EFFECT_KEY_CHAIN_LENGTH)) {
                                 Ov002_QueueAddSlotEffect(
-                                        player, slot, EFFECT_KEY_CHAIN_LENGTH, 3, 0);
+                                        player, slot, EFFECT_KEY_CHAIN_LENGTH, EFFECT_ONLY_FACE, 0);
                             }
                             break;
                         }
@@ -111,7 +112,7 @@ int Ov002_ResolveChain(void) {
     case 4:
         /* Revisit each target. A die roll can suspend the check on the same target. */
         if (link->activationNegated || link->effectNegated) {
-            if (link->category == 2 || link->copy != COPY_AT(CARD(link->player, link->slot))) {
+            if (link->category == 2 || link->copy != COPY(SLOT(link->player, link->slot).card)) {
                 EFFECTS.resolveState++;
                 return 1;
             }
@@ -130,11 +131,12 @@ int Ov002_ResolveChain(void) {
                         if (Card_GetType(link->id) == CARD_TYPE_SPELL &&
                                 Ov002_CountEnabledSlotLinksById(
                                         side, index, ROD_OF_SILENCE_KAY_EST)) {
-                            int pair = Ov002_FindLinkSourceById(
+                            /* The source comes back as player | slot << 8. */
+                            int source = Ov002_FindLinkSourceById(
                                     side, index, ROD_OF_SILENCE_KAY_EST, 1);
-                            int slot = ((u16)pair >> 8) & 0xff;
-                            Ov002_QueueCardActivation(
-                                    (u8)pair, (u8)slot, COPY_AT(CARD((u8)pair, (u8)slot)));
+                            int sourceSlot = ((u16)source >> 8) & 0xff;
+                            Ov002_QueueCardActivation((u8)source, (u8)sourceSlot,
+                                    COPY(SLOT((u8)source, (u8)sourceSlot).card));
                             NEGATE(link);
                             if (link->slot <= FIELD_SLOT) {
                                 Ov002_DestroySlotBySourceId(link->player, link->slot,
@@ -144,7 +146,7 @@ int Ov002_ResolveChain(void) {
                             return 1;
                         }
                         if (Card_GetType(link->id) == CARD_TYPE_SPELL &&
-                                FIELD(side, index)->faceUp &&
+                                SLOT(side, index).faceUp &&
                                 Ov002_GetSlotType(side, index) == 15 &&
                                 Ov002_CountActiveCardsOf(side, 0x14ca, -1)) {
                             Ov002_QueueShowActiveCardEffects(side, 0x14ca);
@@ -157,24 +159,25 @@ int Ov002_ResolveChain(void) {
                             return 1;
                         }
                         if (!Card_IsMonster(link->id) && link->targetCount == 1 &&
-                                FIELD(side, index)->faceUp && Ov002_GetSlotType(side, index) == 7 &&
+                                SLOT(side, index).faceUp && Ov002_GetSlotType(side, index) == 7 &&
                                 Ov002_CountActiveAttackMonstersWithBattle(side, 0x1a07) &&
                                 !link->effectNegated) {
                             NEGATE(link);
                         }
                         if (Card_GetType(link->id) == CARD_TYPE_SPELL) {
-                            int pair = Ov002_FindActiveLinkSourceByFlag5(
+                            int source = Ov002_FindActiveLinkSourceByFlag5(
                                     side, index, RARE_METALMORPH, 0);
-                            if (pair != 0xffff) {
-                                int i = (u8)((u16)pair >> 8);
-                                Ov002_QueueCardActivation((u8)pair, i, COPY_AT(CARD((u8)pair, i)));
+                            if (source != NO_LINK) {
+                                int sourceSlot = (u8)((u16)source >> 8);
+                                Ov002_QueueCardActivation((u8)source, sourceSlot,
+                                        COPY(SLOT((u8)source, sourceSlot).card));
                                 NEGATE(link);
                                 if (link->slot <= FIELD_SLOT) {
-                                    /* Rare Metalmorph uses another card ID as the effect key. */
                                     Ov002_QueueAddSlotEffect(link->player, link->slot,
-                                            BLUE_EYES_SHINING_DRAGON, 5, 0);
+                                            EFFECT_KEY_NEGATED_BACK_ROW, EFFECT_FOREVER, 0);
                                 }
-                                Ov002_QueueSetSlotFlag((u8)pair, i, 5, 1);
+                                Ov002_QueueSetSlotFlag(
+                                        (u8)source, sourceSlot, SLOT_EFFECT_MARK_BIT, 1);
                             }
                         }
                         switch (id) {
@@ -184,9 +187,9 @@ int Ov002_ResolveChain(void) {
                                     link->targetCount != 1) {
                                 break;
                             }
-                            if (!FIELD(side, index)->faceUp &&
+                            if (!SLOT(side, index).faceUp &&
                                     !Ov002_IsSlotProhibited(side, index)) {
-                                if (!FIELD(side, index)->battlePosition ||
+                                if (!SLOT(side, index).battlePosition ||
                                         !Ov002_SlotHasEffect(0, PLAYER_EFFECTS, GORGON_S_EYE)) {
                                     if (!gOv002_Duel_BattlePosition[side & 1]
                                                     .slots[index]
@@ -197,7 +200,7 @@ int Ov002_ResolveChain(void) {
                                     link->sendToGrave = link->effectNegated =
                                             link->activationNegated = 1;
                                     Ov002_QueueCardActivation(
-                                            side, index, COPY_AT(CARD(side, index)));
+                                            side, index, COPY(SLOT(side, index).card));
                                     Ov002_DisableSlotCopyAndShowNegation(link->player, link->slot,
                                             link->copy);
                                     EFFECTS.resolveState++;
@@ -209,8 +212,9 @@ int Ov002_ResolveChain(void) {
                         case 0x14c4:
                         case 0x14c7:
                             if (Card_GetType(link->id) == CARD_TYPE_SPELL &&
-                                    IS_ACTIVE(FIELD(side, index))) {
-                                Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
+                                    SLOT_EFFECT_ACTIVE(side, index)) {
+                                Ov002_QueueCardActivation(
+                                        side, index, COPY(SLOT(side, index).card));
                                 NEGATE(link);
                                 if (link->slot <= FIELD_SLOT) {
                                     Ov002_DestroySlotBySourceId(link->player, link->slot,
@@ -224,8 +228,9 @@ int Ov002_ResolveChain(void) {
                         case FIEND_SKULL_DRAGON:
                         case ANCIENT_GEAR_ENGINEER:
                             if (Card_GetType(link->id) == CARD_TYPE_TRAP &&
-                                    IS_ACTIVE(FIELD(side, index))) {
-                                Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
+                                    SLOT_EFFECT_ACTIVE(side, index)) {
+                                Ov002_QueueCardActivation(
+                                        side, index, COPY(SLOT(side, index).card));
                                 NEGATE(link);
                                 if (link->slot <= FIELD_SLOT) {
                                     Ov002_DestroySlotBySourceId(link->player, link->slot,
@@ -241,14 +246,15 @@ int Ov002_ResolveChain(void) {
                             }
                         case 0x1534:
                             if (!Card_IsMonster(link->id) && link->category == 0 &&
-                                    IS_ACTIVE(FIELD(side, index))) {
+                                    SLOT_EFFECT_ACTIVE(side, index)) {
                                 Ov002Effect response = {0};
                                 response.id = id;
                                 response.category = 1;
-                                response.copy = (u16)COPY_AT(CARD(side, index));
+                                response.copy = (u16)COPY(SLOT(side, index).card);
                                 response.player = (u16)side;
                                 response.slot = (u16)index;
-                                Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
+                                Ov002_QueueCardActivation(
+                                        side, index, COPY(SLOT(side, index).card));
                                 link->sendToGrave = link->effectNegated = link->activationNegated =
                                         1;
                                 Ov002_DisableSlotCopyAndShowNegation(link->player, link->slot,
@@ -261,8 +267,9 @@ int Ov002_ResolveChain(void) {
                         case 0x1614:
                             if (Card_IsMonster(link->id) && link->targetCount == 1 &&
                                     (link->slot <= LAST_MONSTER_SLOT || link->slot > FIELD_SLOT) &&
-                                    IS_ACTIVE(FIELD(side, index)) && !link->effectNegated) {
-                                Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
+                                    SLOT_EFFECT_ACTIVE(side, index) && !link->effectNegated) {
+                                Ov002_QueueCardActivation(
+                                        side, index, COPY(SLOT(side, index).card));
                                 NEGATE(link);
                             }
                             break;
@@ -270,9 +277,9 @@ int Ov002_ResolveChain(void) {
                             if (link->player != side) {
                                 if (!Card_IsMonster(link->id) ||
                                         (link->slot >= FIRST_BACK_ROW && link->slot < FIELD_SLOT)) {
-                                    if (IS_ACTIVE(FIELD(side, index)) && !link->effectNegated) {
+                                    if (SLOT_EFFECT_ACTIVE(side, index) && !link->effectNegated) {
                                         Ov002_QueueCardActivation(
-                                                side, index, COPY_AT(CARD(side, index)));
+                                                side, index, COPY(SLOT(side, index).card));
                                         NEGATE(link);
                                     }
                                 }
@@ -280,8 +287,9 @@ int Ov002_ResolveChain(void) {
                             break;
                         case SILENT_SWORDSMAN_LV3:
                             if (link->player != side && Card_GetType(link->id) == CARD_TYPE_SPELL &&
-                                    IS_ACTIVE(FIELD(side, index)) && !link->effectNegated) {
-                                Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
+                                    SLOT_EFFECT_ACTIVE(side, index) && !link->effectNegated) {
+                                Ov002_QueueCardActivation(
+                                        side, index, COPY(SLOT(side, index).card));
                                 NEGATE(link);
                             }
                             break;
@@ -290,9 +298,10 @@ int Ov002_ResolveChain(void) {
                                     (!Card_IsMonster(link->id) ||
                                             (link->slot >= FIRST_BACK_ROW &&
                                                     link->slot < FIELD_SLOT)) &&
-                                    FIELD(side, index)->counter == BATTERYMAN_D &&
-                                    IS_ACTIVE(FIELD(side, index)) && !link->effectNegated) {
-                                Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
+                                    SLOT(side, index).counter == BATTERYMAN_D &&
+                                    SLOT_EFFECT_ACTIVE(side, index) && !link->effectNegated) {
+                                Ov002_QueueCardActivation(
+                                        side, index, COPY(SLOT(side, index).card));
                                 NEGATE(link);
                             }
                             break;
@@ -302,10 +311,10 @@ int Ov002_ResolveChain(void) {
                         case 0x1690:
                         case 0x1691:
                         case SKULL_ARCHFIEND_OF_LIGHTNING:
-                            if (IS_ACTIVE(FIELD(side, index)) && link->player != side) {
+                            if (SLOT_EFFECT_ACTIVE(side, index) && link->player != side) {
                                 if (REQUEST.reply[0] == 0) {
                                     Ov002_QueueCardActivation(
-                                            side, index, COPY_AT(CARD(side, index)));
+                                            side, index, COPY(SLOT(side, index).card));
                                     Ov002_RequestDieRoll(side, index);
                                     return 1;
                                 }
@@ -324,7 +333,7 @@ int Ov002_ResolveChain(void) {
                             break;
                         }
                         if (link->player != side && Card_IsArchfiend(id) &&
-                                FIELD(side, index)->faceUp &&
+                                SLOT(side, index).faceUp &&
                                 Ov002_CountActiveCardsOf(side, 0x168e, -1)) {
                             Ov002_QueueShowCardEffect(side, id);
                             EFFECTS.dieAttempt++;
@@ -372,6 +381,7 @@ int Ov002_ResolveChain(void) {
             if (!link->activationNegated) {
                 if (!Card_IsMonster(link->id) &&
                         DUEL_INFO.localPlayer == (link->player ^ link->swapPlayer)) {
+                    /* Ov002CardRecord.known: the local player has seen this copy. */
                     gOv002_DuelCardRecords[link->copy].idFlags |= 0x8000;
                 }
                 Ov002_RecordSpellTrapActivation(link, EFFECTS.count - 1);
@@ -400,7 +410,8 @@ int Ov002_ResolveChain(void) {
                 ((Ov002SlotFace *)(gOv002_Duel_SlotActive + PLAYER_OFFSET(link->player)))[link->slot]
                         .faceUp &&
                 Ov002_ShouldSendToGraveAfterChain(link)) {
-            Ov002_QueueSetSlotFlag(link->player, link->slot, 3, 1);
+            Ov002_QueueSetSlotFlag(
+                    link->player, link->slot, SLOT_SEND_TO_GRAVE_AFTER_CHAIN_BIT, 1);
         }
         if (!link->activationNegated && !link->category) {
             for (int pass = 0; pass < 2; pass++) {
@@ -408,7 +419,7 @@ int Ov002_ResolveChain(void) {
                 player = TURN.turnPlayer ^ pass;
                 for (i = 0; i <= FIELD_SLOT; i++) {
                     id = Ov002_GetSlotCardId(player, i);
-                    if (!id || !IS_ACTIVE(FIELD(player, i)) ||
+                    if (!id || !SLOT_EFFECT_ACTIVE(player, i) ||
                             !Ov002_SlotHasEffectValue(
                                     player, i, EFFECT_KEY_ACTIVATION, link->copy)) {
                         continue;
@@ -430,7 +441,7 @@ int Ov002_ResolveChain(void) {
                         break;
                     case 0x1520:
                         Ov002_QueueCardActivation(player, i, COPY(SLOT(player, i).card));
-                        Ov002_QueueAddSlotEffect(player, i, (u16)id, 2, 200);
+                        Ov002_QueueAddSlotEffect(player, i, (u16)id, EFFECT_ONLY_FACE_TURN, 200);
                         break;
                     case CHAIN_BURST:
                     case CURSE_OF_DARKNESS:
@@ -449,6 +460,7 @@ int Ov002_ResolveChain(void) {
                         Ov002_QueueLoseLifePointsByEffect(1 - player, 1000, 1, id);
                         break;
                     case 0x16bb:
+                        /* An on-field trigger; swapPlayer when the link is the other side's. */
                         Ov002_TryTriggerEffect(
                                 (((u32)player << 31) & 0x80000000) |
                                         (((player != link->player) << 24) & 0x1000000) | 0x200000 |
@@ -458,9 +470,8 @@ int Ov002_ResolveChain(void) {
                     case 0x1a22:
                     case 0x1a26:
                     case 0x1a37:
-                        Ov002_TryTriggerEffect((((u32)player << 31) & 0x80000000) | 0x200000 |
-                                                       (((u32)i << 16) & 0x1f0000) | (u16)id,
-                                (u16)COPY(SLOT(player, i).card), 0);
+                        Ov002_TryTriggerEffect(
+                                SLOT_TRIGGER(player, i, id), (u16)COPY(SLOT(player, i).card), 0);
                         break;
                     default:
                         n = Ov002_GetSlotSpellCounterCount(player, i);
@@ -469,7 +480,7 @@ int Ov002_ResolveChain(void) {
                             if (Ov002_GetSlotCardId(player, i) == TOWER_OF_BABEL &&
                                     Ov002_GetSlotSpellCounterCount(player, i) + 1 == 4) {
                                 Ov002_QueueAddSlotEffect(
-                                        player, i, TOWER_OF_BABEL, 3, link->player);
+                                        player, i, TOWER_OF_BABEL, EFFECT_ONLY_FACE, link->player);
                             }
                         }
                         break;
@@ -483,9 +494,9 @@ int Ov002_ResolveChain(void) {
                 int player, i, id;
                 player = TURN.turnPlayer ^ pass;
                 for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-                    if (FIELD(player, i)->card.id && IS_ACTIVE(FIELD(player, i)) &&
+                    if (SLOT(player, i).card.id && SLOT_EFFECT_ACTIVE(player, i) &&
                             Ov002_SlotHasEffectValue(player, i, EFFECT_KEY_TARGETED, link->copy)) {
-                        Ov002_QueueAddSlotEffect(player, i, 0x1598, 2, 0);
+                        Ov002_QueueAddSlotEffect(player, i, 0x1598, EFFECT_ONLY_FACE_TURN, 0);
                     }
                 }
             }
@@ -499,14 +510,16 @@ int Ov002_ResolveChain(void) {
         if (Card_GetIcon(link->id) == 1 && previous && previous->player != link->player &&
                 previous->activationNegated && !(TURN.flags & 1) &&
                 Ov002_CountInHand(link->player, 0x190a)) {
-            Ov002_TryTriggerEffect((((u32)link->player << 31) & 0x80000000) | (0x500000 | 0x190a),
+            Ov002_TryTriggerEffect((((u32)link->player << 31) & 0x80000000) |
+                            (OFF_FIELD_TRIGGER_BITS(0, NO_EFFECT_SLOT) | 0x190a),
                     (u16)COPY_AT(
                             HAND_CARD(link->player, Ov002_FindInHandByName(link->player, 0x190a))),
                     previous->id);
         }
         if (Card_GetIcon(link->id) == 1 && !link->activationNegated && !(TURN.flags & 1) &&
                 Ov002_CountInHand(link->player, 0x1a28)) {
-            Ov002_TryTriggerEffect((((u32)link->player << 31) & 0x80000000) | (0x500000 | 0x1a28),
+            Ov002_TryTriggerEffect((((u32)link->player << 31) & 0x80000000) |
+                            (OFF_FIELD_TRIGGER_BITS(0, NO_EFFECT_SLOT) | 0x1a28),
                     (u16)COPY_AT(
                             HAND_CARD(link->player, Ov002_FindInHandByName(link->player, 0x1a28))),
                     0);
@@ -527,7 +540,8 @@ int Ov002_ResolveChain(void) {
     }
     case 100:
         if (link->slot <= FIELD_SLOT &&
-                ((FLAGS(PLAYER_OFFSET(link->player), link->slot) >> 1) & 1)) {
+                ((FLAGS(PLAYER_OFFSET(link->player), link->slot) >> SLOT_ACTIVATION_PENDING_BIT) &
+                        1)) {
             Ov002_QueueCommand(
                     (u16)((link->player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CLEAR_SLOT_FLAG_ONE),
                     link->slot, 0, 0);
@@ -552,9 +566,11 @@ int Ov002_ResolveChain(void) {
         for (index = EFFECTS.chainLength - 1; index >= 0; index--) {
             link = &LINKS[index];
             if (link->slot <= FIELD_SLOT) {
-                if (FIELD(link->player, link->slot)->card.id &&
-                        FIELD(link->player, link->slot)->faceUp &&
-                        ((FIELD(link->player, link->slot)->flags >> 3) & 1)) {
+                if (SLOT(link->player, link->slot).card.id &&
+                        SLOT(link->player, link->slot).faceUp &&
+                        ((SLOT(link->player, link->slot).flags >>
+                                        SLOT_SEND_TO_GRAVE_AFTER_CHAIN_BIT) &
+                                1)) {
                     Ov002_SendSlotToGraveBySourceCardId(link->player, link->slot, 0, 0);
                 }
             }
@@ -563,17 +579,16 @@ int Ov002_ResolveChain(void) {
             int player, i, id;
             player = TURN.turnPlayer ^ pass;
             for (i = 0; i < MONSTER_SLOTS; i++) {
-                if (FIELD(player, i)->card.id && FIELD(player, i)->faceUp &&
-                        !(((FIELD(player, i)->flags >> 1) | (FIELD(player, i)->flags >> 2)) & 1) &&
+                if (SLOT(player, i).card.id && SLOT(player, i).faceUp &&
+                        !SLOT_PENDING(SLOT(player, i).flags) &&
                         Ov002_SlotHasEffect(player, i, EFFECT_KEY_CHAIN_LENGTH)) {
                     id = Ov002_GetSlotCardId(player, i);
                     switch (id) {
                     case BLAST_ASMODIAN:
                     case 0x1ae9:
                     case 0x1aea:
-                        Ov002_TryTriggerEffect((((u32)player << 31) & 0x80000000) | 0x200000 |
-                                                       (((u32)i << 16) & 0x1f0000) | (u16)id,
-                                (u16)COPY(SLOT(player, i).card), 0);
+                        Ov002_TryTriggerEffect(
+                                SLOT_TRIGGER(player, i, id), (u16)COPY(SLOT(player, i).card), 0);
                         break;
                     }
                 }
@@ -581,7 +596,7 @@ int Ov002_ResolveChain(void) {
         }
         for (side = 0; side < 2; side++) {
             for (index = 0; index <= FIELD_SLOT; index++) {
-                if (FIELD(side, index)->card.id) {
+                if (SLOT(side, index).card.id) {
                     id = Ov002_GetSlotCardId(side, index);
                     if (id == SPIRIT_REAPER || id == 0x1598) {
                         Ov002_QueueRemoveSlotEffect(side, index, EFFECT_KEY_TARGETED, 1);

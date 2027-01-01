@@ -2,6 +2,9 @@
 #include "game/nat_session.h"
 #include "game/gs_local_host.h"
 
+#define LOOPBACK_ADDRESS 0x0100007f /* 127.0.0.1 in network order */
+
+/* One of our own addresses, if possible a private one; 0 if there is none but the loopback. */
 unsigned int GsNat_ChooseLocalAddress(void) {
     int i;
     HostEntry *host;
@@ -16,7 +19,7 @@ unsigned int GsNat_ChooseLocalAddress(void) {
         if (addr == 0) {
             break;
         }
-        if (*addr != 0x0100007f) {
+        if (*addr != LOOPBACK_ADDRESS) {
             result = *addr;
             if (Gs_IsPrivateIpv4Address(addr) != 0) {
                 return result;
@@ -25,6 +28,3 @@ unsigned int GsNat_ChooseLocalAddress(void) {
     }
     return result;
 }
-
-
-

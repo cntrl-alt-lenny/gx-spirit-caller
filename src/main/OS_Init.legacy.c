@@ -1,4 +1,4 @@
-/* OS_Init: 15 sequential no-arg subsystem-init/update calls. */
+/* Starts every part of the operating system. */
 
 #include "game/alarm_ops.h"
 #include "game/cartridge_slot.h"

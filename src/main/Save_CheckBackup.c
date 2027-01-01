@@ -2,14 +2,6 @@
 #include "game/save_words.h"
 #include "game/data_strings.h"
 
-/* Save_CheckBackup: check the save data on the backup chip of the card at start-up, and format it if
- * needed. Returns 0 if there were blocks but none was good.
- *
- * The four state words are variables of this file. The original keeps the error word in a register
- * through the two clearing loops, which the compiler does not do for a member of a structure, and
- * reaches all four through one address, which it does only in the file that defines them. They lie
- * in the order gSaveState, sError, sInvalid, sSlot. The other files of the save data read them
- * as one structure at gSaveState. */
 #include "game/types.h"
 #include <nitro/mi.h>
 #include <nitro/os_lock.h>
@@ -18,20 +10,15 @@
 
 typedef struct {
     u8 name[8];
-    u16 version;
+    u16 version;                /* the format number is in bits 4 to 7 */
     u16 pad;
 } BackupHeader;
-typedef struct {
-    u32 magic, sequence, length, checksum;
-} BackupBlock;
 typedef struct {
     u32 type : 8;
     u32 size : 24;
 } PackedRecord;
 
-#define BLOCK_MAGIC 0x59474454 /* "TDGY" */
-#define BLOCK_BYTES sizeof(Save)
-#define BLOCK_ADDRESS(i) (0x20000 + (i) * 0x4000)
+#define SAVE_FORMAT 2          /* BackupHeader.version >> 4 */
 
 extern int CARD_IdentifyBackup(int type);
 
@@ -40,17 +27,17 @@ static int sError = 0;
 SaveState gSaveState[SAVE_LABEL_COUNT] = {{0}};
 static int sSlot = 0;
 
-static inline int ReadBackup(u32 src, void *dst, u32 length) {
-    return CARDi_RequestStreamCommand(src, (u32)dst, length, 0, 0, 0, 6, 1, 0);
-}
-
-static inline int WriteBackup(u32 dst, const void *src, u32 length) {
-    return CARDi_RequestStreamCommand((u32)src, dst, length, 0, 0, 0, 7, 10, 2);
-}
-
+/* Check the save data on the backup chip of the card at start-up, and format it if needed.
+ * Returns 0 if there were blocks but none was good.
+ *
+ * The four state words are variables of this file. The original keeps the error word in a
+ * register through the two clearing loops, which the compiler does not do for a member of a
+ * structure, and reaches all four through one address, which it does only in the file that
+ * defines them. They lie in the order gSaveState, sError, sInvalid, sSlot. The other files of the
+ * save data read them as one structure at gSaveState. */
 int Save_CheckBackup(void) {
     BackupHeader header;
-    BackupBlock block;
+    SaveBlock block;
     int id;
     int i;
     u32 newest;
@@ -61,27 +48,27 @@ int Save_CheckBackup(void) {
     sSlot = -1;
     if (CARD_IsEnabled() != 0) {
         id = OS_GetLockID();
-        if (id != -3) {
+        if (id != NO_LOCK_ID) {
             Cartridge_LockBackup((u16)id);
             CARD_IdentifyBackup(0x1202);
-            sError |= !ReadBackup(0, &header, sizeof(header));
+            sError |= !readSaveData(0, &header, sizeof(header));
             if (sError == 0) {
-                if (strncmp(header.name, gSaveHeaderMagic, 8) == 0 &&
-                    (u8)((header.version & 0xf0) >> 4) == 2) {
+                if (strncmp(header.name, gSaveHeaderMagic, sizeof(header.name)) == 0 &&
+                    (u8)((header.version & 0xf0) >> 4) == SAVE_FORMAT) {
                     sInvalid = 1;
                     newest = 0;
-                    for (i = 0, address = BLOCK_ADDRESS(0); i < 8 && sError == 0;
+                    for (i = 0, address = SAVE_ADDRESS(0); i < SAVE_SLOTS && sError == 0;
                          address += 0x4000, i++) {
-                        sError |= !ReadBackup(address, &block, sizeof(block));
-                        if (block.magic == BLOCK_MAGIC) {
-                            if (sInvalid && block.length <= BLOCK_BYTES) {
+                        sError |= !readSaveData(address, &block, sizeof(block));
+                        if (block.magic == SAVE_MAGIC) {
+                            if (sInvalid && block.length <= SAVE_BYTES) {
                                 data = Memory_AllocForGroup(block.length, 4, 0);
-                                sError |= !ReadBackup(address + sizeof(block), data, block.length);
-                                if (block.length == BLOCK_BYTES) {
+                                sError |= !readSaveData(address + sizeof(block), data, block.length);
+                                if (block.length == SAVE_BYTES) {
                                     if (block.checksum == Save_GetChecksum(data, block.length)) {
                                         sInvalid = 0;
                                     }
-                                } else if (data->size == BLOCK_BYTES) {
+                                } else if (data->size == SAVE_BYTES) {
                                     if (block.checksum == Save_GetChecksum(data, block.length)) {
                                         sInvalid = 0;
                                     }
@@ -95,25 +82,26 @@ int Save_CheckBackup(void) {
                         }
                     }
                     if (sSlot >= 0 && sInvalid) {
+                        /* No block is good: erase the save slots, the friends and the recipes. */
                         sSlot = -1;
                         MI_CpuFill8(&block, 0, sizeof(block));
-                        for (i = 0; i < 8 && sError == 0; i++) {
-                            sError |= !WriteBackup(BLOCK_ADDRESS(i), &block, sizeof(block));
+                        for (i = 0; i < SAVE_SLOTS && sError == 0; i++) {
+                            sError |= !writeSaveData(SAVE_ADDRESS(i), &block, sizeof(block));
                         }
-                        sError |= !WriteBackup(0x8000, &block, 4);
-                        for (i = 0; i < 50 && sError == 0; i++) {
-                            sError |= !WriteBackup(0x10000 + i * 0x200, &block, 4);
+                        sError |= !writeSaveData(FRIEND_ADDRESS, &block, sizeof(block.magic));
+                        for (i = 0; i < SAVE_RECIPES && sError == 0; i++) {
+                            sError |= !writeSaveData(RECIPE_ADDRESS(i), &block, sizeof(block.magic));
                         }
                     } else {
                         sInvalid = 0;
                     }
                 } else {
-                    strncpy((char *)header.name, (const char *)gSaveHeaderMagic, 8);
-                    header.version = 0x20;
-                    sError |= !WriteBackup(0, &header, sizeof(header));
+                    strncpy((char *)header.name, (const char *)gSaveHeaderMagic, sizeof(header.name));
+                    header.version = SAVE_FORMAT << 4;
+                    sError |= !writeSaveData(0, &header, sizeof(header));
                     MI_CpuFill8(&block, 0, sizeof(block));
-                    for (i = 0; i < 8 && sError == 0; i++) {
-                        sError |= !WriteBackup(BLOCK_ADDRESS(i), &block, sizeof(block));
+                    for (i = 0; i < SAVE_SLOTS && sError == 0; i++) {
+                        sError |= !writeSaveData(SAVE_ADDRESS(i), &block, sizeof(block));
                     }
                 }
             }

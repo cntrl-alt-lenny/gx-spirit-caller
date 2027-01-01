@@ -6,6 +6,79 @@ static inline int GetId(const void *entry) {
     return ((const CardEntry *)entry)->id;
 }
 
+/* Adds copies of a card to a list, at its place by card number; nothing to do for NO_LIST. */
+static inline void AddCopies(CardStore *store, int to, CardEntry *key, int card, int amount) {
+    int count;
+    CardEntry *entries;
+    int index;
+    int i;
+
+    switch (to) {
+    case LIST_TRUNK:
+        entries = store->trunk;
+        break;
+    case LIST_DECK:
+        entries = store->deckCards;
+        break;
+    case LIST_SIDE:
+        entries = store->sideCards;
+        break;
+    case LIST_FUSION:
+        entries = store->fusionCards;
+        break;
+    case LIST_RELATED:
+        entries = store->relatedCards;
+        break;
+    default:
+        return;
+    }
+    count = store->counts[to];
+    index = 0;
+    if (count > 0) {
+        index = Array_FindSorted(key, entries, count, sizeof(CardEntry), Ov006_CompareEntries);
+    }
+    if (index >= count) {
+        if (count == 0) {
+            entries[0].id = card;
+            entries[0].amount = amount;
+            store->counts[to] = 1;
+        } else {
+            index = gSharedState.searchPlace;
+            if (entries[index].id < card) {
+                while (index < count - 1 && GetId(&entries[index + 1]) < card) {
+                    index++;
+                }
+                for (i = count - 1; i >= index + 1; i--) {
+                    entries[i + 1].all = entries[i].all;
+                }
+                index++;
+            } else {
+                while (index > 0 && GetId(&entries[index - 1]) > card) {
+                    index--;
+                }
+                for (i = count - 1; i >= index; i--) {
+                    entries[i + 1].all = entries[i].all;
+                }
+            }
+            entries[index].id = card;
+            entries[index].amount = amount;
+            store->counts[to] = count + 1;
+        }
+        store->amounts[to] += amount;
+    } else {
+        CardEntry *entry = &entries[index];
+        int oldAmount = entry->amount;
+
+        if (oldAmount + amount >= MAX_AMOUNT) {
+            store->amounts[to] += MAX_AMOUNT - oldAmount;
+            entry->amount = MAX_AMOUNT;
+        } else {
+            entry->amount = oldAmount + amount;
+            store->amounts[to] += amount;
+        }
+    }
+}
+
 /* Moves copies of a card between two lists, which stay sorted by card number. From NO_LIST the
  * copies come out of nothing. Returns 0 when there are not enough and anyCard is not set. */
 int Ov006_MoveCards(CardStore *store, int to, int from, int card, int amount) {
@@ -69,70 +142,6 @@ int Ov006_MoveCards(CardStore *store, int to, int from, int card, int amount) {
     }
 
 addCopies:
-    switch (to) {
-    case LIST_TRUNK:
-        entries = store->trunk;
-        break;
-    case LIST_DECK:
-        entries = store->deckCards;
-        break;
-    case LIST_SIDE:
-        entries = store->sideCards;
-        break;
-    case LIST_FUSION:
-        entries = store->fusionCards;
-        break;
-    case LIST_RELATED:
-        entries = store->relatedCards;
-        break;
-    default:
-        goto done;
-    }
-    count = store->counts[to];
-    index = 0;
-    if (count > 0) {
-        index = Array_FindSorted(&key, entries, count, sizeof(CardEntry), Ov006_CompareEntries);
-    }
-    if (index >= count) {
-        if (count == 0) {
-            entries[0].id = card;
-            entries[0].amount = amount;
-            store->counts[to] = 1;
-        } else {
-            index = gSharedState.searchPlace;
-            if (entries[index].id < card) {
-                while (index < count - 1 && GetId(&entries[index + 1]) < card) {
-                    index++;
-                }
-                for (i = count - 1; i >= index + 1; i--) {
-                    entries[i + 1].all = entries[i].all;
-                }
-                index++;
-            } else {
-                while (index > 0 && GetId(&entries[index - 1]) > card) {
-                    index--;
-                }
-                for (i = count - 1; i >= index; i--) {
-                    entries[i + 1].all = entries[i].all;
-                }
-            }
-            entries[index].id = card;
-            entries[index].amount = amount;
-            store->counts[to] = count + 1;
-        }
-        store->amounts[to] += amount;
-    } else {
-        CardEntry *entry = &entries[index];
-        int oldAmount = entry->amount;
-
-        if (oldAmount + amount >= MAX_AMOUNT) {
-            store->amounts[to] += MAX_AMOUNT - oldAmount;
-            entry->amount = MAX_AMOUNT;
-        } else {
-            entry->amount = oldAmount + amount;
-            store->amounts[to] += amount;
-        }
-    }
-done:
+    AddCopies(store, to, &key, card, amount);
     return 1;
 }

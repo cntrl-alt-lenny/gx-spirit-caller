@@ -15,11 +15,9 @@
 #include "memory.h"
 #include "matrix44.h"
 #include "model_palette.h"
+#include "hw_registers.h"
 
-/* The matrix stack of the 3D engine. */
-#define REG_MTX_MODE (*(volatile int *)0x04000440)
-#define REG_MTX_STORE (*(volatile int *)0x0400044c)
-#define REG_MTX_IDENTITY (*(volatile int *)0x04000454)
+/* The matrix stack of the 3D engine: what REG_MTX_MODE chooses. */
 enum { MTX_MODE_POSITION = 1, MTX_MODE_POSITION_VECTOR = 2, MTX_MODE_TEXTURE = 3 };
 
 #define SCALE_ONE 0x1000

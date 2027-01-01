@@ -7,11 +7,6 @@
 #include "game/save.h"
 #include "game/card_files.h"
 
-/*
- * File_Read  reads
- * Sound_FadeOut  fades a group of sounds out
- * rand  rand
- */
 /* The quiz: its screens, the ten rounds and the result.
  *
  * The lower screen shows the answers and is touched; it belongs to the main engine. The upper
@@ -128,6 +123,7 @@ enum {
     SOUND_QUIZ_YES = 0xbd,
     SOUND_QUIZ_NO = 0xbe
 };
+#define MUSIC_QUIZ 0x1b
 
 /* The two spirits that help in a quiz. Spirit numbers start at 1. */
 enum { SPIRIT_MORE_TIME = 2, SPIRIT_EASIER = 8 };
@@ -180,7 +176,7 @@ typedef struct {
 
 #define EXTENDED_SLOT(n) ((n) << 14)
 
-#define ACTIVE_SPIRIT(save) (((save).looks & 0x1f00000) >> 20)
+#define ACTIVE_SPIRIT(save) (((save).looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT)
 
 /* Defined here because the compiler reaches the later ones through the first, which it only does
  * for variables of the same file. */
@@ -273,7 +269,7 @@ int Ov020_ReadQuizText(int question, int part, char *dest) {
         Ov020_MakeQuizPath(path, part + QUIZ_FILE_TEXTS);
         FS_OpenFile(&file, path);
         FS_SeekFile(&file, offset, 0);
-        DC_FlushRange(dest, 0x200);
+        DC_FlushRange(dest, 0x200);         /* always 0x200 bytes, whatever the size */
         File_Read(&file, dest, size);
         FS_CloseFile(&file);
     }
@@ -326,14 +322,14 @@ u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell,
         u32 i;
         if (priority >= 0 && priority != ((sprite->attr2 & ATTR2_PRIORITY_MASK) >> 10)) {
             for (i = 0; i < count; i++, sprite++) {
-                sprite->attr2 = (sprite->attr2 & ~ATTR2_PRIORITY_MASK) | (priority << 10);
+                sprite->attr2 = (sprite->attr2 & ~ATTR2_PRIORITY_MASK) | ATTR2_PRIORITY(priority);
             }
         }
         sprite = *out;
         if (palette >= 0 && palette != ((sprite->attr2 & ATTR2_PALETTE_MASK) >> 12)) {
             for (i = 0; i < count; i++, sprite++) {
                 sprite->attr2 &= ~ATTR2_PALETTE_MASK;
-                sprite->attr2 |= palette << 12;
+                sprite->attr2 |= ATTR2_PALETTE(palette);
             }
         }
     }
@@ -350,12 +346,12 @@ void Ov020_LoadCursorBg(void) {
     load.flags = (load.flags & ~LAYER_MASK) | LAYER_BG2;
     load.placement = load.placement & ~EXTENDED_SLOT(7);
     load.file = file;
-    load.tileOffset = 0x20;
-    load.paletteOffset = CURSOR_PALETTE * 0x20;
+    load.tileOffset = TILE_SIZE;
+    load.paletteOffset = CURSOR_PALETTE * PALETTE_SIZE;
     load.flags = load.flags & ~EXTENDED_PALETTE;
     GraphicsLoad_Run(&load);
     Memory_Free(file);
-    MIi_CpuCopy16(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.cursorColours, 0x20);
+    MIi_CpuCopy16(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.cursorColours, PALETTE_SIZE);
 }
 
 /* Puts the cursor on an answer, or on its way there. Its colours cycle when time is short. */
@@ -380,7 +376,7 @@ void Ov020_UpdateCursor(int answer) {
     REG_BG2OFS = ((-y << 16) & 0x01ff0000) | 0x1fc;
 
     if (!q->timeIsShort) {
-        MIi_CpuCopy16(q->cursorColours, BG_PALETTE(CURSOR_PALETTE), 0x20);
+        MIi_CpuCopy16(q->cursorColours, BG_PALETTE(CURSOR_PALETTE), PALETTE_SIZE);
     } else {
         q->hueTimer -= ONE_FRAME;
         if (q->hueTimer < 0) {
@@ -910,10 +906,10 @@ int Ov020_InitQuiz(void) {
     MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
     GX_DisableBankForLCDC();
     NNS_G2dInitAnimCtrl(&gOv020_Quiz.unusedControl);
-    MIi_CpuClearFast(ATTR0_HIDDEN, (void *)0x07000000, 0x400);
-    MIi_CpuClearFast(ATTR0_HIDDEN, (void *)0x07000400, 0x400);
-    MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
-    MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
+    MIi_CpuClearFast(ATTR0_HIDDEN, MAIN_OAM, OAM_SIZE);
+    MIi_CpuClearFast(ATTR0_HIDDEN, SUB_OAM, OAM_SIZE);
+    MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
+    MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
     GX_SetBankForBG(VRAM_A);
     GX_SetBankForOBJ(VRAM_B);
     GX_SetBankForSubBG(VRAM_C);
@@ -945,8 +941,8 @@ int Ov020_InitQuiz(void) {
     CardData_SetWork(&gOv020_Quiz.gameText);
     gOv020_Quiz.gameText.language = gSave.language;
     CardData_Load(gOv020_Quiz.gameText.language);
-    SpriteList_Create(1);
-    SpriteList_Create(2);
+    SpriteList_Create(ENGINE_MAIN);
+    SpriteList_Create(ENGINE_SUB);
 
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
@@ -955,7 +951,8 @@ int Ov020_InitQuiz(void) {
     G2d_ReserveSpriteSlots(&gOv020_Quiz.screens[1].manager, 0, 128, 1);
     gOv020_Quiz.phase = PHASE_FADE_IN;
 
-    /* With the right spirit some rounds have three answers instead of four. */
+    /* With the right spirit some rounds have three answers instead of four: 3, 5 or 10 rounds
+     * for the saved level 0, 1 or 2, which is shown as 1 to 3. */
     easyRounds = 0;
     if (ACTIVE_SPIRIT(gSave) == SPIRIT_EASIER) {
         if (gSave.spiritStates[SPIRIT_EASIER - 1].level != 1) {
@@ -1113,8 +1110,8 @@ int Ov020_LoadQuizGraphics(void) {
     Ov020_LoadUpperBg();
     gOv020_Quiz.phaseLength = FRAMES(30);
     gOv020_Quiz.phaseTimer = FRAMES(30);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     return 1;
 }
 
@@ -1161,13 +1158,13 @@ int Ov020_FadeInQuiz(void) {
         q->phaseTimer = 0;
     }
     brightness = -(q->phaseTimer << 4) / q->phaseLength;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (q->phaseTimer == 0) {
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
         q->phase = PHASE_CLEAR;
-        Sound_PlayMusic(0x1b, 1, 0, -1);
+        Sound_PlayMusic(MUSIC_QUIZ, 1, 0, -1);
         done = 1;
     }
     return done;
@@ -1236,7 +1233,7 @@ int Ov020_RunQuizRounds(void) {
                     q->moveTimer = FRAMES(10);
                     q->answerTouched = 1;
                     touchHandled = 1;
-                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                    PLAY_SOUND(SOUND_CURSOR);
                 }
             }
         } else if (Touch_IsHeldRaw()) {
@@ -1249,7 +1246,7 @@ int Ov020_RunQuizRounds(void) {
                     q->moveLength = FRAMES(10);
                     q->moveTimer = FRAMES(10);
                     q->answerTouched = 1;
-                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                    PLAY_SOUND(SOUND_CURSOR);
                 }
             }
         } else if (Touch_IsReleased()) {
@@ -1273,13 +1270,13 @@ int Ov020_RunQuizRounds(void) {
                     q->cursor++;
                     q->moveLength = FRAMES(10);
                     q->moveTimer = FRAMES(10);
-                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                    PLAY_SOUND(SOUND_CURSOR);
                 } else if ((gKeys.held & KEY_UP) && q->cursor > 0) {
                     q->previousCursor = q->cursor;
                     q->cursor--;
                     q->moveLength = FRAMES(10);
                     q->moveTimer = FRAMES(10);
-                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                    PLAY_SOUND(SOUND_CURSOR);
                 }
             }
         }
@@ -1290,7 +1287,7 @@ int Ov020_RunQuizRounds(void) {
     if (q->turnPage == 1) {
         Ov020_HideQuestion();
         q->questionPage = Ov020_ShowQuestionPage(q->questionPage + 1);
-        Sound_PlayEffect(SOUND_CARD_OPEN, -1, 0, 1);
+        PLAY_SOUND(SOUND_CARD_OPEN);
     }
 
     out[0] = q->screens[0].sprites;
@@ -1322,7 +1319,7 @@ int Ov020_RunQuizRounds(void) {
         q->phaseTimer -= ONE_FRAME;
         if (q->phaseTimer <= 0) {
             q->phaseDone = 1;
-            Sound_PlayEffect(SOUND_QUESTION1, -1, 0, 1);
+            PLAY_SOUND(SOUND_QUESTION1);
         }
         break;
     case PHASE_FILL_TIME:
@@ -1331,7 +1328,7 @@ int Ov020_RunQuizRounds(void) {
             q->timeLeft = q->timeLimit;
             q->phaseTimer -= ONE_FRAME;
             if (q->phaseTimer <= 0) {
-                Sound_PlayEffect(SOUND_QUESTION2, -1, 0, 1);
+                PLAY_SOUND(SOUND_QUESTION2);
                 q->phaseDone = 1;
             }
         }
@@ -1370,7 +1367,7 @@ int Ov020_RunQuizRounds(void) {
             q->timeIsShort = 1;
         }
         if (previous != current && q->timeIsShort == 1) {
-            Sound_PlayEffect(SOUND_HURRY, -1, 0, 1);
+            PLAY_SOUND(SOUND_HURRY);
         }
         if (q->timeLeft < 0) {
             q->phaseDone = 1;
@@ -1403,14 +1400,14 @@ int Ov020_RunQuizRounds(void) {
                 if (q->answers[q->round - 1][i] > LAST_RIGHT_ANSWER) {
                     Ov020_ShowAnswerDimmed(q->answerCounts[q->round - 1], i);
                     if (i == q->chosen[q->round - 1]) {
-                        Sound_PlayEffect(SOUND_QUIZ_NO, -1, 0, 1);
+                        PLAY_SOUND(SOUND_QUIZ_NO);
                     }
                 } else if (i == q->chosen[q->round - 1]) {
-                    Sound_PlayEffect(SOUND_QUIZ_YES, -1, 0, 1);
+                    PLAY_SOUND(SOUND_QUIZ_YES);
                 }
             }
             if (q->chosen[q->round - 1] == NO_ANSWER) {
-                Sound_PlayEffect(SOUND_QUIZ_NO, -1, 0, 1);
+                PLAY_SOUND(SOUND_QUIZ_NO);
             }
         }
         for (i = 0; i < q->answerCounts[q->round - 1]; i++) {
@@ -1563,7 +1560,7 @@ int Ov020_RunQuizRounds(void) {
             q->phase = PHASE_ANSWERS;
             break;
         case PHASE_ANSWERS: {
-            int extra;
+            int extra;      /* 180, 360 or 720 more frames, by the level of the spirit */
             q->cursorVisible = 1;
             if (ACTIVE_SPIRIT(gSave) != SPIRIT_MORE_TIME) {
                 extra = 0;
@@ -1588,7 +1585,7 @@ int Ov020_RunQuizRounds(void) {
                 q->cursorVisible = 0;
             } else {
                 q->chosen[q->round - 1] = q->cursor;
-                Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
+                PLAY_SOUND(SOUND_DECIDE);
             }
             setPhaseLength(FRAMES(90));
             q->phase = PHASE_CHOSEN;
@@ -1608,8 +1605,8 @@ int Ov020_RunQuizRounds(void) {
         case PHASE_RESULT:
             q->phase = PHASE_FADE_OUT;
             setPhaseLength(FRAMES(60));
-            Sound_FadeOut(0x08f00000, 60);
-            Sound_FadeOut(0x08f00003, 60);
+            Sound_FadeOut(SOUND_GROUP(0), 60);
+            Sound_FadeOut(SOUND_GROUP(3), 60);
             done = 1;
             break;
         }
@@ -1648,13 +1645,13 @@ int Ov020_FadeOutQuiz(void) {
         q->phaseTimer = 0;
     }
     brightness = -16 - -(q->phaseTimer << 4) / q->phaseLength;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (!q->phaseTimer) {
         setPlanes(0);
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
         REG_DB_DISPCNT &= ~PLANES_MASK;
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
         done = 1;
     }
     return done;

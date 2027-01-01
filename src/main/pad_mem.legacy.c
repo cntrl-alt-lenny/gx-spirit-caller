@@ -1,4 +1,5 @@
-/* pad_mem: Family G conditional fill. */
+/* Writes `value` from `dst` on until `minimum` bytes are there, of which `used` are already. Returns
+ * the new end. */
 #include <nitro/mi.h>
 
 int pad_mem(int value, unsigned minimum, int dst, unsigned used) {

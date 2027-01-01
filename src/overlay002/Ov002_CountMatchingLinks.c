@@ -31,7 +31,7 @@ int Ov002_CountMatchingLinks(
         }
         if (requireEnabled) {
             Ov002Slot *source = &SLOT(sourcePlayer, sourceSlot);
-            if ((source->flags >> 6) & 1) {
+            if ((source->flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
                 continue;
             }
         }

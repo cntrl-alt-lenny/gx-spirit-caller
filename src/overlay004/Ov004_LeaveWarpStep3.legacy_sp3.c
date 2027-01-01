@@ -17,7 +17,7 @@ void Ov004_LeaveWarpStep3(void) {
     Ov004_FreeDisplayCanvas(UI_BOTTOM);
     if (gOv004_WarpStep3Result == 0) {
         Ov004_CloseTopMessage();
-        Ov004_HideLayers(UI_TOP, 1);
+        Ov004_HideLayers(UI_TOP, UI_BG0);
     }
     Ov004_EndWarp();
     if (gOv004_WarpStep3Result == 0) {

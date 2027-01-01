@@ -1,8 +1,4 @@
-/* GsServer_GetAddress: u32 getter at offset 0x0.
- *
- *     ldr r0, [r0, #0x0]
- *     bx  lr
- */
+/* The network address of a server, the first member of its record. */
 
 int GsServer_GetAddress(void *p) {
     return *(int *)p;

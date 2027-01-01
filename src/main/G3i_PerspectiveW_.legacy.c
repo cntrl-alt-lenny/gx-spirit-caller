@@ -1,4 +1,5 @@
 #include "game/display_load.h"
+#include "game/hw_registers.h"
 #include "game/runtime_math.h"
 #include <nitro/fx_div.h>
 
@@ -17,11 +18,11 @@ void G3i_PerspectiveW_(int a, int b, int aspect, int nearz, int farz, int scale,
     if (scale != 0x1000) {
         cot = (cot * scale) / 0x1000;
     }
-    *(u64 *)0x04000290 = (u64)(unsigned int)cot << 32;
-    *(u64 *)0x04000298 = (unsigned int)aspect;
+    REG_DIV_NUMER = (u64)(unsigned int)cot << 32;
+    REG_DIV_DENOM = (unsigned int)aspect;
     if (load) {
-        *(int *)0x04000440 = 0;
-        port = (int *)0x04000458;
+        REG_MTX_MODE = 0;
+        port = (int *)REG_ADDR_MTX_LOAD_4X4;
     }
     if (out) {
         out[1] = 0;
@@ -38,8 +39,8 @@ void G3i_PerspectiveW_(int a, int b, int aspect, int nearz, int farz, int scale,
         out[15] = 0;
     }
     x = FX_GetDivResult();
-    *(u64 *)0x04000290 = 0x100000000000ULL;
-    *(u64 *)0x04000298 = (unsigned int)(nearz - farz);
+    REG_DIV_NUMER = 0x100000000000ULL;
+    REG_DIV_DENOM = (unsigned int)(nearz - farz);
     if (load) {
         *port = x;
         *port = 0;

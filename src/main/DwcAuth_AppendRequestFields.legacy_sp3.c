@@ -4,8 +4,6 @@
 #include <nitro/os_format.h>
 #include "game/dwc_http.h"
 
-/* Runtime_GetStringLength  the length of a text */
-
 /* Adds the device's form fields and two headers to the request. Returns 1, or 0 on failure. */
 int DwcAuth_AppendRequestFields(DwcHttp *http, const DwcAuthDeviceFields *fields, int withSsid) {
     char text[0x21];

@@ -1,23 +1,22 @@
 #include "game/display_load.h"
-
-typedef unsigned int u32;
+#include "game/hw_registers.h"
 
 void G3X_InitMtxStack(void) {
     int a;
     int b;
-    *(u32 *)0x04000600 |= 0x8000;
+    REG_GXSTAT |= GXSTAT_STACK_ERROR;
     do {
     } while (G3X_GetMtxStackLevelPV(&a) != 0);
     do {
     } while (G3X_GetMtxStackLevelPJ(&b) != 0);
-    *(u32 *)0x04000440 = 3;
-    *(u32 *)0x04000454 = 0;
-    *(u32 *)0x04000440 = 0;
+    REG_MTX_MODE = 3;
+    REG_MTX_IDENTITY = 0;
+    REG_MTX_MODE = 0;
     if (b != 0) {
-        *(u32 *)0x04000448 = b;
+        REG_MTX_POP = b;
     }
-    *(u32 *)0x04000454 = 0;
-    *(u32 *)0x04000440 = 2;
-    *(u32 *)0x04000448 = a;
-    *(u32 *)0x04000454 = 0;
+    REG_MTX_IDENTITY = 0;
+    REG_MTX_MODE = 2;
+    REG_MTX_POP = a;
+    REG_MTX_IDENTITY = 0;
 }

@@ -1,8 +1,12 @@
 #include "game/card_file_data.h"
 #include "game/card_properties.h"
+#include "game/link_kind.h"
 #include "game/wifi_link.h"
 #include "game/card_text.h"
 #include <runtime/stdio.h>
+
+/* The brackets of the line with the type and the kind of a monster. */
+enum { TEXT_TYPE_LINE_OPEN = 525, TEXT_TYPE_LINE_CLOSE = 526 };
 
 /* The background holds the scrolling name and the link indicator. The foreground
  * adds the card details, with one more line of description drawn each frame. */
@@ -13,49 +17,49 @@ int CardText_Draw(void) {
     if (gCardText.visible == 0) {
         return 0;
     }
-    if (Link_GetKind() != 0) {
+    if (Link_GetKind() != LINK_NONE) {
         u16 *map = Layer_GetMap(gCardText.background);
-        int tile = ((Link_GetSignalStrength() << 2) + 1) | 0x5000;
+        int tile = ((Link_GetSignalStrength() << 2) + 1) | MAP_PALETTE(5);
 
-        map[30] = tile;
-        map[31] = tile + 1;
-        map[62] = tile + 2;
-        map[63] = tile + 3;
+        map[MAP_AT(30, 0)] = tile;
+        map[MAP_AT(31, 0)] = tile + 1;
+        map[MAP_AT(30, 1)] = tile + 2;
+        map[MAP_AT(31, 1)] = tile + 3;
     }
     if (gCardText.hasCard == 0) {
         if (Layer_IsSubBackground(gCardText.background) != 0) {
-            u32 old = REG_DB_DISPCNT & 0x1f00;
+            u32 old = REG_DB_DISPCNT & PLANES_MASK;
             int planes = Layer_GetBackgroundPlaneBit(gCardText.background);
             int details = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
             planes |= ~details & (old >> 8);
-            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | (planes << 8);
+            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes);
         } else {
-            u32 old = REG_DISPCNT & 0x1f00;
+            u32 old = REG_DISPCNT & PLANES_MASK;
             int planes = Layer_GetBackgroundPlaneBit(gCardText.background);
             int details = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
             planes |= ~details & (old >> 8);
-            REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (planes << 8);
+            REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes);
         }
         return 0;
     }
     if (Layer_IsSubBackground(gCardText.background) != 0) {
-        u32 old = REG_DB_DISPCNT & 0x1f00;
+        u32 old = REG_DB_DISPCNT & PLANES_MASK;
         int planes = Layer_GetBackgroundPlaneBit(gCardText.background);
         int details = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
         planes = planes | details;
         planes |= old >> 8;
-        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | (planes << 8);
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes);
     } else {
-        u32 old = REG_DISPCNT & 0x1f00;
+        u32 old = REG_DISPCNT & PLANES_MASK;
         int planes = Layer_GetBackgroundPlaneBit(gCardText.background);
         int details = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
         planes = planes | details;
         planes |= old >> 8;
-        REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (planes << 8);
+        REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes);
     }
     if (gCardText.nameWidth > gCardText.availableWidth) {
         int end = gCardText.nameWidth;
@@ -74,7 +78,7 @@ int CardText_Draw(void) {
                 (Layer_GetMap(gCardText.background) + offset)[x] = x + tile;
             }
             tile += 64;
-            offset += 32;
+            offset += MAP_COLUMNS;
         }
     }
     tiles = (char *)Layer_GetTiles(gCardText.foreground) + 0x4e0;
@@ -103,15 +107,16 @@ int CardText_Draw(void) {
                 } else {
                     typeName = Card_GetTypeName(type);
                 }
-                prefix = DialogText_Get(525);
+                prefix = DialogText_Get(TEXT_TYPE_LINE_OPEN);
                 kindName = Card_GetKindName(kind);
-                sprintf(heading, gCardTextTypeLineFormat, prefix, typeName, kindName, DialogText_Get(526));
+                sprintf(heading, gCardTextTypeLineFormat, prefix, typeName, kindName,
+                    DialogText_Get(TEXT_TYPE_LINE_CLOSE));
                 Text_DrawWithOutline(&gCardText.description, heading, tiles + 0x2000, 2, 4, 12);
             }
             gCardText.description.flags |= TEXT_ONE_LINE;
             gCardText.description.rest = Card_ReadText(gCardText.id);
         }
-        Text_WriteMap(&gCardText.description, Layer_GetMap(gCardText.foreground) + 3 * 32 + 12,
+        Text_WriteMap(&gCardText.description, Layer_GetMap(gCardText.foreground) + MAP_AT(12, 3),
             0x127, 1);
         gCardText.phase++;
         break;

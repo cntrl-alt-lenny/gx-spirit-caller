@@ -52,7 +52,11 @@ extern u32 Card_GetKind(int id);
 extern u32 Card_GetAttribute(int id);
 extern int Card_GetFrame(int id);
 
-enum { CARD_MARK_OBTAINED = 0, CARD_MARK_NEW = 3 };
+/* Save.cardMarks, by number of the bit. */
+enum {
+    CARD_MARK_OBTAINED, CARD_MARK_PICTURE_LOADED, CARD_MARK_DUEL_USE, CARD_MARK_NEW, CARD_MARK_LIST,
+    CARD_MARK_PACK, CARD_MARK_PASSWORD, CARD_MARK_OLD_GAME_TRADE
+};
 extern int Card_HasMark(int id, int bit);
 extern void Card_SetMark(int id, int bit, int enabled);
 extern void Card_SetObtained(int id, int enabled);

@@ -20,8 +20,8 @@ void Sound_ResetState(void) {
         gSound_MusicEntries[i] = 0;
     }
     category = gSoundCategoryVolumes;
-    for (i = 0; i < 3; i++, category++) {
-        Sound_SetFaderValue(&category->ramp, 127);
+    for (i = 0; i < SOUND_CATEGORY_COUNT; i++, category++) {
+        Sound_SetFaderValue(&category->ramp, SOUND_VOLUME_MAX);
         gSoundCategoryVolumes[i].scale = 127;
     }
     entry = gSoundEntries;

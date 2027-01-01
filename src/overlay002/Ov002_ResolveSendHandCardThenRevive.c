@@ -6,8 +6,8 @@
 #include "game/ov002_resolve_summon.h"
 #include "game/ov002_slot_effects.h"
 
-/* The 0x7f path forwards r1 as in Ov002_ResolveSummonOrBranchByStoredType. */
-
+/* Sends one card from the hand to the Graveyard, if a copy is there that Parasite Paracide does not
+ * mark, then revives the target. */
 int Ov002_ResolveSendHandCardThenRevive(Ov002Effect *self, Ov002Effect *arg) {
     Ov002CardWord *card;
     u32 i;

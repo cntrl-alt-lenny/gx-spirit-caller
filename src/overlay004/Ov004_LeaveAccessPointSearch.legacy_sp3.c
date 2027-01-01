@@ -17,7 +17,7 @@ void Ov004_LeaveAccessPointSearch(void) {
     Ov004_FreeDisplayCanvas(UI_BOTTOM);
     Ov004_CloseTopMessage();
     Ov004_HideLayers(UI_TOP, UI_BG0);
-    Ov004_HideLayers(UI_BOTTOM, 0x15);
+    Ov004_HideLayers(UI_BOTTOM, UI_SCREEN_LAYERS);
     if (gOv004_AccessPointSearchResult != 1) {
         Ov004_FreeNetworks();
         Ov004_LoadProfile(Ov004_GetProfile()->slot);

@@ -10,15 +10,15 @@ int RTC_GetTimeAsync(void *time, void (*callback)(int result, int arg), int arg)
     int saved = OS_DisableIrq();
     if (gRtcState.busy != 0) {
         OS_RestoreIrq(saved);
-        return 1;
+        return RTC_RESULT_BUSY;
     }
     gRtcState.busy = 1;
     OS_RestoreIrq(saved);
-    gRtcState.command = 1;
+    gRtcState.command = RTC_REQUEST_TIME;
     gRtcState.pending = 0;
     gRtcState.out = time;
     gRtcState.callback = callback;
     gRtcState.arg = arg;
     int result = RTCi_ReadRawTimeAsync();
-    return (result != 0) ? 0 : 3;
+    return (result != 0) ? RTC_RESULT_OK : RTC_RESULT_SEND_FAILED;
 }

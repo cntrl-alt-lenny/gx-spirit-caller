@@ -44,13 +44,13 @@ int Ov006_UpdateListCards(ListPage *page) {
             if (amount == 0) {
                 flags |= OBJECT_OFF;
             }
-            sprite = Script_FindObject(page->script, OBJECT_SPRITE, ring + 3);
+            sprite = Script_FindObject(page->script, OBJECT_SPRITE, ring + LIST_SPRITE_FIRST_CARD);
             if (page->list == LIST_RELATED) {
-                x = j * 23 + 14;
-                y = i * 32 + 86;
+                x = j * LIST_CARD_STEP + 14;
+                y = i * LIST_ROW_STEP + 86;
             } else {
-                x = j * 23 + 14;
-                y = i * 32 + 54;
+                x = j * LIST_CARD_STEP + 14;
+                y = i * LIST_ROW_STEP + 54;
             }
             ScriptObject_SetValue(sprite, VALUE_PICTURE, index + 1);
             ScriptObject_SetValue(sprite, VALUE_X, x);
@@ -69,7 +69,7 @@ int Ov006_UpdateListCards(ListPage *page) {
     if (page->list == LIST_RELATED) {
         index = columns * rows;
         picture = page->relatedTo;
-        sprite = Script_FindObject(page->script, OBJECT_SPRITE, index + 3);
+        sprite = Script_FindObject(page->script, OBJECT_SPRITE, index + LIST_SPRITE_FIRST_CARD);
         ScriptObject_SetValue(sprite, VALUE_PICTURE, index + 1);
         ScriptObject_SetValue(sprite, VALUE_X, 14);
         ScriptObject_SetValue(sprite, VALUE_Y, 54);
@@ -79,7 +79,9 @@ int Ov006_UpdateListCards(ListPage *page) {
         OS_SPrintf(page->cardPaths[index], gOv006_PathSmallCard, picture);
     }
     for (i = index + 1; i < LIST_ROWS * LIST_COLUMNS; i++) {
-        ScriptObject_SetValue(Script_FindObject(page->script, OBJECT_SPRITE, i + 3), VALUE_FLAGS, 0);
+        ScriptObject_SetValue(
+            Script_FindObject(page->script, OBJECT_SPRITE, i + LIST_SPRITE_FIRST_CARD),
+            VALUE_FLAGS, 0);
     }
     page->rowsToLoad = 0;
     page->keepPictures = 0;

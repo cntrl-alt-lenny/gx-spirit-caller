@@ -1,11 +1,8 @@
 #include "game/card_properties.h"
 #include "game/ov009_core.h"
 
-/* Card_WasObtained  not 0: the player has obtained it */
-
-/* Card_GetPack  packs start at 1 and cards without a pack give 0. */
-
-/* Allow cards previously obtained or from a pack marked at least 80% collected. */
+/* Allow cards previously obtained or from a pack marked at least 80% collected. Packs count from
+ * 1; a card without a pack has 0. */
 int Ov009_IsCardAvailable(Keypad *keypad, int card) {
     int pack = Card_GetPack(card);
 

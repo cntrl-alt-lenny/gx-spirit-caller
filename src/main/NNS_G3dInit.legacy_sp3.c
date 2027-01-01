@@ -1,11 +1,11 @@
-/* NNS_G3dInit: G3X_Init(); NNS_G3dGlbInit(); set MMIO 0x04000600 top bits
- * to 0b10. legacy_sp3 tier (1.2/sp4). */
+/* Starts the 3D library. The geometry engine then raises its interrupt when its queue is empty. */
 #include "game/display_load.h"
+#include "game/hw_registers.h"
 #include "game/model_resources.h"
 #include <nnsys/g3d_glb.h>
 
 void NNS_G3dInit(void) {
-    volatile unsigned *reg = (volatile unsigned *)0x04000600;
+    volatile unsigned *reg = &REG_GXSTAT;
 
     G3X_Init();
     NNS_G3dGlbInit();

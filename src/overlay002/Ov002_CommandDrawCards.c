@@ -1,6 +1,7 @@
 #include "game/ov002_card_word.h"
 #include "game/ov002_command.h"
 #include "game/ov002_screen.h"
+#include "game/ov002_buttons.h"
 #include "game/ov002_piles.h"
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_slot_stats.h"
@@ -27,14 +28,14 @@ void Ov002_CommandDrawCards(void) {
             return;
         }
         COMMAND_QUEUE.step++;
-        /* Phase 7 is set before the first turn: a draw without a reason leaves out 0x3f. */
-        if (DUEL.phase == 7 && hasReason == 0) {
+        /* No phase is set before the first turn: a draw without a reason sends no notice. */
+        if (DUEL.phase == PHASE_BAR_NONE && hasReason == 0) {
             return;
         }
-        Ov002_StartScreenCommand(0x3f, player, COMMAND.b, hasReason);
+        Ov002_StartScreenCommand(SCREEN_NOTICE_DRAW, player, COMMAND.b, hasReason);
         break;
     case 1:
-        if (Ov002_IsScreenCommandBusy(0x3f)) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_NOTICE_DRAW)) {
             return;
         }
         if (DUEL.players[player & 1].deckCount == 0) {
@@ -64,7 +65,7 @@ void Ov002_CommandDrawCards(void) {
             return;
         }
         if ((DUEL.flags >> 2) & 1) {
-            Ov002_SetPlayerFlag(player, 2, 1);
+            Ov002_SetPlayerFlag(player, PLAYER_HAND_SHOWN_BIT, 1);
         }
         COMMAND_QUEUE.active = 0;
         break;

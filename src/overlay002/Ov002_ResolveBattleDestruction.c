@@ -17,7 +17,11 @@ extern int Card_IsToken(int id);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 
-/* Resolve destroyed monsters from the saved slots. Surviving effects use the live field. */
+/* Destroys the monsters that lost the battle; a destroyed one is read from its saved slot. Returns 1
+ * when it is over. 0: two monsters that may destroy themselves. 1: marks for the winner, such as a
+ * level up. 2: send the attacker, then the target, to the Graveyard, the removed cards or the Deck,
+ * and trigger the winner and its links; then used Union replacements, and effects that destroy a
+ * monster that survived. */
 int Ov002_ResolveBattleDestruction(int player) {
     int shuffleMask, i;
     int other = BATTLE.other;

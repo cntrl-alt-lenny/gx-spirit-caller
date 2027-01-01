@@ -21,11 +21,12 @@ enum {
 };
 
 /* Run the common commands until the object must wait (1) or its own command
- * handler must take over (0). SET and COPY leave shared values 28 to 31 alone. */
+ * handler must take over (0). */
 int ScriptObject_RunCommand(ScriptObjectState *object) {
     int stop = 0;
     int finished = 0;
     u32 *start = object->pc;
+    /* target, destination: the index of the value to write; branch: SC_BRANCH_... */
     int target, destination, branch;
     u32 word;
     int i;
@@ -68,7 +69,7 @@ int ScriptObject_RunCommand(ScriptObjectState *object) {
             target = (word >> 16) & 0xff;
             if (target >= SCRIPT_SHARED_VALUES) {
                 ScriptObject_WriteLocalValue(object, target - SCRIPT_SHARED_VALUES, (u16)word);
-            } else if (target < 28) {
+            } else if (target < SCRIPT_WRITABLE_SHARED_VALUES) {
                 Script_SetSharedValue(target, (u16)word);
             }
             object->pc++;
@@ -82,7 +83,7 @@ int ScriptObject_RunCommand(ScriptObjectState *object) {
             if (destination >= SCRIPT_SHARED_VALUES) {
                 ScriptObject_WriteLocalValue(object, destination - SCRIPT_SHARED_VALUES,
                     ScriptObject_ReadOperand(object, OPERAND_VALUE, value));
-            } else if (destination < 28) {
+            } else if (destination < SCRIPT_WRITABLE_SHARED_VALUES) {
                 Script_SetSharedValue(destination,
                     ScriptObject_ReadOperand(object, OPERAND_VALUE, value));
             }
@@ -113,10 +114,10 @@ int ScriptObject_RunCommand(ScriptObjectState *object) {
                 object->pc += count + 1;
             } else {
                 switch (branch) {
-                case 0:
+                case SC_BRANCH_JUMP:
                     object->pc = (u32 *)object->pc[value + 1];
                     break;
-                case 1:
+                case SC_BRANCH_CALL:
                     for (i = 0; i < SCRIPT_CALLS; i++) {
                         if (!object->stack[i]) {
                             break;
@@ -125,7 +126,7 @@ int ScriptObject_RunCommand(ScriptObjectState *object) {
                     object->stack[i] = object->pc + count + 1;
                     object->pc = (u32 *)object->pc[value + 1];
                     break;
-                case 2:
+                case SC_BRANCH_REPLACE:
                     Script_ReplaceObjects(0, (u32 *)object->pc[value + 1]);
                     Script_SetRequestFlags(REQUEST_REPLACED);
                     stop = 1;
@@ -187,13 +188,13 @@ int ScriptObject_RunCommand(ScriptObjectState *object) {
             break;
         case CMD_REQUEST:
             switch (ScriptObject_ReadOperand(object, (word >> 16) & 0xff, (u16)word)) {
-            case 0:
+            case SC_CLOSE:
                 Script_SetRequestFlags(REQUEST_CLOSE);
                 break;
-            case 1:
+            case SC_PAUSE:
                 Script_SetRequestFlags(REQUEST_PAUSE);
                 break;
-            case 2:
+            case SC_START:
                 Script_SetRequestFlags(REQUEST_START);
                 break;
             }

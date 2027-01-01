@@ -11,7 +11,7 @@ void Scene_LeaveTitle(void) {
         break;
     case 1:
         if (Scene_ResumeSaved() == 0) {
-            shared->mode = 5;
+            shared->mode = SCENE_MODE_ROOM - 1;
         }
         break;
     case 2:

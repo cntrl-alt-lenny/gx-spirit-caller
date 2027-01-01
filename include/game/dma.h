@@ -6,6 +6,7 @@
 #define GAME_DMA_H_
 
 #include "game/types.h"
+#include "game/hw_registers.h"
 
 #include "game/irq_callback.h"
 
@@ -23,10 +24,8 @@
 #define DMA_SOURCE_UP 0
 
 /* One word for each channel, the source when memory is filled. */
-#define DMA_FILL_ADDRESS(channel) (0x040000e0 + (channel) * 4)
+#define DMA_FILL_ADDRESS(channel) (REG_ADDR_DMA0FILL + (channel) * 4)
 
-#define GX_FIFO_ADDRESS 0x04000400
-#define REG_GXSTAT (*(volatile unsigned int *)0x04000600)
 #define GXSTAT_FIFO_UNDER_HALF 0x02000000
 #define GXSTAT_IRQ_MASK 0xc0000000u     /* when the 3D engine interrupts */
 #define GXSTAT_IRQ_UNDER_HALF 0x40000000

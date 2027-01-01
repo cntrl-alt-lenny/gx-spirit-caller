@@ -7,7 +7,7 @@ void Ov004_CopyToMap(const u16 *src, int x, int width, int rows) {
 
     for (i = 0; i < rows; i++) {
         MIi_CpuCopy16(src, dst, width * 2);
-        src += MAP_ROW / sizeof(u16);
-        dst += MAP_ROW;
+        src += SCREEN_MAP_ROW / sizeof(u16);
+        dst += SCREEN_MAP_ROW;
     }
 }

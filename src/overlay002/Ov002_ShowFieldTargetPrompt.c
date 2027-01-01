@@ -1,11 +1,11 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_effect.h"
 #include "game/card_data.h"
 #include "game/card_text.h"
 #include "game/ov002_dialog_text.h"
 #include "game/ov002_prompt.h"
 
+/* Shows the message that asks for a target on the field, by the card of the effect. */
 void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *unused1) {
     char buf[256];
     char tmp[256];

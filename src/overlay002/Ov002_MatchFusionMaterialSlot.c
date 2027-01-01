@@ -29,7 +29,7 @@ int Ov002_MatchFusionMaterialSlot(int player, int slot, int use) {
         } else if (code > LAST_MONSTER_TYPE && FUSION.blockSubstitutes == 0) {
             if (Card_IsFusionSubstitute(Ov002_GetSlotCardId(player, slot))) {
                 card = &gOv002_Duel.players[player & 1].slots[slot];
-                if (((card->flags >> 6) & 1) == 0) {
+                if (((card->flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0) {
                     last = i;
                     count++;
                     substitutes++;

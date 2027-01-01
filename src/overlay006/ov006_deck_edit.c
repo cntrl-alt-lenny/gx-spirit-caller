@@ -4,8 +4,6 @@
 #include "game/scene.h"
 #include "game/ov006_scene.h"
 
-/* Ov004_RunWifiScene  the scene of the Wi-Fi connection */
-
 /* Names are up to this long on the keyboard, with the 0 at the end. */
 #define TYPED_NAME_SIZE 28
 
@@ -218,7 +216,7 @@ int Ov006_CloseDeckNameEntry(void) {
     if (Ov005_IsTextEntered() != 0) {
         Deck *deck;
 
-        Runtime_GetStringLength(gOv006_TypedName);
+        Runtime_GetStringLength(gOv006_TypedName);      /* the result is not used */
         deck = Ov006_GetRecipe(&gOv006_CardStore, RECIPE_DECK, 0);
         MI_CpuFill8(deck->name, 0, sizeof(deck->name));
         sprintf(deck->name, gOv006_TypedName);
@@ -260,7 +258,7 @@ int Ov006_CloseRecipeNameEntry(void) {
     if (Ov005_IsTextEntered() != 0) {
         Deck *recipe;
 
-        Runtime_GetStringLength(gOv006_TypedName);
+        Runtime_GetStringLength(gOv006_TypedName);      /* the result is not used */
         recipe = Ov006_GetRecipe(&gOv006_CardStore, RECIPE_OWN, gOv006_DeckEdit.recipeNumber);
         MI_CpuFill8(recipe->name, 0, sizeof(recipe->name));
         sprintf(recipe->name, gOv006_TypedName);

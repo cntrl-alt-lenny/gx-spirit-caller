@@ -12,7 +12,7 @@ int Ov006_StartDrag(Drag *drag, int x, int y, int column, int row, int card) {
     Touch_GetPoint(&drag->penX, &drag->penY);
     Ov006_InitDragLayer(drag);
     Ov006_ShowDrag(drag, 1);
-    Script_SetSharedValue(6, 0);
-    Script_SetSharedValue(7, 0);
+    Script_SetSharedValue(SHARED_DRAG_X, 0);
+    Script_SetSharedValue(SHARED_DRAG_Y, 0);
     return 1;
 }

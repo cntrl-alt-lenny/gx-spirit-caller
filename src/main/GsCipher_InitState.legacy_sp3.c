@@ -1,11 +1,8 @@
-/* GsCipher_InitState: RC4-style key schedule. keylen==0 defers to
- * GsCipher_InitDefaultState(). Otherwise inits sbox[0..255]=i, then for j=255..0 calls
- * GsServerList_PickKeyedIndex (an externalized j-accumulator step) to get a swap index
- * and swaps sbox[j]/sbox[swapIndex]. Finally derives 5 extra bytes at
- * sbox[0x100..0x104] from early sbox entries. */
-/* Byte arguments and result change four words in this loop. */
+/* Sets up the cipher of the server list from a key: shuffles the table of 256 bytes, then takes the
+ * five start values behind it from the table. Without a key the default state is used. */
 #include "game/gs_encoding.h"
 
+/* Declared with int and not with bytes: only to match. */
 extern int GsServerList_PickKeyedIndex(unsigned char *table, int limit, unsigned char *key,
                           unsigned int length, unsigned char *state, int *index);
 

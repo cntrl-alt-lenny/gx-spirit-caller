@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_attack.h"
 #include "game/ov002_counters.h"
@@ -9,11 +8,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-enum {
-    KISHIDO_SPIRIT = 0x15ec,
-    ROD_OF_THE_MIND_S_EYE = 0x1663
-};
-
 extern int Card_IsUnion(int id);
 extern int Card_IsGravekeeper(int id);
 extern int Card_IsDestinyHero(int id);
@@ -22,17 +16,23 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
         int kindAndParameter,
         u16 value);
 
-/* Compute damage and destruction. Some effects also queue commands when apply is set. */
+/* Works out damage and destruction for both monsters. With `apply`, effects also queue commands.
+ * 1. compare ATK and DEF. 2. no damage for a player who is protected. 3. a direct attack: effects
+ * that change its damage. 4. a battle: the attacker's own effect, marks and links, then the same
+ * for the defender. 5. Gyroid. 6. an effect is suppressed only when its card is destroyed.
+ * 7. limit the damage to MAX_DAMAGE. */
 void Ov002_ComputeBattleDamage(int apply, int cached) {
     int attackingPlayer = BATTLE.player;
     int defendingPlayer = BATTLE.other;
     Ov002BattleCard *attacker = &BATTLE.sides[attackingPlayer];
     Ov002BattleCard *defender = &BATTLE.sides[1 - attackingPlayer];
-    int attackerFlag6 = (SLOT(attackingPlayer, BATTLE.slot).flags >> 6) & 1;
-    int defenderFlag6 =
-            BATTLE.direct ? 0 : (SLOT(defendingPlayer, BATTLE.otherSlot).flags >> 6) & 1;
+    int attackerDisabled =
+            (SLOT(attackingPlayer, BATTLE.slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1;
+    int defenderDisabled = BATTLE.direct ? 0 :
+            (SLOT(defendingPlayer, BATTLE.otherSlot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1;
     int doubled, i, amount;
     Ov002BattleDamage *damage;
+    /* The result is not used; the call is in the original. */
     Ov002_GetTrapImmunityMask(attackingPlayer, BATTLE.slot);
     doubled = 0;
     for (i = 0; i < 2; i++) {
@@ -213,7 +213,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         }
     }
     if (BATTLE.direct) {
-        if (!attackerFlag6) {
+        if (!attackerDisabled) {
             switch (attacker->id) {
             case 0x1500:
             case 0x168d:
@@ -230,7 +230,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         }
         if (BATTLE.damage[0].amount &&
                 Ov002_CountEffectiveLinksFromPlayer(
-                        attackingPlayer, BATTLE.slot, ROD_OF_THE_MIND_S_EYE, attackingPlayer)) {
+                        attackingPlayer, BATTLE.slot, ROD_OF_THE_MINDS_EYE, attackingPlayer)) {
             BATTLE.damage[0].amount = 1000;
         }
         if (BATTLE.damage[0].amount &&
@@ -246,7 +246,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             BATTLE.damage[0].amount = 0;
         }
     } else {
-        if (!attackerFlag6) {
+        if (!attackerDisabled) {
             switch (attacker->id) {
             case SATELLITE_CANNON:
                 if (defender->level <= 7) {
@@ -462,7 +462,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             if (attackingPlayer == BATTLE.damage[i].source &&
                     attacker->slot == BATTLE.damage[i].slot && BATTLE.damage[i].amount) {
                 if (Ov002_CountEffectiveLinksFromPlayer(attackingPlayer, attacker->slot,
-                            ROD_OF_THE_MIND_S_EYE, 1 - BATTLE.damage[i].target)) {
+                            ROD_OF_THE_MINDS_EYE, 1 - BATTLE.damage[i].target)) {
                     BATTLE.damage[i].amount = 1000;
                 }
                 if (attackingPlayer != BATTLE.damage[i].target &&
@@ -517,21 +517,13 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                     sourcePlayer = (u8)node->source;
                     sourceSlot = (u8)(node->source >> 8);
                     sourceId = SLOT(sourcePlayer, sourceSlot).card.id;
-                    if (node->kind == 13 && !attackerFlag6) {
+                    if (node->kind == 13 && !attackerDisabled) {
                         replacesDestruction = 1;
                     } else if (Card_IsUnion(sourceId) && (node->kind == 10 || node->kind == 11) &&
-                               (SLOT(sourcePlayer, sourceSlot).faceUp &
-                                       ~((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1)) &
-                                       ~(((SLOT(sourcePlayer, sourceSlot).flags >> 1) |
-                                                 (SLOT(sourcePlayer, sourceSlot).flags >> 2)) &
-                                               1)) {
+                               SLOT_EFFECT_ACTIVE(sourcePlayer, sourceSlot)) {
                         replacesDestruction = 1;
                     } else if (sourceId == BUBBLE_BLASTER &&
-                               ((SLOT(sourcePlayer, sourceSlot).faceUp &
-                                        ~((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1)) &
-                                       ~(((SLOT(sourcePlayer, sourceSlot).flags >> 1) |
-                                                 (SLOT(sourcePlayer, sourceSlot).flags >> 2)) &
-                                               1))) {
+                               SLOT_EFFECT_ACTIVE(sourcePlayer, sourceSlot)) {
                         replacesDestruction = 1;
                     }
                     if (replacesDestruction) {
@@ -564,7 +556,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         if (apply && Ov002_SlotHasEffect(attackingPlayer, BATTLE.slot, 0x18cd)) {
             Ov002_QueueAddSlotEffect(defendingPlayer, BATTLE.otherSlot, 0x18cd, 4, 0);
         }
-        if (!defenderFlag6) {
+        if (!defenderDisabled) {
             switch (defender->id) {
             case SATELLITE_CANNON:
                 if (attacker->level <= 7) {
@@ -773,7 +765,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             if (defendingPlayer == BATTLE.damage[i].source &&
                     defender->slot == BATTLE.damage[i].slot && BATTLE.damage[i].amount) {
                 if (Ov002_CountEffectiveLinksFromPlayer(defendingPlayer, defender->slot,
-                            ROD_OF_THE_MIND_S_EYE, 1 - BATTLE.damage[i].target)) {
+                            ROD_OF_THE_MINDS_EYE, 1 - BATTLE.damage[i].target)) {
                     BATTLE.damage[i].amount = 1000;
                 }
                 if (defendingPlayer != BATTLE.damage[i].target &&
@@ -835,21 +827,13 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                     sourcePlayer = (u8)node->source;
                     sourceSlot = (u8)(node->source >> 8);
                     sourceId = SLOT(sourcePlayer, sourceSlot).card.id;
-                    if (node->kind == 13 && !defenderFlag6) {
+                    if (node->kind == 13 && !defenderDisabled) {
                         replacesDestruction = 1;
                     } else if (Card_IsUnion(sourceId) && (node->kind == 10 || node->kind == 11) &&
-                               (SLOT(sourcePlayer, sourceSlot).faceUp &
-                                       ~((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1)) &
-                                       ~(((SLOT(sourcePlayer, sourceSlot).flags >> 1) |
-                                                 (SLOT(sourcePlayer, sourceSlot).flags >> 2)) &
-                                               1)) {
+                               SLOT_EFFECT_ACTIVE(sourcePlayer, sourceSlot)) {
                         replacesDestruction = 1;
                     } else if (sourceId == BUBBLE_BLASTER &&
-                               ((SLOT(sourcePlayer, sourceSlot).faceUp &
-                                        ~((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1)) &
-                                       ~(((SLOT(sourcePlayer, sourceSlot).flags >> 1) |
-                                                 (SLOT(sourcePlayer, sourceSlot).flags >> 2)) &
-                                               1))) {
+                               SLOT_EFFECT_ACTIVE(sourcePlayer, sourceSlot)) {
                         replacesDestruction = 1;
                     }
                     if (replacesDestruction) {
@@ -890,7 +874,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         }
     }
     if (!BATTLE.direct && !cached) {
-        if (attacker->destroy && !attackerFlag6 && attacker->id == GYROID) {
+        if (attacker->destroy && !attackerDisabled && attacker->id == GYROID) {
             if (!Ov002_SlotHasEffect(attackingPlayer, BATTLE.slot, EFFECT_KEY_ONCE_PER_TURN)) {
                 attacker->destroy = 0;
                 if (apply) {
@@ -903,7 +887,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 attacker->destroy = 0;
             }
         }
-        if (defender->destroy && !defenderFlag6 && defender->id == GYROID) {
+        if (defender->destroy && !defenderDisabled && defender->id == GYROID) {
             if (apply) {
                 if (!Ov002_SlotHasEffect(
                             defendingPlayer, BATTLE.otherSlot, EFFECT_KEY_ONCE_PER_TURN)) {

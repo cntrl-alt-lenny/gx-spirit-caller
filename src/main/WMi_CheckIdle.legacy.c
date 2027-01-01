@@ -10,5 +10,5 @@ int WMi_CheckIdle(void) {
     }
     DC_InvalidateRange((int)gWmSystemWork->status, 2);
     unsigned short v = gWmSystemWork->status->state;
-    return (v <= 1) ? 3 : 0;
+    return (v <= WM_STATE_ENABLED) ? WM_ERRCODE_ILLEGAL_STATE : WM_ERRCODE_SUCCESS;
 }

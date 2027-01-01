@@ -48,11 +48,11 @@ void Ov002_StartRoundBanner(Ov002Banner *banner) {
     Vram_ResetObjBanks();
     GX_SetBankForBG(0x60);
     GX_SetGraphicsMode(1, 5, 1);
-    *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & ~3) | 1;
-    *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & 0x43) | 0x4700;
+    REG_BG2CNT = (REG_BG2CNT & ~3) | 1;
+    REG_BG2CNT = (REG_BG2CNT & 0x43) | 0x4700;
     MIi_CpuClearFast(0, G2_GetBG2ScrPtr(), 0x800);
-    *(volatile u16 *)0x0400000e &= ~3;
-    *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x4f04;
+    REG_BG3CNT &= ~3;
+    REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x4f04;
     MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), 0x800);
     GraphicsLoad_Init(&load);
     load.file = bg2File;
@@ -72,8 +72,8 @@ void Ov002_StartRoundBanner(Ov002Banner *banner) {
     Memory_Free(bg3File);
     *(u16 *)0x05000000 = 0;
     {
-        u32 display = *(volatile u32 *)0x04000000 & ~0x1f00;
-        *(volatile u32 *)0x04000000 = display;
+        u32 display = REG_DISPCNT & ~0x1f00;
+        REG_DISPCNT = display;
     }
     MTX_SetScale22_((int *)&matrix, 0x800, 0x800);
     G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &matrix, 128, 20, 0, -56);

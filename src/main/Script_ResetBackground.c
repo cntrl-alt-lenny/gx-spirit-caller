@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/script_layers.h"
 #include "game/script_objects.h"
 
@@ -24,51 +25,49 @@ typedef enum {
     EXT_PLTT_01, EXT_PLTT_23
 } ExtPltt;
 
-#define REG16(addr) (*(u16 *)(addr))
-
 static inline void SetBG0Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
     ExtPltt ext) {
-    REG16(0x04000008) = (u16)((REG16(0x04000008) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
+    REG_BG0CNT = (u16)((REG_BG0CNT & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2) | (ext << 13));
 }
 
 static inline void SetBG1Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
     ExtPltt ext) {
-    REG16(0x0400000a) = (u16)((REG16(0x0400000a) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
+    REG_BG1CNT = (u16)((REG_BG1CNT & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2) | (ext << 13));
 }
 
 static inline void SetBG2Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr) {
-    REG16(0x0400000c) = (u16)((REG16(0x0400000c) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
+    REG_BG2CNT = (u16)((REG_BG2CNT & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2));
 }
 
 static inline void SetBG3Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr) {
-    REG16(0x0400000e) = (u16)((REG16(0x0400000e) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
+    REG_BG3CNT = (u16)((REG_BG3CNT & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2));
 }
 
 static inline void SetSubBG0Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
     ExtPltt ext) {
-    REG16(0x04001008) = (u16)((REG16(0x04001008) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
+    REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2) | (ext << 13));
 }
 
 static inline void SetSubBG1Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
     ExtPltt ext) {
-    REG16(0x0400100a) = (u16)((REG16(0x0400100a) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
+    REG_DB_BG1CNT = (u16)((REG_DB_BG1CNT & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2) | (ext << 13));
 }
 
 static inline void SetSubBG2Control(ScreenSize size, ColorMode color, ScreenBase scr,
     CharBase chr) {
-    REG16(0x0400100c) = (u16)((REG16(0x0400100c) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
+    REG_DB_BG2CNT = (u16)((REG_DB_BG2CNT & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2));
 }
 
 static inline void SetSubBG3Control(ScreenSize size, ColorMode color, ScreenBase scr,
     CharBase chr) {
-    REG16(0x0400100e) = (u16)((REG16(0x0400100e) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
+    REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2));
 }
 

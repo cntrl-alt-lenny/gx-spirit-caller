@@ -1,5 +1,5 @@
-/* Runtime_SortArray: the C library's qsort, a heap sort. The epilogue after the
- * endless loop (0x020a9914) is unreachable. */
+/* The C library's qsort, a heap sort. Items above `l` form the heap; then the largest goes to the
+ * end, `r`, until one is left. */
 #include "game/runtime_state.h"
 
 typedef unsigned int u32;

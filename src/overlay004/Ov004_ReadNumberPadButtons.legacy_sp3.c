@@ -20,7 +20,7 @@ void Ov004_ReadNumberPadButtons(void) {
     if (Ov004_IsKeyPressed(UI_KEY_A)) {
         int key = gOv004_NumberPad->cursor;
 
-        if (key < 10) {
+        if (key < NUMPAD_DIGITS) {
             if (gOv004_NumberPad->canType) {
                 gOv004_NumberPad->result = gOv004_NumberPadCodes.values[key];
                 return;
@@ -28,16 +28,18 @@ void Ov004_ReadNumberPadButtons(void) {
             Ov004_PlaySound(UI_SOUND_REFUSED);
             return;
         }
-        if (key - 10 < 2) {
-            if ((key - 10 == 0 && !gOv004_NumberPad->canDelete) ||
-                (key - 10 == 1 && !gOv004_NumberPad->canAdvance)) {
+        if (key - NUMPAD_DIGITS < NUMPAD_FUNCTION_KEYS) {
+            if ((key - NUMPAD_DIGITS == NUMPAD_KEY_DELETE - NUMPAD_DIGITS &&
+                 !gOv004_NumberPad->canDelete) ||
+                (key - NUMPAD_DIGITS == NUMPAD_KEY_ADVANCE - NUMPAD_DIGITS &&
+                 !gOv004_NumberPad->canAdvance)) {
                 Ov004_PlaySound(UI_SOUND_REFUSED);
                 return;
             }
-            gOv004_NumberPad->result = gOv004_NumberPadSmallKeyCodes.values[key - 10];
+            gOv004_NumberPad->result = gOv004_NumberPadSmallKeyCodes.values[key - NUMPAD_DIGITS];
             return;
         }
-        gOv004_NumberPad->result = gOv004_NumberPadButtonCodes.values[key - 12];
+        gOv004_NumberPad->result = gOv004_NumberPadButtonCodes.values[key - NUMPAD_KEY_BUTTONS];
     }
 
     if (Ov004_IsKeyRepeated(UI_KEY_B)) {
@@ -49,7 +51,7 @@ void Ov004_ReadNumberPadButtons(void) {
             gOv004_NumberPad->deleteHeld = 1;
             return;
         }
-        gOv004_NumberPad->result = 0x10;
+        gOv004_NumberPad->result = NUMPAD_TYPED_DELETE;
         return;
     }
     if (Ov004_IsKeyReleased(UI_KEY_B)) {

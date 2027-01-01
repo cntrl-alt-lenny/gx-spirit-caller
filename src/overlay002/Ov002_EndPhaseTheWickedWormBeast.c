@@ -1,11 +1,10 @@
+#include "game/card_ids.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_leave_field.h"
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_tables.h"
-
-enum { THE_WICKED_WORM_BEAST = 0xfbd };
 
 int Ov002_EndPhaseTheWickedWormBeast(int turnPlayer) {
     unsigned slot = DUEL.scanIndex;

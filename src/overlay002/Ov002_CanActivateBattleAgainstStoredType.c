@@ -12,7 +12,7 @@ int Ov002_CanActivateBattleAgainstStoredType(Ov002Effect *self) {
     u32 idx = self->slot;
     int r;
 
-    if (self->event != 13) {
+    if (self->event != EVENT_CALCULATE_DAMAGE) {
         return 1;
     }
     if (gOv002_Battle.player == bit && gOv002_Battle.slot == idx) {

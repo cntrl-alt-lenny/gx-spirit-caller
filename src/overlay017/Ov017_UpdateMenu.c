@@ -10,8 +10,8 @@ int Ov017_UpdateMenu(ClosetMenu *menu) {
     switch (menu->state) {
     case MENU_FADE_IN:
         menu->timer++;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, menu->timer - FADE_FRAMES);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, menu->timer - FADE_FRAMES);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, menu->timer - FADE_FRAMES);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, menu->timer - FADE_FRAMES);
         if (menu->timer >= FADE_FRAMES) {
             menu->state = MENU_RUN;
             menu->timer = 0;
@@ -26,8 +26,8 @@ int Ov017_UpdateMenu(ClosetMenu *menu) {
         break;
     case MENU_FADE_OUT:
         menu->timer++;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -menu->timer);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -menu->timer);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -menu->timer);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -menu->timer);
         if (menu->timer >= FADE_FRAMES) {
             done = 1;
         }

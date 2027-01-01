@@ -11,11 +11,11 @@
 #include "game/file_names.h"
 #include "game/angle_tables.h"
 #include "game/card_data.h"
+#include "game/hw_registers.h"
 #include "ov000_core.h"
 
 typedef long long s64;
 #define FX_MUL(a, b) ((int)(((s64)(a) * (b) + 0x800) >> 12))
-/* Fx_Divide  a / b with 12 fraction bits */
 extern int FX_Sqrt(int value);
 extern short FX_Atan2(int y, int x);            /* radians, 12 fraction bits */
 #define RADIANS_TO_ANGLE(r) ((short)(((s64)(r) * 0x28be60db9391LL + 0x80000000000LL) >> 44))
@@ -75,15 +75,9 @@ extern void Ov000_ResetPathOwner(PathOwner *owner);
 extern void Ov000_RgbToHsv(int r, int g, int b, int *h, volatile int *s, int *v);
 extern void Ov000_HsvToRgb(int *r, int *g, int *b, int h, int s, int v);
 
-/* Registers of the windows and of the effects of the planes */
+/* The effects of the planes, in BLDCNT */
 #define BLDCNT_EFFECT 0xc0          /* 0x80 and 0xc0 change the brightness */
 #define BLDCNT_BLEND 0x40
-#define REG_WIN1H (*(volatile u16 *)0x04000042)
-#define REG_WIN1V (*(volatile u16 *)0x04000046)
-#define REG_BLDALPHA (*(volatile u16 *)0x04000052)
-#define REG_DB_WIN1H (*(volatile u16 *)0x04001042)
-#define REG_DB_WIN1V (*(volatile u16 *)0x04001046)
-#define REG_DB_BLDALPHA (*(volatile u16 *)0x04001052)
 
 /* The two screens. Nothing here sets up the windows: Ov000_InitScreens clears them. */
 typedef struct {
@@ -268,7 +262,6 @@ typedef struct Portrait {
 } Portrait;                         /* 0xa0 bytes */
 extern Portrait gOv000_Portraits[PORTRAITS];
 extern int Duelist_IsSpirit(int id);           /* is it a spirit? It has no icon */
-/* CellAnimation_IsPlaying  does it still play? */
 extern int Layer_GetSpriteEngine(int layer);            /* the engine of a sprite layer */
 extern void SpriteFile_SendPalette(SpritePalette *palette, int offset, int engine,
         SpritePaletteLocation *location, int size);
@@ -321,7 +314,6 @@ enum {
     OPERATE_DROP
 };
 enum { SCRIPT_FADE_BRIGHTNESS, SCRIPT_FADE_BLEND };
-enum { SCREEN_MAIN = 1, SCREEN_SUB = 2 };       /* bits for the two engines */
 
 typedef struct {
     int bases[5];                   /* 0x1f40: where the variables of each level start; also
@@ -343,7 +335,7 @@ typedef struct {
     s32 blendFrom : 8, blendTo : 8;
     u32 fadeStep : 8;
     u32 fadeLeft : 8;               /* 0x1f7c: 255 to 0 */
-    u32 fadeKind : 1, fadeScreens : 2;      /* SCRIPT_FADE_..., SCREEN_... */
+    u32 fadeKind : 1, fadeScreens : 2;      /* SCRIPT_FADE_...; ENGINE_..., one bit each */
     u32 isSaved : 1;                /* the last SaveGame had no error */
     u32 unk1f7c_12 : 8;             /* as unk1f6c */
     u32 firstVariant : 8, : 4;      /* the picture that was there when the script began */
@@ -361,8 +353,8 @@ typedef struct {
 extern Script gOv000_Script;
 extern int gOv000_LevelBases[];
 
-/* Probably the original has one structure for all that follows, of which gOv000_ScriptWork is the
- * start; the other names are places inside it. */
+/* All that follows lies in one piece, of which gOv000_ScriptWork is the start; the other names are
+ * places inside it. */
 extern struct {
     int unk00;
     PackFiles packNames;            /* 0x04: also gOv000_PackNamesWork */
@@ -458,7 +450,13 @@ extern void Ov012_LoadBackground(int view);
 
 /* Sounds of a place: some at random intervals, or one that goes on and on. */
 /* The birds are guesses from the places on the map: the harbour by day, the forest at night. */
-enum { BIRDS_NONE, BIRDS_SEAGULLS, BIRDS_OWLS };        /* sounds 0xc1 and 0xc4 and the next */
+enum {
+    SOUND_BEACH_WAVES = 0xa0,
+    SOUND_WAVES = 0xb0,
+    SOUND_SEAGULL = 0xc1, SOUND_SEAGULL_2,
+    SOUND_OWL = 0xc4, SOUND_OWL_2
+};
+enum { BIRDS_NONE, BIRDS_SEAGULLS, BIRDS_OWLS };
 extern void Ov000_SetBirdAmbience(u32 birdAmbience);
 extern void Ov000_UpdateBirdAmbience(void);
 extern void Ov000_PlayLoopSound(int sound);
@@ -496,10 +494,10 @@ extern char *PackText_GetName(int index);           /* and gives one */
 extern char *Duelist_GetShortName(int duelist);
 extern void PackText_SetWork(PackFiles *files);      /* of the names of the packs */
 
-/* What the commands use of main and of the map, overlay 11 */
+/* What the commands use of main and of the map, overlay 11. SysWork_AddTime stops at the end of the
+ * day. */
 extern int SysWork_GetTimeSlot(void);                 /* the time of the day in 16 steps */
 extern void SysWork_SetTimeSlot(int slot);            /* sets it */
-/* SysWork_AddTime  lets time pass, to the end of the day at most */
 extern void SysWork_StartDayAtTimeZero(void);
 extern int Scene_GetDefaultBgVariant(int place, int area);  /* the variant of a picture: always 1 */
 extern void OS_Halt(void);
@@ -530,7 +528,7 @@ enum {
 #define BLACK_VARIANT 0xff
 enum { WIPE_FROM_LEFT, WIPE_FROM_EDGES, WIPE_FROM_MIDDLE, WIPE_DIAGONAL, WIPE_DIAGONAL_HALVES };
 typedef struct {
-    void *paletteFile;              /* a guess: Ov000_LoadBackgroundPalette */
+    void *paletteFile;              /* Ov000_LoadBackgroundPalette loads it; nothing uses it */
     void *backFile;
     u16 *backColours;               /* 0x08: as they are in the file */
     int unk0c[3];
@@ -565,9 +563,6 @@ extern u16 gOv000_ShiftedColours[256];              /* and as they are shown */
 #define FILE_COLOURS(file) ((u16 *)(GraphicsFile_FindBlock(file, FILE_PART_PALETTE) + 12))
 struct GraphicsFile;
 extern void *GraphicsFile_FindBlock(struct GraphicsFile *file, u32 tag);
-/* File_Exists  is there such a file? */
-/* Vram_BeginSubBgPaletteLoad  call before loading the sub engine's extended BG palettes */
-/* Vram_EndSubBgPaletteLoad  call after loading them */
 
 /* Colours with 5 bits for red, green and blue, and with components from 0 to FX(255) */
 static inline void SplitColour(u16 colour, int *r, int *g, int *b) {
@@ -719,6 +714,7 @@ extern TextState gOv000_Story_TextState;               /* window.textState */
 /* Where the letters are in the layer when textTiles is 0 */
 #define NAME_TILES 0x20
 #define TEXT_TILES 0x4a0
+#define MENU_PALETTE 13             /* of the texts in a menu */
 extern int Layer_GetMappingOfEngine(int engine);           /* how much larger than 32 bytes the steps of the
                                                  * sprite tiles are, as a shift */
 #define SOUND_NEXT 0x9b

@@ -1,32 +1,30 @@
 #include "game/display_load.h"
+#include "game/hw_registers.h"
 #include <nitro/g3.h>
-
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 void G3X_Init(void) {
     G3X_ClearFifo();
-    *(volatile u32 *)0x04000504 = 0;
-    while (*(volatile u32 *)0x04000600 & 0x08000000) {}
-    *(volatile u16 *)0x04000060 = 0;
-    *(volatile u32 *)0x04000600 = 0;
-    *(volatile u32 *)0x04000010 = 0;
-    *(volatile u16 *)0x04000060 |= 0x2000;
-    *(volatile u16 *)0x04000060 |= 0x1000;
-    *(volatile u16 *)0x04000060 &= 0xffffcffd;
-    *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3000) | 0x10;
-    *(volatile u16 *)0x04000060 &= 0xcffb;
-    *(volatile u32 *)0x04000600 |= 0x8000;
-    *(volatile u32 *)0x04000600 = (*(volatile u32 *)0x04000600 & ~0xc0000000) | 0x80000000;
+    REG_END_VTXS = 0;
+    while (REG_GXSTAT & GXSTAT_BUSY) {}
+    REG_DISP3DCNT = 0;
+    REG_GXSTAT = 0;
+    REG_BG0OFS = 0;
+    REG_DISP3DCNT |= 0x2000;
+    REG_DISP3DCNT |= 0x1000;
+    REG_DISP3DCNT &= 0xffffcffd;
+    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
+    REG_DISP3DCNT &= 0xcffb;
+    REG_GXSTAT |= GXSTAT_STACK_ERROR;
+    REG_GXSTAT = (REG_GXSTAT & ~0xc0000000) | 0x80000000;
     G3X_InitMtxStack();
-    *(volatile u32 *)0x04000350 = 0;
-    *(volatile u16 *)0x04000354 = 0x7fff;
-    *(volatile u16 *)0x04000356 = 0;
-    *(volatile u32 *)0x04000358 = 0;
-    *(volatile u16 *)0x0400035c = 0;
-    *(volatile u16 *)0x04000008 &= ~3;
+    REG_CLEAR_COLOR = 0;
+    REG_CLEAR_DEPTH = 0x7fff;
+    REG_CLRIMAGE_OFFSET = 0;
+    REG_FOG_COLOR = 0;
+    REG_FOG_OFFSET = 0;
+    REG_BG0CNT &= ~3;
     G3X_InitTable();
-    *(volatile u32 *)0x040004a4 = 0x1f0080;
-    *(volatile u32 *)0x040004a8 = 0;
-    *(volatile u32 *)0x040004ac = 0;
+    REG_POLYGON_ATTR = 0x1f0080;
+    REG_TEXIMAGE_PARAM = 0;
+    REG_PLTT_BASE = 0;
 }

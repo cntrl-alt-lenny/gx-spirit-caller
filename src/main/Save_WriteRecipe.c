@@ -13,19 +13,20 @@ int Save_WriteRecipe(int slot, const NamedDeck *recipe) {
 
     if (CARD_IsEnabled() != 0) {
         lock = OS_GetLockID();
-        if (lock != -3) {
+        if (lock != NO_LOCK_ID) {
             address = RECIPE_ADDRESS(slot);
             Cartridge_LockBackup((u16)lock);
             if (recipe != 0 && recipe->name[0] != 0) {
                 header[0] = RECIPE_MAGIC;
                 header[1] = Save_GetChecksum(recipe, sizeof(NamedDeck));
-                DC_StoreRange(header, 8);
+                DC_StoreRange(header, sizeof(header));
                 DC_StoreRange(recipe, sizeof(NamedDeck));
                 SAVE_STATE.error |= !readSaveData(0, &status, 4);
                 if (SAVE_STATE.error == 0) {
-                    SAVE_STATE.error |= !writeSaveData(address, header, 8);
+                    SAVE_STATE.error |= !writeSaveData(address, header, sizeof(header));
                     if (SAVE_STATE.error == 0) {
-                        SAVE_STATE.error |= !writeSaveData(address + 8, recipe, sizeof(NamedDeck));
+                        SAVE_STATE.error |= !writeSaveData(address + sizeof(header), recipe,
+                            sizeof(NamedDeck));
                     }
                 }
             } else {

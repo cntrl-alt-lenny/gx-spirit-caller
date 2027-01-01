@@ -5,8 +5,6 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_StartSpecialSummon  Special Summons the card */
-
 /* Returns the target to its owner's Deck, then Special Summons a listed card on the owner's side.
  * targets[1] keeps the returned card's id and targets[2] its owner. */
 int Ov002_ResolveLevelDown(Ov002Effect *effect) {

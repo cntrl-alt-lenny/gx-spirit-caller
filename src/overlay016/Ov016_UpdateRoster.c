@@ -17,6 +17,8 @@ static inline void setSubPlanes(int planes) {
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes);
 }
 
+/* Friend n has the tiles of slot n % DRAWN_ROWS. For friend n - 1 the callers give
+ * n + DRAWN_ROWS - 1, which is the same slot and never negative. */
 static inline void drawFriend(Roster *roster, Friend *friends, int index, int row) {
     Friend *friend = &friends[index % roster->count];
     int slot = row % DRAWN_ROWS;
@@ -67,7 +69,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     roster->top--;
                     n = roster->top;
                     if (n - 1 >= 0) {
-                        drawFriend(roster, friends, n - 1, n + 7);
+                        drawFriend(roster, friends, n - 1, n + (DRAWN_ROWS - 1));
                     }
                     Ov016_SetScrollBar(roster);
                     Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
@@ -93,7 +95,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     if (roster->top + ROWS >= roster->count) {
                         roster->top = roster->count - ROWS;
                     }
-                    /* Paging right draws the whole record two places before the intended friend. */
+                    /* A mistake of the original: the row of friend n + 1 shows friend n - 1. */
                     for (i = 0; i < ROWS; i++) {
                         n = roster->top + i;
                         drawFriend(roster, friends, n - 1, n + 1);
@@ -113,7 +115,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     for (i = 0; i < ROWS; i++) {
                         n = roster->top;
                         if (n - 1 + i >= 0) {
-                            drawFriend(roster, friends, n - 1 + i, n + i + 7);
+                            drawFriend(roster, friends, n - 1 + i, n + i + (DRAWN_ROWS - 1));
                         }
                     }
                     Ov016_SetScrollBar(roster);
@@ -142,7 +144,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                 case SCROLL_BACK_ONE:
                     m = roster->top;
                     if (m - 1 >= 0) {
-                        drawFriend(roster, friends, m - 1, m + 7);
+                        drawFriend(roster, friends, m - 1, m + (DRAWN_ROWS - 1));
                     }
                     roster->scrolling = SCROLL_BACK_ONE;
                     return 0;
@@ -155,7 +157,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     for (i = 0; i < ROWS; i++) {
                         m = roster->top;
                         if (m - 1 + i >= 0) {
-                            drawFriend(roster, friends, m - 1 + i, m + i + 7);
+                            drawFriend(roster, friends, m - 1 + i, m + i + (DRAWN_ROWS - 1));
                         }
                     }
                     roster->scrolling = SCROLL_BACK_PAGE;
@@ -171,7 +173,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     for (i = 0; i < DRAWN_ROWS; i++) {
                         m = roster->top;
                         if (m - 1 + i >= 0) {
-                            drawFriend(roster, friends, m - 1 + i, m + i + 7);
+                            drawFriend(roster, friends, m - 1 + i, m + i + (DRAWN_ROWS - 1));
                         }
                     }
                     roster->scrolling = SCROLL_THUMB;

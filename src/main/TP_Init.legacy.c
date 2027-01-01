@@ -2,8 +2,6 @@
 #include "game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 
-#define TOUCH_TAG 6
-
 /* Wait until the other processor can handle touch requests before installing our callback. */
 void TP_Init(void) {
     if (gTpInitialized != 0) {
@@ -18,7 +16,7 @@ void TP_Init(void) {
     gTpWork.samples = 0;
     gTpWork.calibrated = 0;
     gTpWork.errors = 0;
-    while (PXI_IsCallbackReady(TOUCH_TAG, 1) == 0) {
+    while (PXI_IsCallbackReady(PXI_TAG_TOUCH, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(TOUCH_TAG, TPi_TpCallback);
+    PXI_SetFifoRecvCallback(PXI_TAG_TOUCH, TPi_TpCallback);
 }

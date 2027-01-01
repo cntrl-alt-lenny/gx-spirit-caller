@@ -1,6 +1,6 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_ai.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_ai_targets.h"
 #include "../game/ov002_attack.h"
 #include "../game/ov002_card_search.h"

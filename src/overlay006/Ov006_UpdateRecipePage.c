@@ -3,12 +3,10 @@
 enum {
     STEP_START, STEP_MENU, STEP_TO_LIST, STEP_LIST, STEP_TO_MENU, STEP_CLOSE, STEP_DONE
 };
-/* Bits of shared value 0; the scripts of the page wait for them. */
-enum { SIGNAL_CLOSE = 1, SIGNAL_TO_LIST = 0x10, SIGNAL_TO_MENU = 0x20 };
 
 /* Returns 1 when the page is finished; its result is in RecipePage.result. */
 int Ov006_UpdateRecipePage(RecipePage *page) {
-    int signals = Script_GetSharedValue(0);
+    int signals = Script_GetSharedValue(SHARED_FLAGS);
     int i;
 
     switch (page->step) {
@@ -105,7 +103,7 @@ int Ov006_UpdateRecipePage(RecipePage *page) {
     case STEP_DONE:
         return 1;
     }
-    Script_SetSharedValue(0, signals);
+    Script_SetSharedValue(SHARED_FLAGS, signals);
     page->stepFrame++;
     return 0;
 }

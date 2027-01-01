@@ -44,6 +44,7 @@ void Ov003_LoadFigure(Janken *janken, int side) {
         WRITE_PATHS(gOv003_WearNcerFormat, gOv003_WearNanrFormat, gOv003_WearNcgrFormat,
             gOv003_WearNclrFormat, part);
         Ov003_LoadFigurePart(janken, side, PART_CLOTHES, &paths);
+        /* With clothes 6 and 11 the figure has no duel disk. */
         if (part != 6 && part != 11) {
             part = (looks & LOOKS_DISK) >> LOOKS_DISK_SHIFT;
             WRITE_PATHS(gOv003_DiskNcerFormat, gOv003_DiskNanrFormat, gOv003_DiskNcgrFormat,
@@ -68,7 +69,7 @@ void Ov003_LoadFigure(Janken *janken, int side) {
         } else {
             WRITE_BUSTUP_PATHS(gSharedState_DuelistIds[index]);
         }
-        Ov003_LoadFigurePart(janken, side, 0, &paths);
+        Ov003_LoadFigurePart(janken, side, PART_HAIR, &paths);  /* the first part: all of it */
         if (!Ov003_HasSpirit(janken, gSharedState_DuelistIds[index])) {
             return;
         }

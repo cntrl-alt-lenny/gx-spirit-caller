@@ -1,5 +1,8 @@
 #include "game/ov006_tables.h"
 
+#define THUMB_WAY 71                /* pixels */
+#define THUMB_WAY_RELATED 39
+
 /* Each argument says whether one group of buttons is updated: those at the top, the tabs of the
  * lists, the scroll bar, and the two buttons of each row. */
 int Ov006_UpdateListButtons(ListPage *page, int buttons, int lists, int scrollBar, int rows) {
@@ -273,11 +276,11 @@ int Ov006_UpdateListButtons(ListPage *page, int buttons, int lists, int scrollBa
         if (disabled) {
             flags |= OBJECT_OFF;
         }
-        sprite = Script_FindObject(page->script, OBJECT_SPRITE, i + 43);
+        sprite = Script_FindObject(page->script, OBJECT_SPRITE, i + LIST_SPRITE_FIRST_BUTTON);
         x = button->x;
         y = button->y;
         if (view->scrolls && i == BUTTON_SCROLL_THUMB) {
-            int way = page->list == LIST_RELATED ? 39 : 71;
+            int way = page->list == LIST_RELATED ? THUMB_WAY_RELATED : THUMB_WAY;
 
             y += view->first * way / (view->rows - limit);
         }

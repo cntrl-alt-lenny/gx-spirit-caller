@@ -27,8 +27,8 @@ SoundArcBlock *Sound_AcquireWave(void *waveArc, int waveArcNo, unsigned int wave
         priority = 0;
         direction = 1;
     }
-    /* kind 13: Sound_ReadArchiveFile turns the wave archive's number into its file's */
-    id = waveArcNo | (waveNo << 6) | (SOUND_ID_BUILT | 13 << 20);
+    /* Sound_ReadArchiveFile turns the wave archive's number into its file's */
+    id = waveArcNo | (waveNo << 6) | (SOUND_ID_FULL | SOUND_KIND_ARCHIVE_WAVE << 20);
     address = SND_GetWaveDataAddress(arc, waveNo);
     if (address) {
         block = (SoundArcBlock *)(address - SOUND_BLOCK_HEADER_SIZE);

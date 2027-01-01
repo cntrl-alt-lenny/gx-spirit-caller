@@ -1,19 +1,13 @@
 #include "game/sound_load.h"
 #include "game/sound_playback.h"
 #include "game/sound_state.h"
-
-/*
- * Sound_ApplyPlayLimit  nonzero: leave the entry as it is
- * Sound_InitEntry  sets the entry up
- * Sound_GetRandomBelow  picks a variation
- * Sound_LoadData  loads the data
- */
+#include "game/sound.h"
 
 extern void Sound_DoNothing(void);
-struct SoundArcBlock;                       /* game/sound.h: a head of 0x20 bytes, then the data */
 extern struct SoundArcBlock *Sound_FindArchiveBlock(int id);
 struct SoundStreamPlayer;
-extern int Sound_CreateStream(struct SoundStreamPlayer **owner, int stream, int id, int arg);
+extern int Sound_CreateStream(struct SoundStreamPlayer **owner, int playerNo, int id,
+                              int position);
 
 /* gSound.flags read anew at each test. */
 #define STATE_FLAGS (*(volatile unsigned short *)&gSound.flags)
@@ -22,8 +16,8 @@ extern int Sound_CreateStream(struct SoundStreamPlayer **owner, int stream, int 
  * bits of `options` give the copies allowed; 0 or 1 takes the definition's limit. */
 SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int options) {
     unsigned short index;
-    int flags = options;
-    int soundId = id;
+    int loadOptions = options;  /* with what this function adds */
+    int soundId = id;           /* of the variation picked */
     SoundDef *def;
     int requested;
     SoundEntry *entry;
@@ -36,6 +30,7 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
     SoundLoadRequest *load;
     int stream;
     struct SoundArcBlock *block;
+
     if (!(STATE_FLAGS & SOUND_STATE_ENABLED)) {
         return 0;
     }
@@ -43,7 +38,7 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
         return 0;
     }
     if (STATE_FLAGS & SOUND_STATE_UNK_1000) {
-        flags |= 0x8080;
+        loadOptions |= SOUND_LOAD_NOW | SOUND_LOAD_UNK_80;
     }
     index = (unsigned short)soundId;
     def = &gSound.defs[index];
@@ -53,7 +48,8 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
             if ((def->variations >> 5) < 2) {
                 break;
             }
-            soundId = Sound_NormaliseSoundId(index + Sound_GetRandomBelow(def->variations >> 5)) | SOUND_ID_EFFECT;
+            soundId = Sound_NormaliseSoundId(index + Sound_GetRandomBelow(def->variations >> 5)) |
+                      SOUND_ID_EFFECT;
             index = (unsigned short)soundId;
             def = &gSound.defs[index];
             if (requested == index) {
@@ -65,9 +61,8 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
     isEffect = soundId & SOUND_ID_EFFECT;
     if (!isEffect) {
         if (slot >= 0) {
-            /* Music takes a slot only from 0x8000 up (Sound_SelectOrCreateMusicEntry adds that);
-             * the low four bits count. */
-            if (slot < 0x8000) {
+            /* Of a slot for music only the low four bits count. */
+            if (slot < SOUND_MUSIC_SLOT) {
                 return 0;
             }
             slot &= 15;
@@ -77,17 +72,18 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
         }
     }
     limit = (def->limit & 15) + 1;
-    count = flags & 31;
+    count = loadOptions & 31;
     if (!count) {
         count = 1;
     }
     if (count == 1) {
         if (limit > count) {
             count = limit;
-            flags = (flags & ~31) | limit;
+            loadOptions = (loadOptions & ~31) | limit;
         }
     }
-    number = Sound_ChooseEntryIndex(soundId, requested, slot, count, flags & 0x1000);
+    number = Sound_ChooseEntryIndex(soundId, requested, slot, count,
+                                    loadOptions & SOUND_LOAD_IF_SPACE);
     if (number < 0) {
         return 0;
     }
@@ -98,10 +94,10 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
     if (Sound_ApplyPlayLimit(entry, soundId)) {
         return 0;
     }
-    if (kind != SOUND_KIND_STREAM && entry->id == soundId && !(entry->state & SOUND_WAITING)) {
+    if (kind != SOUND_KIND_STREAM && entry->id == soundId && !(entry->flags & SOUND_WAITING)) {
     } else {
         sameSound = 0;
-        if (!(entry->state & SOUND_WAITING)) {
+        if (!(entry->flags & SOUND_WAITING)) {
             Sound_StopLinkedEntries(entry, sameSound);
         }
     }
@@ -112,9 +108,9 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
     }
     switch (kind) {
     case SOUND_KIND_SEQUENCE:
-        load = Sound_LoadData(soundId, flags);
+        load = Sound_LoadData(soundId, loadOptions);
         if (load) {
-            Sound_InitEntry(entry,soundId,requested);
+            Sound_InitEntry(entry, soundId, requested);
             if (number < SOUND_MUSIC_ENTRIES) {
                 Sound_ResetTrackVolumes(number);
             }
@@ -127,30 +123,30 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
         }
         break;
     case SOUND_KIND_SEQUENCE_ARCHIVE:
-        load = Sound_LoadData(soundId, flags);
+        load = Sound_LoadData(soundId, loadOptions);
         if (load) {
-            Sound_InitEntry(entry,soundId,requested);
+            Sound_InitEntry(entry, soundId, requested);
             entry->load = load;
             entry->slot = slot;
             entry->fadeFrames = fadeFrames;
             entry->number = number;
             sameSound = 0;
         } else {
-            Sound_StopLinkedEntries(entry,0);
+            Sound_StopLinkedEntries(entry, 0);
             return 0;
         }
         break;
     case SOUND_KIND_SEQUENCE_ARCHIVE_3:
         for (;;) {
-            load = Sound_LoadData(soundId, flags);
+            load = Sound_LoadData(soundId, loadOptions);
             if (load) {
                 break;
             }
-            if (!Sound_StopEffectsAtOrBelowPriority(soundId,entry)) {
+            if (!Sound_StopEffectsAtOrBelowPriority(soundId, entry)) {
                 return 0;
             }
         }
-        Sound_InitEntry(entry,soundId,requested);
+        Sound_InitEntry(entry, soundId, requested);
         entry->load = load;
         entry->slot = slot;
         entry->fadeFrames = fadeFrames;
@@ -158,11 +154,11 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
         break;
     case SOUND_KIND_STREAM:
         stream = number - SOUND_FIRST_STREAM_ENTRY;
-        load = Sound_LoadSoundData(soundId, flags, stream);
+        load = Sound_LoadSoundData(soundId, loadOptions, stream);
         if (!load) {
             return 0;
         }
-        Sound_InitEntry(entry,soundId,requested);
+        Sound_InitEntry(entry, soundId, requested);
         entry->load = load;
         entry->slot = slot;
         entry->fadeFrames = fadeFrames;
@@ -170,27 +166,31 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
         entry->number = number;
         entry->handle = 0;
         for (;;) {
-            if (Sound_CreateStream(&entry->stream,stream,soundId,0)) {
+            if (Sound_CreateStream(&entry->stream, stream, soundId, 0)) {
                 break;
             }
-            if (!(entry->id & SOUND_ID_EFFECT) || !Sound_StopEffectsAtOrBelowPriority(soundId,entry)) {
-                Sound_StopLinkedEntries(entry,0);
+            if (!(entry->id & SOUND_ID_EFFECT) ||
+                !Sound_StopEffectsAtOrBelowPriority(soundId, entry)) {
+                Sound_StopLinkedEntries(entry, 0);
                 return 0;
             }
         }
         break;
-    case 0: case SOUND_KIND_WAVE: default: return 0;
+    case 0:
+    case SOUND_KIND_WAVE:
+    default:
+        return 0;
     }
-    entry->options = flags;
+    entry->options = loadOptions;
     entry->holdFrames = (def->flags & 15) * 2;
     if (sameSound) {
         Sound_ReleaseEntryData(entry);
     }
-    Sound_UpdateEntryOrder(entry,0);
-    if (Sound_GetVowSizeOrOffset(soundId,1) > 0) {
-        block = Sound_FindArchiveBlock(index | 0x8c00000);
+    Sound_UpdateEntryOrder(entry, 0);
+    if (Sound_GetVowSizeOrOffset(soundId, 1) > 0) {
+        block = Sound_FindArchiveBlock(index | SOUND_ID_VOW);
         if (block) {
-            entry->vowData = (unsigned char *)block+0x20;
+            entry->vowData = (unsigned char *)SOUND_BLOCK_DATA(block);
         }
     }
     Sound_DoNothing();

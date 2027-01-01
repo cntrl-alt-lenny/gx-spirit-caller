@@ -4,6 +4,9 @@
 #include "game/library_objects.h"
 #include "game/sound.h"
 
+/* Reads a part of a file of the sound archive to dst + offset. A null romBase stands for
+ * gSoundArchiveRomOffset. A size of -SOUND_READ_CHUNK reads only to the next multiple of 512 in
+ * the card. Returns the bytes asked for after both cuts, or -1 for a file that does not exist. */
 int Sound_ReadArchiveFile(int *romBase, unsigned int id, char *dst, int size, int offset,
         int fileOffset) {
     SndArcFat *table;
@@ -20,7 +23,7 @@ int Sound_ReadArchiveFile(int *romBase, unsigned int id, char *dst, int size, in
     if (romBase == 0) {
         romBase = &gSoundArchiveRomOffset;
     }
-    if (((id >> 20) & 0xf) == 0xd) {
+    if (SOUND_ID_KIND(id) == SOUND_KIND_ARCHIVE_WAVE) {
         id = gSoundWaveArcEntries[id & 0x3f].fileId;
     }
     table = ((SndArc *)NNS_SndArcGetCurrent())->fat;
@@ -35,8 +38,8 @@ int Sound_ReadArchiveFile(int *romBase, unsigned int id, char *dst, int size, in
     }
     source = start + (file->offset + fileOffset);
     sectorOffset = (source + *romBase) & 0x1ff;
-    if (requested < 0 && size == 0x200 && sectorOffset != 0 && (sectorOffset & 3) == 0) {
-        size = 0x200 - sectorOffset;
+    if (requested < 0 && size == SOUND_READ_CHUNK && sectorOffset != 0 && (sectorOffset & 3) == 0) {
+        size = SOUND_READ_CHUNK - sectorOffset;
     }
     File_ReadRomLocked(romBase, source, dst + offset, size);
     return size;

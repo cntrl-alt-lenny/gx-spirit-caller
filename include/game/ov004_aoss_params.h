@@ -23,6 +23,20 @@ typedef struct {
     u8 name[0x100];
 } AossUser;
 
+/* AossParams.result */
+enum {
+    AOSS_RESULT_OK,
+    AOSS_RESULT_NOT_FOUND,
+    AOSS_RESULT_SEVERAL_FOUND,
+    AOSS_RESULT_NO_ANSWER_1,    /* to the first request */
+    AOSS_RESULT_NO_ANSWER_2,
+    AOSS_RESULT_NO_ANSWER_3,
+    AOSS_RESULT_NOT_STORED,     /* the settings received are not valid text */
+    AOSS_RESULT_REFUSED_2,      /* the access point sent the error -2 */
+    AOSS_RESULT_REFUSED_3,      /* -3 */
+    AOSS_RESULT_FAILED = 15
+};
+
 /* What the caller asks for, and the result. */
 typedef struct AossParams {
     u16 security;       /* wanted ciphers, then the ones received */
@@ -33,7 +47,7 @@ typedef struct AossParams {
     s16 retryInterval;
     s16 timeout;
     u8 mac[6];
-    u8 result;
+    u8 result;          /* AOSS_RESULT_... */
     AossSettings settings;
 } AossParams;
 

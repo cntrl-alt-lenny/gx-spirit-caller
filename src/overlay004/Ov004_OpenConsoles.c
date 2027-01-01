@@ -77,7 +77,7 @@ void Ov004_OpenConsoles(void) {
     portraitPalette.layer = LAYER_DB_OBJ;
     portraitPalette.tileOffset = -1;
     portraitPalette.useExtendedPalette = 1;
-    portraitPalette.paletteOffset = 0x400;
+    portraitPalette.paletteOffset = 2 * EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&portraitPalette);
     Memory_Free(file);
 

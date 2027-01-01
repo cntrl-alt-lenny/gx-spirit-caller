@@ -12,7 +12,7 @@ int Ov004_AskToConnect(WifiTask *task) {
     if (flag) {
         return flag;
     }
-    if (CHOICE_NO - gOv004_Dialog.choice) {
+    if (CHOICE_NO - gOv004_Dialog.choice) {     /* not CHOICE_NO; a comparison does not match */
         SetState(task, WIFI_CONNECT);
         return 0;
     }

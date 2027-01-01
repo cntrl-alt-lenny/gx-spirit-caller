@@ -9,21 +9,9 @@
 #include "game/ov002_turn.h"
 #include "game/script_player.h"
 
-struct Ov002SpriteEffects;
-struct Ov002Animation;
-struct Ov002StatusPanel;
-struct Ov002PhaseBar;
-struct Ov002ButtonPanel;
-struct Ov002CardInfo;
-struct Ov002BoardView;
-struct Ov002Dialog;
-struct Ov002SmallCardCache;
 #include "game/ov002_view.h"
 #include "game/ov002_markers.h"
 #include <nnsys/g2d.h>
-
-typedef unsigned int u32;
-typedef unsigned short u16;
 
 extern void Keys_Update(void), Touch_Update(void);
 extern void Ov002_UpdateCardInfoStub(struct Ov002CardInfo *unused0);
@@ -81,7 +69,8 @@ int Ov002_RunDuelFrame(void) {
     NNS_G2dApplyOamManagerToHW(&gOv002_BoardOamManager);
     NNS_G2dResetOamManagerBuffer(&gOv002_DuelSpriteOamManager);
     NNS_G2dResetOamManagerBuffer(&gOv002_BoardOamManager);
-    *(volatile u32 *)0x04000540 = (gDepthBufferW << 1) | gManualSort;
+    REG_SWAP_BUFFERS = (gDepthBufferW << 1) | gManualSort;
+    /* Over, unless the music of a win, a loss or a draw (42 and up) is still playing. */
     if (result) {
         return Sound_GetCurrentMusic() < 42;
     }

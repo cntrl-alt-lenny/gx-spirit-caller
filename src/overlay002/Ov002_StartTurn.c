@@ -18,7 +18,7 @@ int Ov002_StartTurn(void) {
         return 0;
     case 1:
         if (Ov002_SlotHasEffect(side, PLAYER_EFFECTS, GAMBLE) != 0) {
-            Ov002_QueueSetPlayerFlag(side, 0x18, 1);
+            Ov002_QueueSetPlayerFlag(side, PLAYER_TURN_SKIPPED_BIT, 1);
         }
         if (DUEL.duelKind != 1 && DUEL.turnCount == DUEL.timeUpTurn + 1) {
             Ov002_QueueCommand(

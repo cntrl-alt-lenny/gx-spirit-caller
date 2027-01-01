@@ -5,8 +5,21 @@
 
 #include "types.h"
 
-/* Ov002_FindEffectRecord redirects category 2 to the Spell/Trap table for event 35. */
-enum { EVENT_CARD_DRAWN = 25, EVENT_SLOT_DEPARTURE = 27, EVENT_USE_SPELL_TRAP_TABLE = 35 };
+/* Events from 24 on; the lower numbers are in ov002_turn.h, ov002_summon.h and ov002_battle.h.
+ * Ov002_FindEffectRecord redirects category 2 to the Spell/Trap table for event 35. */
+enum {
+    EVENT_LINKED = 24,              /* one slot was linked to another */
+    EVENT_CARD_DRAWN = 25,
+    EVENT_RETURNED_FROM_GRAVE = 26,
+    EVENT_SLOT_DEPARTURE = 27,
+    EVENT_DISCARD = 29,
+    EVENT_LEFT_FOR_PILE = 30,       /* the destination is the graveyard or the removed cards */
+    EVENT_FORCED_ACTIVATION = 34,   /* no card can answer it, see Ov002_CanReplyToChainLink */
+    EVENT_USE_SPELL_TRAP_TABLE = 35
+};
+
+/* Ov002Effect.category: the table Ov002_FindEffectRecord searches. */
+enum { PLAYED_SPELL_TRAP = 0, ON_FIELD_TRIGGER = 1, OFF_FIELD_TRIGGER = 2, PLAYER_STARTED = 3 };
 
 typedef union {
     struct {

@@ -23,6 +23,21 @@ typedef struct {
     u16 chain;
 } Ov002CardRecord;
 
+/* The kind of a lasting effect: how long it stays, and from 6 on what links two slots. The names
+ * are the words of the puzzle files (Ov002_ParsePuzzleLine); 4, 8, 9 and 12 have none there. */
+enum {
+    EFFECT_ONLY_IN_TURN = 1,
+    EFFECT_ONLY_FACE_TURN = 2,
+    EFFECT_ONLY_FACE = 3,
+    EFFECT_FOREVER = 5,
+    PERMANENT_LINK = 6,
+    DURING_FACE_LINK = 7,
+    EQUIPMENT_LINK = 10,
+    UNION_LINK = 11,
+    CAPTURE_LINK = 13
+};
+enum { FIRST_LINK_KIND = PERMANENT_LINK, FIRST_ATTACHMENT_KIND = EQUIPMENT_LINK };
+
 /* A slot or a card copy owns a list of lasting effects. Index zero ends the list.
  * Kinds below 6 use an effect key. Links use the source player and slot instead. */
 typedef struct Ov002Node {

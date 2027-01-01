@@ -24,15 +24,15 @@ int Ov022_FadeInGameOver(void) {
         game->timer = 0;
     }
     brightness = -(game->timer << 4) / game->fadeLength;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (game->timer == 0) {
         int i;
         int letter;
         int length;
 
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
         gOv022_Allocator.gameOver.fadeLength = 0;
         gOv022_Allocator.gameOver.timer = 0;
         REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG0 | PLANE_OBJ);

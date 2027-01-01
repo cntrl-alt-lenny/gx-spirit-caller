@@ -1,5 +1,4 @@
 #include "game/ov002_field.h"
-#include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_field_counts.h"
@@ -28,15 +27,15 @@ int Ov002_GetSpellImmunityMask(int player, int slot) {
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if (((SLOT(player, slot).flags >> 6) & 1) == 0) {
-        if ((((SLOT(player, slot).flags >> 1) | (SLOT(player, slot).flags >> 2)) & 1) == 0) {
+    if (((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0) {
+        if (SLOT_PENDING(SLOT(player, slot).flags) == 0) {
             switch (id) {
             case 0x12a8:
             case THE_LEGENDARY_FISHERMAN:
             case TORPEDO_FISH:
             case CANNONBALL_SPEAR_SHELLFISH:
                 if (Ov002_IsCurrentFieldSpell(UMI) != 0) {
-                    if (((SLOT(player, slot).flags >> 6) & 1) == 0) {
+                    if (((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0) {
                         return ALL_SPELLS;
                     }
                 }

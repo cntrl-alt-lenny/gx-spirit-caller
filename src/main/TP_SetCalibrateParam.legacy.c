@@ -1,6 +1,9 @@
+#include "game/hw_registers.h"
 #include "game/touch_driver.h"
 #include <nitro/os_irq.h>
 
+/* Sets the calibration of the touch screen; NULL switches it off. Keeps 0x10000000 / scale too, so
+ * that each reading needs only a multiplication. */
 void TP_SetCalibrateParam(TouchCalibration *p) {
     int irq;
     int dx, dy;
@@ -12,14 +15,14 @@ void TP_SetCalibrateParam(TouchCalibration *p) {
     irq = OS_DisableIrq();
     dx = p->dx;
     if (dx != 0) {
-        *(volatile unsigned short *)0x04000280 = 0;
-        *(volatile unsigned int *)0x04000290 = 0x10000000;
-        *(volatile unsigned long long *)0x04000298 = (unsigned int)dx;
+        REG_DIVCNT = 0;
+        *(volatile int *)REG_ADDR_DIV_NUMER = 0x10000000;
+        REG_DIV_DENOM = (unsigned int)dx;
         gTpWork.calibration.x.origin = p->x;
         gTpWork.calibration.x.dotSize = p->dx;
-        while (*(volatile unsigned short *)0x04000280 & 0x8000) {
+        while (REG_DIVCNT & DIVCNT_BUSY) {
         }
-        gTpWork.calibration.x.scale = *(volatile int *)0x040002a0;
+        gTpWork.calibration.x.scale = *(volatile int *)REG_ADDR_DIV_RESULT;
     } else {
         gTpWork.calibration.x.origin = 0;
         gTpWork.calibration.x.dotSize = 0;
@@ -27,14 +30,14 @@ void TP_SetCalibrateParam(TouchCalibration *p) {
     }
     dy = p->dy;
     if (dy != 0) {
-        *(volatile unsigned short *)0x04000280 = 0;
-        *(volatile unsigned int *)0x04000290 = 0x10000000;
-        *(volatile unsigned long long *)0x04000298 = (unsigned int)dy;
+        REG_DIVCNT = 0;
+        *(volatile int *)REG_ADDR_DIV_NUMER = 0x10000000;
+        REG_DIV_DENOM = (unsigned int)dy;
         gTpWork.calibration.y.origin = p->y;
         gTpWork.calibration.y.dotSize = p->dy;
-        while (*(volatile unsigned short *)0x04000280 & 0x8000) {
+        while (REG_DIVCNT & DIVCNT_BUSY) {
         }
-        gTpWork.calibration.y.scale = *(volatile int *)0x040002a0;
+        gTpWork.calibration.y.scale = *(volatile int *)REG_ADDR_DIV_RESULT;
     } else {
         gTpWork.calibration.y.origin = 0;
         gTpWork.calibration.y.dotSize = 0;

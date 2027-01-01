@@ -11,7 +11,8 @@ int StoryEvent_CheckGoHome(StoryRequest *event) {
     if (event->chapterScript == 0 && system->scriptStep == STORY_READY &&
         SysWork_GetTime() == DAY_OVER && system->staysUp == 0) {
         trigger = StoryEvent_GetTrigger(event);
-        if (trigger == 2 || trigger == 5 || trigger == 7) {
+        /* No scene sets trigger 2. */
+        if (trigger == 2 || trigger == STORY_TRIGGER_MAP || trigger == STORY_TRIGGER_DUEL_END) {
             event->flags |= STORY_GO_HOME;
             return 1;
         }

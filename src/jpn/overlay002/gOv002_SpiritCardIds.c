@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_card_tables.h"
 
 /* The card of each spirit, in the order of the spirit numbers from 1. Ov002_GetSpiritCardId and

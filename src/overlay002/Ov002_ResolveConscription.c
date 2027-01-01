@@ -34,7 +34,7 @@ int Ov002_ResolveConscription(Ov002Effect *effect) {
         } else {
             Ov002_QueueMoveCopyDeckToHand(1 - effect->player,
                     DUEL.players[(1 - effect->player) & 1].deck, 0);
-            Ov002_QueueSetPlayerFlag(1 - effect->player, 2, 1);
+            Ov002_QueueSetPlayerFlag(1 - effect->player, PLAYER_HAND_SHOWN_BIT, 1);
         }
     }
     return 0;

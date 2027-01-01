@@ -3,26 +3,28 @@
 
 #include "game/file_system.h"
 
-int FS_WaitAsync(FsFile *dev) {
+/* Waits until the file's command is done. If no thread waits for it yet, this one waits for the
+ * command's turn and runs it here. Returns 1 if the command succeeded. */
+int FS_WaitAsync(FsFile *file) {
     int irq;
     int acquired = 0;
     irq = OS_DisableIrq();
-    if ((dev->flags & 1) ? 1 : 0) {
-        acquired = (dev->flags & 0x44) ? 0 : 1;
+    if ((file->flags & FS_FILE_BUSY) ? 1 : 0) {
+        acquired = (file->flags & (FS_FILE_TURN | FS_FILE_SYNC)) ? 0 : 1;
         if (acquired) {
-            dev->flags |= 4;
+            file->flags |= FS_FILE_SYNC;
             do {
-                OS_SleepThread(&dev->queue);
-            } while (!(dev->flags & 0x40));
+                OS_SleepThread(&file->queue);
+            } while (!(file->flags & FS_FILE_TURN));
         } else {
             do {
-                OS_SleepThread(&dev->queue);
-            } while ((dev->flags & 1) ? 1 : 0);
+                OS_SleepThread(&file->queue);
+            } while ((file->flags & FS_FILE_BUSY) ? 1 : 0);
         }
     }
     OS_RestoreIrq(irq);
     if (acquired) {
-        return FSi_ExecuteSyncCommand(dev);
+        return FSi_ExecuteSyncCommand(file);
     }
-    return dev->result == 0 ? 1 : 0;
+    return file->result == FS_RESULT_OK ? 1 : 0;
 }

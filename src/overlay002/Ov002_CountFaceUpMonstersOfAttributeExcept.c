@@ -22,7 +22,7 @@ int Ov002_CountFaceUpMonstersOfAttributeExcept(int player, int attribute, int ex
         }
         if (card->id != 0 && CURSOR_SLOT(row).faceUp != 0) {
             u32 flags = CURSOR_SLOT(row).flags;
-            if (!(((flags >> 1) | (flags >> 2)) & 1)) {
+            if (!SLOT_PENDING(flags)) {
                 if (Ov002_SlotHasAttribute(player, i, attribute) != 0) {
                     count++;
                 }

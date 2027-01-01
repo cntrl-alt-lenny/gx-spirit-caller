@@ -26,12 +26,11 @@ int Ov002_TriggerMarkedCardEffect(int cardId) {
             do {
 
                 if (Ov002_GetSlotCardId(side, slot) == cardId && CURSOR_SLOT(cursor).faceUp != 0 &&
-                        (((CURSOR_SLOT(cursor).flags >> 1) | (CURSOR_SLOT(cursor).flags >> 2)) &
-                                1) == 0 &&
-                        ((CURSOR_SLOT(cursor).flags >> 5) & 1) != 0) {
+                        SLOT_PENDING(CURSOR_SLOT(cursor).flags) == 0 &&
+                        ((CURSOR_SLOT(cursor).flags >> SLOT_EFFECT_MARK_BIT) & 1) != 0) {
                     Ov002_TryTriggerEffect(SLOT_TRIGGER(side, slot, cardId),
                             (u16)COPY(SLOT(side, slot).card), 0);
-                    Ov002_QueueSetSlotFlag(side, slot, 5, 0);
+                    Ov002_QueueSetSlotFlag(side, slot, SLOT_EFFECT_MARK_BIT, 0);
                     return 1;
                 }
                 slot++;

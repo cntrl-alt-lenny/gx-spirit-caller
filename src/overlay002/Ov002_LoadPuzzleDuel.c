@@ -3,8 +3,6 @@
 #include "game/ov002_prompt.h"
 #include "game/ov002_queue.h"
 
-enum { SCREEN_LIFE_POINTS = 13, SCREEN_REFRESH_PILE = 20 };
-
 /* The full list changes the order of stores during setup. */
 extern u32 gOv002_CardList[];
 #define STAGED_COUNT gOv002_CardList[3]
@@ -80,14 +78,14 @@ void Ov002_LoadPuzzleDuel(char *script, ...) {
         DUEL.phase = 7;
         Ov002_QueueCommand(DUEL_CMD_SHOW_PROMPT, 0, 5, 0);
     }
-    Ov002_StartScreenCommand(SCREEN_LIFE_POINTS, 0, DUEL.players[0].lifePoints, 0);
-    Ov002_StartScreenCommand(SCREEN_LIFE_POINTS, 1, DUEL.players[1].lifePoints, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 0, DECK, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 1, DECK, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 0, EXTRA_DECK, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 1, EXTRA_DECK, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 0, GRAVE, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 1, GRAVE, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 0, REMOVED, 0);
-    Ov002_StartScreenCommand(SCREEN_REFRESH_PILE, 1, REMOVED, 0);
+    Ov002_StartScreenCommand(SCREEN_SET_LIFE, 0, DUEL.players[0].lifePoints, 0);
+    Ov002_StartScreenCommand(SCREEN_SET_LIFE, 1, DUEL.players[1].lifePoints, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 0, DECK, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 1, DECK, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 0, EXTRA_DECK, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 1, EXTRA_DECK, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 0, GRAVE, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 1, GRAVE, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 0, REMOVED, 0);
+    Ov002_StartScreenCommand(SCREEN_PILE_COUNT, 1, REMOVED, 0);
 }

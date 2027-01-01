@@ -6,6 +6,9 @@
 #include "game/ov002_list_actions.h"
 #include "game/ov002_slot_stats.h"
 
+/* Whether the player can reply to the event with a card on the field, in the hand or in the
+ * Graveyard. With applyFilter, cards on the field and in the hand must also pass
+ * Ov002_MatchesEventReplyFilter. */
 int Ov002_HasEventReply(int player, int applyFilter) {
     int side, slot, id;
     Ov002CardWord *card;
@@ -23,7 +26,7 @@ int Ov002_HasEventReply(int player, int applyFilter) {
         }
     }
     handIndex = 0;
-    /* Keep the byte offset for handCount to match the indexed load. */
+    /* handCount, spelled out to keep the original's addressing. */
     if (handIndex < *(unsigned *)((char *)gOv002_HandCounts + (player & 1) * sizeof(Ov002Player))) {
         row = &DUEL.players[player & 1];
         card = row->hand;

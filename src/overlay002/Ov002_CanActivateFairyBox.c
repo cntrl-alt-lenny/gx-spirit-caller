@@ -1,16 +1,13 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_effect.h"
 
-/* Ov002_CanActivateFairyBox: identical body shape to 022016bc -- kind==0x12,
- * +0x14 !=0, then global word != self bit0. */
-typedef unsigned short u16;
-
-int Ov002_CanActivateFairyBox(Ov002Effect *self) {
-    if (self->event != 0x12) {
+/* On an attack with a value, when the attacking side is not this card's player. */
+int Ov002_CanActivateFairyBox(Ov002Effect *effect) {
+    if (effect->event != EVENT_ATTACK) {
         return 0;
     }
-    if (self->value == 0) {
+    if (effect->value == 0) {
         return 0;
     }
-    return gOv002_Battle.player != self->player;
+    return gOv002_Battle.player != effect->player;
 }

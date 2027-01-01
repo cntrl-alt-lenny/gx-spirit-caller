@@ -34,8 +34,8 @@ int Ov004_UpdateWifiScene(void) {
     SpriteList_Send(ENGINE_SUB);
     SpriteList_Clear(ENGINE_MAIN);
     SpriteList_Clear(ENGINE_SUB);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -scene->fade);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -scene->fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -scene->fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -scene->fade);
     if (scene->fade == 16) {
         switch (scene->screen) {
         case SCREEN_MENU:

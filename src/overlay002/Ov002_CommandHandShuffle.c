@@ -20,7 +20,7 @@ void Ov002_CommandHandShuffle(void) {
         if (Ov002_ShuffleClosedHand(player) != 0) {
             Ov002_StartScreenCommand(0x10, player, 0, 0);
         }
-        gOv002_Duel.players[player & 1].slots[PLAYER_EFFECTS].flags &= ~4;
+        gOv002_Duel.players[player & 1].slots[PLAYER_EFFECTS].flags &= ~PLAYER_HAND_SHOWN;
         COMMAND_QUEUE.step++;
         break;
     case 1:

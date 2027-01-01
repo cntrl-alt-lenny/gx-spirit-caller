@@ -14,7 +14,7 @@ int Sound_SetPan(int id, int pan, unsigned short frames) {
         return 0;
     }
     entry->pan = pan;
-    if (entry->state & (SOUND_WAITING | SOUND_STARTING)) {
+    if (entry->flags & (SOUND_WAITING | SOUND_STARTING)) {
         return 1;
     }
     switch (SOUND_ID_KIND(entry->id)) {
@@ -25,19 +25,19 @@ int Sound_SetPan(int id, int pan, unsigned short frames) {
         NNS_SndWaveOutSetPan(entry->handle, pan);
         break;
     default:
-        if (gSound.defs[(unsigned short)entry->id].flags & SOUND_DEF_SEPARATE_PAN) {
-            v = (pan - 0x40) * 2;
+        if (gSound.defs[(unsigned short)entry->id].flags & SOUND_DEF_STEREO) {
+            v = (pan - SOUND_PAN_CENTRE) * 2;
             if (v < 0) {
                 v = 0;
             }
             Snd_SetHandleTrackPan(&entry->sequence, 1, v);
             v = pan * 2;
-            if (v > 0x7f) {
-                v = 0x7f;
+            if (v > 127) {
+                v = 127;
             }
-            Snd_SetHandleTrackPan(&entry->sequence, 2, v - 0x7f);
+            Snd_SetHandleTrackPan(&entry->sequence, 2, v - 127);
         } else {
-            Snd_SetHandleTrackPan(&entry->sequence, 0xffff, pan - 0x40);
+            Snd_SetHandleTrackPan(&entry->sequence, 0xffff, pan - SOUND_PAN_CENTRE);
         }
         break;
     }

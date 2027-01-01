@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_HandleMoveWaitAnswer(void) {
-    if (Ov004_GetBarResult() != 0) {
+    if (Ov004_GetBarResult() != UI_BAR_LEFT) {
         return;
     }
     Ov004_StopSound();

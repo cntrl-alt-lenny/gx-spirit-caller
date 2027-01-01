@@ -6,8 +6,6 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_effects.h"
 
-/* Ov002_IsBattlePhaseSkipped  Whether the Battle Phase is skipped. */
-
 #define MSG_SKIP_BATTLE 0x136
 
 /* Start the phase, then consume one pending 0x1a7a effect per call. */

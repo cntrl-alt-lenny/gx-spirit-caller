@@ -14,6 +14,6 @@ void Ov004_StartAossSession(AossParams *params) {
     session->wanted = params->security & 15;
     session->kind = params->user.kind;
     session->received = 0;
-    session->address = 0xc0a80b01;
+    session->address = AOSS_PEER_ADDRESS;
     session->joined = 0;
 }

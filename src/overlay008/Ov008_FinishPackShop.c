@@ -53,8 +53,8 @@ int Ov008_FinishPackShop(void) {
     REG_DB_WINOUT &= ~WINOUT_OBJ_MASK;
     REG_DB_WINOUT &= ~WINOUT_OUTSIDE_MASK;
     REG_DB_DISPCNT &= ~WINDOWS_MASK;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     Text_FreeFonts();
     Memory_FreeGroups();
     return 1;

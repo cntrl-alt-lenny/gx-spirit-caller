@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/ov002_board.h"
 #include "game/ov002_position.h"
 #include "game/ov002_status.h"
@@ -61,7 +62,7 @@ void Ov002_DrawMaterialMarks(Ov002BoardMarkers *self) {
         sprite.attr = (sprite.attr & ~0xc00) | 0x400;
         n = NNS_G2dEntryOamManagerAffine(&gOv002_BoardOamManager, scaled);
         sprite.attr = (sprite.attr & 0xc1fffcff) | 0x300 | (n << 25);
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 0, 63, scale, 16 - scale);
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, 0, 63, scale, 16 - scale);
         NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
     }
     angle = (u16)(-self->tick << 8) >> 4;

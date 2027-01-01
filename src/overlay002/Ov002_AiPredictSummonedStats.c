@@ -2,7 +2,7 @@
 #include "game/ov002_core.h"
 #include "game/ov002_prediction.h"
 #include "game/ov002_selection.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/card_data.h"
 #include "game/ov002_slot_stats.h"
 
@@ -28,7 +28,7 @@ void Ov002_AiPredictSummonedStats(int player, int id, int tributeCount, u16 *tri
                             gOv002_Selection.list[0] * 700;
                 break;
             case UFOROID_FIGHTER: {
-                int value = EFFECTS.summonValue6a8;
+                int value = EFFECTS.totalAttack;
                 if (value > 0xffff) {
                     value = 0xffff;
                 }

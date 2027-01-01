@@ -1,4 +1,6 @@
 #include "game/message_queues.h"
+#include "game/pxi_callbacks.h"
+#include "game/wireless_library.h"
 #include "game/wm_records.h"
 
 #include <nitro/os_cache.h>
@@ -7,18 +9,19 @@
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
+/* Sends a command that is a record of its own, in a free command buffer. */
 int WMi_SendCommandDirect(const void *command, int size) {
-    WmCommandBuffer *result = WmGetCommandBuffer4Arm7();
-    int r;
+    WmCommandBuffer *buffer = WmGetCommandBuffer4Arm7();
+    int sent;
 
-    if (result == 0) {
-        return 8;
+    if (buffer == 0) {
+        return WM_ERRCODE_FIFO_ERROR;
     }
 
-    MI_CpuCopyBytes(command, result, size);
-    DC_StoreRange(result, size);
-    r = PXI_SendWordByFifo(0xa, (int)result, 0);
-    OS_SendMessage(&gWmCommandBufferQueue, result, 1);
+    MI_CpuCopyBytes(command, buffer, size);
+    DC_StoreRange(buffer, size);
+    sent = PXI_SendWordByFifo(PXI_TAG_WIRELESS, (int)buffer, 0);
+    OS_SendMessage(&gWmCommandBufferQueue, buffer, 1);
 
-    return (r < 0) ? 8 : 2;
+    return (sent < 0) ? WM_ERRCODE_FIFO_ERROR : WM_ERRCODE_OPERATING;
 }

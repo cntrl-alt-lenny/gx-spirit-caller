@@ -52,7 +52,7 @@ void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data) {
         if (DWC_MATCH->state != DWC_STATE_SYNC_ANSWERED) {
             return;
         }
-        DwcMatch_AdvancePeerSetup(4);
+        DwcMatch_AdvancePeerSetup(DWC_SETUP_ALL_READY);
         break;
     }
 }

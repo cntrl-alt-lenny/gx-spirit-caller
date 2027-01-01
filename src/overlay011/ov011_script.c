@@ -13,9 +13,9 @@ int Ov011_IsMapScriptIdle(void) {
 
 /* Who the next duel is against, its kind, and where. */
 void Ov011_SetDuel(int opponent, int kind, int field) {
-    SCRIPT_WORK()->duelist = opponent;
-    SCRIPT_WORK()->duelKind = kind;
-    SCRIPT_WORK()->duelPlace = field;
+    SysWork_GetStoryEvent()->duelist = opponent;
+    SysWork_GetStoryEvent()->duelKind = kind;
+    SysWork_GetStoryEvent()->duelPlace = field;
 }
 
 /* Start the chosen story script and return the duel field for the current spot. */
@@ -24,7 +24,7 @@ int Ov011_StartStoryAndGetSpotField(void) {
 
     StoryEvent_PreviewScript(&gOv011_Map.script);
     Story_PrepareScript();
-    Ov000_StartScript(SCRIPT_WORK()->script);
+    Ov000_StartScript(SysWork_GetStoryEvent()->script);
     time = SysWork_GetTime();
     return Ov011_GetSpotField(gOv011_MapScene.work.area, gOv011_MapScene.work.spot, time);
 }
@@ -56,7 +56,7 @@ void Ov011_MeetPerson(void) {
         number = place + PLACE_NUMBER;
         duelist = Ov011_FindDuelistToTalkToInPlace(place);
         SysWork_SetPlace(number);
-        SCRIPT_WORK()->place = number;
+        SysWork_GetStoryEvent()->place = number;
         number = Ov011_GetPlaceField(number, SysWork_GetTime());
         if (duelist) {
             SysWork_SetDuelist(duelist);
@@ -73,7 +73,7 @@ void Ov011_MeetPerson(void) {
                 map->enterPlace = 1;
             } else {
                 Ov000_RunScriptFile(gOv011_PathNoPerson);
-                SYSTEM_WORK()->showWindow = 1;
+                GetSystemWork()->showWindow = 1;
             }
         }
     } else {
@@ -102,10 +102,11 @@ void Ov011_MeetPerson(void) {
         number = Ov011_StartStoryAndGetSpotField();
     }
     /* number is the field now. */
-    if ((SCRIPT_WORK()->flags & SCRIPT_FLAG_100) || (SCRIPT_WORK()->flags & SCRIPT_FLAG_200)) {
+    if ((SysWork_GetStoryEvent()->flags & SCRIPT_FLAG_100)
+            || (SysWork_GetStoryEvent()->flags & STORY_SHADOW_DUEL)) {
         Ov011_SetDuel(duelist, 0, number);
     } else {
-        SCRIPT_WORK()->place = 0;
+        SysWork_GetStoryEvent()->place = 0;
     }
 }
 
@@ -116,10 +117,10 @@ static inline int isWindowWanted(void) {
     if (gOv011_MapScene.work.script.chapterScript) {
         return 0;
     }
-    if (SYSTEM_WORK()->hideWindow) {
+    if (GetSystemWork()->hideWindow) {
         return 0;
     }
-    if (SYSTEM_WORK()->showWindow) {
+    if (GetSystemWork()->showWindow) {
         return 1;
     }
     if (map->enterPlace) {
@@ -151,7 +152,7 @@ void Ov011_UpdateScript(void) {
             if (map->scriptKind == SCRIPT_STORY) {
                 StoryEvent_PreviewScript(&map->script);
                 Story_PrepareScript();
-                Ov000_StartScript(SCRIPT_WORK()->script);
+                Ov000_StartScript(SysWork_GetStoryEvent()->script);
                 map->storyFollows = 0;
                 Ov011_UpdateAmbience(VIEW_ISLAND);
             } else {
@@ -159,14 +160,14 @@ void Ov011_UpdateScript(void) {
             }
             Ov000_PauseScript(1);
             Ov000_HideTimeBar(1);
-            Ov000_SetWindowStyle(0);
+            Ov000_SetWindowStyle(WINDOW_NAMED);
             if (isWindowWanted() && Ov000_IsWindowOpen() == 0) {
-                SYSTEM_WORK()->showWindow = 0;
+                GetSystemWork()->showWindow = 0;
                 Ov011_ShowWindow();
             }
-            SYSTEM_WORK()->hideWindow = 0;
+            GetSystemWork()->hideWindow = 0;
             Ov000_LoadWindowFrame(0);
-            Ov000_SetNameColour(9);
+            Ov000_SetNameColour(NAME_COLOUR);
             Ov011_EndHighlight();
             map->scriptStep++;
         }
@@ -214,9 +215,9 @@ void Ov011_UpdateScript(void) {
         }
         if (Ov000_IsWindowOpen() == 0) {
             if (map->view == VIEW_ISLAND) {
-                Ov000_SetWindowStyle(0);
+                Ov000_SetWindowStyle(WINDOW_NAMED);
             } else {
-                Ov000_SetWindowStyle(1);
+                Ov000_SetWindowStyle(WINDOW_CENTRED);
             }
             Ov000_HideTimeBar(0);
             Ov000_LoadWindowFrame(0);

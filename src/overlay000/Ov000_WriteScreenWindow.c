@@ -6,7 +6,7 @@ void Ov000_WriteScreenWindow(int screen, int window, int inside, int outside) {
     ScreenRect rect = gOv000_ScreenWindows[screen].windows[window].rect;
 
     switch (screen) {
-    case 0:
+    case SCREEN_MAIN:
         switch (window) {
         case 0:
             REG_WININ = (REG_WININ & ~0x3f) | inside | WINDOW_EFFECTS;
@@ -21,7 +21,7 @@ void Ov000_WriteScreenWindow(int screen, int window, int inside, int outside) {
         }
         REG_WINOUT = (REG_WINOUT & ~0x3f) | outside | WINDOW_EFFECTS;
         break;
-    case 1:
+    case SCREEN_SUB:
         switch (window) {
         case 0:
             REG_DB_WININ = (REG_DB_WININ & ~0x3f) | inside | WINDOW_EFFECTS;

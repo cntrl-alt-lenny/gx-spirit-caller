@@ -30,7 +30,7 @@ int FS_RegisterArchiveName(FSArchive *archive, const char *name, int length) {
         }
         archive->name = FSi_GetPackedName(name, length);
         result = 1;
-        archive->flags = archive->flags | 1;
+        archive->flags = archive->flags | FS_ARCHIVE_REGISTERED;
     }
     OS_RestoreIrq(saved);
     return result;

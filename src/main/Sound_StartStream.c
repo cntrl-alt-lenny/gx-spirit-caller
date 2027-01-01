@@ -30,7 +30,7 @@ int Sound_StartStream(SoundStreamPlayer *player) {
             player->header = (SoundStreamHeader *)SOUND_BLOCK_DATA(block);
             sample = (player->header->sampleRate * player->pos) / 1000;
             cursor = player->cursors;
-            start = sample - Mod(sample, 0x3f8);
+            start = sample - Mod(sample, 1016);
             for (i = 0; i < 2; i++, cursor++) {
                 cursor->pos = start;
                 cursor->blockCount = 0;
@@ -42,7 +42,7 @@ int Sound_StartStream(SoundStreamPlayer *player) {
 
                     channel->offset = start;
                     channel->filled = 0;
-                    channel->block = 0xffff;
+                    channel->block = 0xffff;    /* no block read yet */
                     row += sizeof(*channel);
                 }
             }
@@ -68,7 +68,7 @@ int Sound_StartStream(SoundStreamPlayer *player) {
             player->sampleBytes = 2;
             player->blockStep = 0x100;
             switch (player->header->waveType) {
-            case 0:
+            case 0:         /* 8-bit samples */
                 player->blockStep = 0x200;
                 format = 0;
                 player->sampleBytes = 1;
@@ -76,13 +76,13 @@ int Sound_StartStream(SoundStreamPlayer *player) {
                 player->channelOffset = player->header->lastBlockBytes;
                 player->end = player->header->sampleCount;
                 break;
-            case 1:
+            case 1:         /* 16-bit samples */
                 player->blockSamples = 0x100;
                 format = 1;
                 player->channelOffset = player->header->lastBlockBytes;
                 player->end = player->header->sampleCount;
                 break;
-            case 2:
+            case 2:         /* ADPCM, decoded to 16 bits here */
                 format = 1;
                 player->decodeAdpcm = 1;
                 player->blockSamples = player->header->blockSamples;
@@ -92,7 +92,7 @@ int Sound_StartStream(SoundStreamPlayer *player) {
                 samples = header->blockSamples * (count - 1);
                 player->end = samples + header->lastBlockSamples;
                 break;
-            case 16:
+            case 16:        /* in blocks like 2, but not decoded */
                 format = 1;
                 player->blockSamples = player->header->blockSamples;
                 player->channelOffset = player->header->blockBytes;

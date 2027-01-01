@@ -13,6 +13,6 @@ int Ov000_CmdSetDuelType(int *args) {
     }
     SysWork_GetStoryEvent()->duelPlace = gOv000_DuelPlaces[args[2] - 1][partOfDay];
     SysWork_SetNextScene(1);
-    SYSTEM_WORK()->storyChosen = 1;
+    GetSystemWork()->storyChosen = 1;
     return 1;
 }

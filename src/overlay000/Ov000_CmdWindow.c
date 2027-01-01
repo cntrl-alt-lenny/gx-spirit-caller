@@ -4,7 +4,7 @@
 int Ov000_CmdWindow(int *args) {
     if (args[0] == 0) {
         if (Ov000_GetWindowStyle()) {
-            Ov000_SetWindowStyle(0);
+            Ov000_SetWindowStyle(WINDOW_NAMED);
             Ov000_LoadWindowFrame(0);
         }
         if (Ov000_IsWindowOpen() == 0) {

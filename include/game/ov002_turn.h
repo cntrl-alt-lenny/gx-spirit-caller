@@ -23,8 +23,11 @@ extern Ov002RequestAndReply gOv002_DuelRequestAndReply;
 #define DUEL_INFO gOv002_DuelInfo
 #define PLAYER_TYPE gOv002_PlayerTypes
 
-enum { COMPUTER_PLAYER = 1, REMOTE_PLAYER = 2 };
-enum { PUZZLE_DUEL = 3, PHASE_ACTION_BASE = 13 };
+/* Player types. A stored player's duel comes from Ov002_QueueStoredCommands. */
+enum { HUMAN_PLAYER = 0, COMPUTER_PLAYER = 1, REMOTE_PLAYER = 2, STORED_PLAYER = 3 };
+/* DUEL.selectedAction: the draw, then one action for each phase. ACTION_ACTIVATE is in
+ * ov002_chain.h and PICK_TARGET in ov002_battle.h. */
+enum { PUZZLE_DUEL = 3, ACTION_DRAW = 12, PHASE_ACTION_BASE = 13 };
 enum { WIN_LOCAL = 1, WIN_OTHER = 2, WIN_DRAW = 3 };
 enum { EVENT_DRAW = 1, EVENT_STANDBY, EVENT_TO_BATTLE, EVENT_TO_END, EVENT_END_PHASE };
 

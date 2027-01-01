@@ -27,6 +27,28 @@ typedef union {
 
 extern volatile SceneModeTarget gSceneModeTargets[58];
 
+/* SharedState.mode, the rows of gSceneModeTargets that have a scene. Scene_StartNext adds one first,
+ * so a function that chooses a scene stores its mode minus one. */
+enum {
+    SCENE_MODE_LOGO = 1, SCENE_MODE_TITLE = 2, SCENE_MODE_MAP = 4, SCENE_MODE_ROOM = 6,
+    SCENE_MODE_ACADEMY = 8, SCENE_MODE_DECK_EDIT = 10, SCENE_MODE_DECK_TUNE = 12,
+    SCENE_MODE_TRADE_LIST = 14, SCENE_MODE_RECIPE_VIEW = 16, SCENE_MODE_LIMIT_LIST = 18,
+    SCENE_MODE_CARD_LIST = 20, SCENE_MODE_WIRELESS = 22, SCENE_MODE_PACK_SHOP = 24,
+    SCENE_MODE_TUTORIAL = 26, SCENE_MODE_PUZZLE = 28, SCENE_MODE_MAIL = 30,
+    SCENE_MODE_PASSWORD = 32, SCENE_MODE_CREDITS = 34, SCENE_MODE_GAME_OVER = 36,
+    SCENE_MODE_SAVE_ON_CLEAR = 38, SCENE_MODE_EFFECT_VIEWER = 40, SCENE_MODE_CHARA_MAKE = 42,
+    SCENE_MODE_QUIZ = 44, SCENE_MODE_FRIEND_MENU = 46, SCENE_MODE_CLOSET = 48,
+    SCENE_MODE_DUELIST_LIST = 50, SCENE_MODE_DUEL = 52, SCENE_MODE_WIFI = 54,
+    SCENE_MODE_WIFI_SETTINGS = 56
+};
+
+/* SysWork_SetNextScene: the scene that the story asks for. */
+enum {
+    NEXT_SCENE_NONE, NEXT_SCENE_DUEL, NEXT_SCENE_RESET, NEXT_SCENE_TRADE_LIST, NEXT_SCENE_ROOM,
+    NEXT_SCENE_CHARA_MAKE, NEXT_SCENE_MAP, NEXT_SCENE_GAME_OVER, NEXT_SCENE_CREDITS,
+    NEXT_SCENE_QUIZ, NEXT_SCENE_DECK_TUNE
+};
+
 #include "scene_random.h"
 
 extern int Scene_Run(void);
@@ -66,6 +88,9 @@ extern int Ov021_RunCreditsScene(void);
 extern int Ov023_RunNameEntryScene(void);
 extern void Overlay_Request(int first, int second, SceneStep start);
 extern void Overlay_RunRequest(void);
+/* In the scenes with this hint START confirms and these buttons leave. */
+#define CONFIRM_LEAVE_KEYS \
+    (KEY_A | KEY_B | KEY_SELECT | KEY_R | KEY_L | KEY_X | KEY_Y | 0x2000)
 extern int Scene_DrawConfirmHint(void);
 extern void Scene_RecordCurrent(void);
 extern int Scene_ReturnToPrevious(void);

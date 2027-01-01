@@ -38,6 +38,6 @@ int RecycleRegion(FndMBlockList *h, HeapRegion *r) {
     if (t.end - t.start < 0x10) {
         return 0;
     }
-    InsertMBlock(h, InitMBlock((void **)&t, 0x4652), prev);
+    InsertMBlock(h, InitMBlock((void **)&t, FND_MBLOCK_FREE), prev);
     return 1;
 }

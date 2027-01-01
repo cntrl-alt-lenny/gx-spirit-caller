@@ -11,9 +11,6 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_slot_stats.h"
 
-/* A bit of slots[PLAYER_EFFECTS].flags: a monster of the player went from the field to the grave.
- * Last Will asks for it. */
-enum { PLAYER_LOST_MONSTER = 0x2000000 };
 enum { RECORD_TRIBUTES = 30 };
 
 /* The high halfword of the first screen argument says how the card moves. 8 has no animation. */

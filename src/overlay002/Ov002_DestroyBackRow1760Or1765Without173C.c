@@ -18,7 +18,7 @@ int Ov002_DestroyBackRow1760Or1765Without173C(void) {
             if (card->card.id == 0x1760 || card->card.id == 0x1765) {
                 u32 flags = CURSOR_SLOT(cursor).flags;
                 u16 active = CURSOR_SLOT(cursor).faceUp;
-                if ((active & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1)) != 0) {
+                if (EFFECT_ACTIVE(active, flags) != 0) {
                     if (Ov002_CountActiveMonstersOfIncludingBattle(player, 0x173c) == 0) {
                         Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                         return 1;

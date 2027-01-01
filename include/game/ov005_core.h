@@ -103,8 +103,10 @@ typedef struct ListRow {
     int id;
     short drawnY;                   /* in the picture of 256 lines, -1 if it is not there */
     u16 level;                      /* below the root; each one is 16 pixels further right */
-    u16 icons[2];
+    u16 icons[2];                   /* ROW_ICON_... */
 } ListRow;                          /* 0x10 bytes */
+#define ROW_ICON_NUMBER 0x3fff      /* or NO_ICON */
+#define ROW_ICON_FLAGS 0xc000
 
 /* Where a row is on the screen. */
 typedef struct {

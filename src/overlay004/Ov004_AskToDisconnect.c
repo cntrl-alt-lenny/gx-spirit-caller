@@ -12,7 +12,7 @@ void Ov004_AskToDisconnect(WifiTask *task) {
     if (flag) {
         return;
     }
-    if (CHOICE_NO - gOv004_Dialog.choice) {
+    if (CHOICE_NO - gOv004_Dialog.choice) {     /* not CHOICE_NO; a comparison does not match */
         Wifi_LogOut(Wifi_GetSession());
         SetState(task, WIFI_DISCONNECT);
         Ov004_ShowSearchMenu(0);
