@@ -3,7 +3,7 @@
 void Ov000_FreeScript(void) {
     Script *script = &gOv000_Script;
 
-    if (data_ov000_021c8b60.state.code == 0) {
+    if (gOv000_Script_StateFromWorkBase.state.code == 0) {
         return;
     }
     Memory_FreeBlock(script->state.code);

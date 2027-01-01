@@ -1557,8 +1557,8 @@ gOv000_ScriptWork kind:bss addr:0x021c7c40
 gOv000_PackNamesWork kind:bss addr:0x021c7c44
 gOv000_CardDataWork kind:bss addr:0x021c7c50
 gOv000_Script kind:bss addr:0x021c7c8c
-data_ov000_021c8c40 kind:bss addr:0x021c8c40
-data_ov000_021c8c8c kind:bss addr:0x021c8c8c
+gOv000_Script_StateFromWorkBase kind:bss addr:0x021c8c40
+gOv000_Script_StateBase kind:bss addr:0x021c8c8c
 gOv000_LevelBases kind:bss addr:0x021c9bcc
 gOv000_Portraits kind:bss addr:0x021c9c18
 gOv000_ScriptTexts kind:bss addr:0x021c9d58

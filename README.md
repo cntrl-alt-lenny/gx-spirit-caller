@@ -41,21 +41,21 @@ AI models do most of the work, and a different model or a fresh session reviews 
 | | Europe | USA | Japan |
 |---|:---:|:---:|:---:|
 | **ROM rebuilds byte for byte** | ✅ | ✅ | ✅ |
-| **Code in C** | 99.2% | 99.2% | 99.2% |
+| **Code in C** | 99.3% | 99.3% | 99.3% |
 | **Functions named** | 99.5% | 99.5% | 99.5% |
-| **Initialised data in C** | 87.8% | 86.8% | 86.8% |
+| **Initialised data in C** | 99.2% | 98.7% | 98.7% |
 
 </div>
 
-<sub>29 December 2026. The rest is still assembly, which is why the ROMs match in full. The chart above updates itself.
-A match proves the bytes, not the names: those are our best reading of the code.</sub>
+<sub>1 January 2027. The rest is assembly or original bytes; most of that code appears to have been written in assembly in the original too.
+The chart above updates itself. A match proves the bytes, not the names: those are our best reading of the code.</sub>
 
 <p align="center">
   <img src="assets/game-map.svg" alt="What the game code is made of: the duel 45%, engine and libraries 29%, Wi-Fi and wireless 10%, decks and cards 6%, menus and the rest 6%, story and island 4%" width="760">
 </p>
 
 <details>
-<summary><strong>Heatmaps</strong>: every source file as one cell, sized by bytes</summary>
+<summary><strong>Heatmaps</strong>: one cell for each file with code, and for code without a file, sized by bytes</summary>
 <br>
 <p align="center"><strong>Europe</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-eur.svg" alt="Heatmap of the European version" width="100%"></p>
 <p align="center"><strong>USA</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-usa.svg" alt="Heatmap of the USA version" width="100%"></p>
@@ -64,7 +64,8 @@ A match proves the bytes, not the names: those are our best reading of the code.
 
 ## Look inside
 
-Can you summon Valkyrion the Magna Warrior? This is one of the checks, as the game stores it:
+To split back into its three Magnet Warriors, Valkyrion the Magna Warrior needs all three in the player's Graveyard.
+This is its check for Alpha, as the game stores it:
 
 ```asm
 ldr   r1, [pc, #68]     @ 0x1288
@@ -99,7 +100,7 @@ More to explore:
 ## Build it
 
 You need your own dump of the game: this repository contains no ROMs.
-Put it in `orig/` as [BUILD.md](BUILD.md) explains, then:
+Set up once as [BUILD.md](BUILD.md#quick-start) explains, then:
 
 ```bash
 python tools/configure.py eur   # or usa, jpn

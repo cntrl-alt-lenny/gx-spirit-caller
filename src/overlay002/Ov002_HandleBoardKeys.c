@@ -52,7 +52,7 @@ static inline Ov002Point CursorPos(Ov002BoardMarkers *board) {
 
 static inline void Notify(void) {
     gOv002_CardInfo.dirty = 1;
-    data_ov002_022d1910.relations[0][0] = 0xffff;
+    gOv002_BoardView_MarkersBase.relations[0][0] = 0xffff;
 }
 
 /* The arrow keys move the cursor and skip an empty hand. The buttons pick the card or open its menu,

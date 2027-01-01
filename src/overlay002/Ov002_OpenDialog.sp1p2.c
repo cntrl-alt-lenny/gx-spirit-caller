@@ -1,4 +1,4 @@
-#include "game/duel_rewards.h"
+#include "game/duel_deposit.h"
 #include "game/ov002_card_copies.h"
 #include "game/ov002_duel_labels.h"
 #include "game/ov002_strings.h"
@@ -239,12 +239,12 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
         self->selection = 0;
         self->bits = 0;
         if (Link_GetKind() == 2) {
-            gSave.wifiExperience += data_02104eac.wifiExperience;
-            gSave.experience += data_02104eac.experience;
-            gSave.points += data_02104eac.points;
-            data_02104eac.wifiExperience = 0;
-            data_02104eac.experience = 0;
-            data_02104eac.points = 0;
+            gSave.wifiExperience += gSharedState_DepositBase.wifiExperience;
+            gSave.experience += gSharedState_DepositBase.experience;
+            gSave.points += gSharedState_DepositBase.points;
+            gSharedState_DepositBase.wifiExperience = 0;
+            gSharedState_DepositBase.experience = 0;
+            gSharedState_DepositBase.points = 0;
         }
         gOv002_DuelScene.clock = 1800;
         break;

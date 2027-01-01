@@ -8,7 +8,7 @@ void Ov000_StartScript(void *code) {
     /* The frame of the main program: its return address is 0, which ends the script. */
     gOv000_ScriptWork.stack[0] = 0;
     gOv000_ScriptWork.stack[1] = 0;
-    data_ov000_021c8c40.state.bases[0] = 0;
+    gOv000_Script_StateFromWorkBase.state.bases[0] = 0;
     if (!code) {
         return;
     }

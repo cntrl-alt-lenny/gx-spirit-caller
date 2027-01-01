@@ -3,7 +3,7 @@
 void Ov000_StopLoopSound(void) {
     Script *script = &gOv000_Script;
 
-    if (!data_ov000_021c8b60.state.loopSound) {
+    if (!gOv000_Script_StateFromWorkBase.state.loopSound) {
         return;
     }
     Sound_FadeOut(script->state.loopSound, 0);

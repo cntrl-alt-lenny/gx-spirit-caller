@@ -6,9 +6,9 @@ int Ov000_CmdSetBlend(int *args) {
     Script *script = &gOv000_Script;
     int subPlanes, mainPlanes;
 
-    data_ov000_021c8c8c.state.blendFrom = data_ov000_021c8c8c.state.blendTo;
-    data_ov000_021c8c8c.state.blendTo = args[1];
-    data_ov000_021c8c8c.state.fadeLeft = 255;
+    gOv000_Script_StateBase.state.blendFrom = gOv000_Script_StateBase.state.blendTo;
+    gOv000_Script_StateBase.state.blendTo = args[1];
+    gOv000_Script_StateBase.state.fadeLeft = 255;
     script->state.fadeStep = args[2] ? 255 / args[2] : 255;
     script->state.fadeScreens = 0;
     subPlanes = args[0] & 0xff;

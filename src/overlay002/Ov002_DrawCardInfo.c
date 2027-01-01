@@ -32,7 +32,7 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
     Ov002BoardLocation input;
 
     row = (int)gSave.duelLayout / 2 ? 22 : 0;
-    input = data_ov002_022d1910.cursor.location;
+    input = gOv002_BoardView_MarkersBase.cursor.location;
     id = 0;
     entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, input.player, input.area, input.index);
     if (entry && entry->active) {

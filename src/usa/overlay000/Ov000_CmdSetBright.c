@@ -6,9 +6,9 @@ int Ov000_CmdSetBright(int *args) {
     Script *script = &gOv000_Script;
     int mainPlanes;
 
-    data_ov000_021c8bac.state.brightFrom = data_ov000_021c8bac.state.brightTo;
-    data_ov000_021c8bac.state.brightTo = args[1];
-    data_ov000_021c8bac.state.fadeLeft = 255;
+    gOv000_Script_StateBase.state.brightFrom = gOv000_Script_StateBase.state.brightTo;
+    gOv000_Script_StateBase.state.brightTo = args[1];
+    gOv000_Script_StateBase.state.fadeLeft = 255;
     script->state.fadeStep = args[2] ? 255 / args[2] : 255;
     script->state.fadeScreens = 0;
     if (args[0] & 0xff) {

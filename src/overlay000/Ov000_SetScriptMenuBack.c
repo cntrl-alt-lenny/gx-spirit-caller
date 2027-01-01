@@ -2,5 +2,5 @@
 #include "game/ov000_story.h"
 
 void Ov000_SetScriptMenuBack(u32 back) {
-    data_ov000_021c8c8c.state.menuBack = back;
+    gOv000_Script_StateBase.state.menuBack = back;
 }

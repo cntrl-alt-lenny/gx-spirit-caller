@@ -6,6 +6,6 @@
 
 /* gObject3dState.objects: the original also has this address by itself. */
 struct Object3d;
-extern struct Object3d *data_02186a1c;
+extern struct Object3d *gObject3dState_Objects;
 
 #endif /* GAME_MAIN_CORE_H_ */

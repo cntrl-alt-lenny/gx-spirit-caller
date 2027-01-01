@@ -21,7 +21,7 @@ int Ov004_RunNewCard(void) {
     int width;
 
     count = gSharedState.newCards;
-    card = data_02104dac.newCard;
+    card = gSharedState_NewCardBase.newCard;
     if (scene->fade) {
         return 0;
     }

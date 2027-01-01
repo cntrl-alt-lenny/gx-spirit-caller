@@ -11,7 +11,7 @@
 
 #define BACKUP_WORK_SIZE 0x700
 
-extern void func_0208c840();        /* sets up the displays */
+extern void func_0208c840(); /* does nothing */
 extern void FS_Init(u32 dmaChannel);
 struct DwcSettingsWork;
 

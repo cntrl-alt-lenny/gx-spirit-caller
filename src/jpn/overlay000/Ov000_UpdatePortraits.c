@@ -4,7 +4,7 @@
 void Ov000_UpdatePortraits(void) {
     Portrait *portrait;
     u32 i;
-    int talking = data_ov000_021c8bac.state.speaker;
+    int talking = gOv000_Script_StateBase.state.speaker;
 
     for (portrait = gOv000_Portraits, i = 0; i < PORTRAITS; i++, portrait++) {
         if (talking & 1) {

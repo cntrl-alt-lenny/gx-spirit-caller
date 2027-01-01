@@ -180,7 +180,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
             preview.index = index;
             preview.faceUp = 1;
             preview.battlePosition = 0;
-            data_ov002_022d1830.cursor.location = preview;
+            gOv002_BoardView_MarkersBase.cursor.location = preview;
             BOARD.previewTicks = TARGET_TICKS;
         }
         {
@@ -538,7 +538,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_INVALIDATE_CARD_INFO:
         gOv002_CardInfo.dirty = 1;
-        data_ov002_022d1830.relations[0][0] = 0xffff;
+        gOv002_BoardView_MarkersBase.relations[0][0] = 0xffff;
         BOARD.unusable = -1;
         BOARD.attackerMask = -1;
         return 1;

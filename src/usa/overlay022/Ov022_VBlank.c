@@ -21,7 +21,7 @@ void Ov022_VBlank(void) {
     int i;
     SpriteList *screen;
 
-    if (data_ov022_021ac9c0.coloursChanged == 1) {
+    if (gOv022_GameOver_ColoursChangedBase.coloursChanged == 1) {
         game->coloursChanged = 0;
         GX_BeginLoadBGExtPltt();
         GX_LoadBGExtPltt(game->shownColours[UPPER], SLOT_OFFSET(2), sizeof(game->shownColours[0]));

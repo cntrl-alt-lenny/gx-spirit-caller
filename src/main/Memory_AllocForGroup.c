@@ -7,7 +7,7 @@
 #include <nitro/os_irq.h>
 #include <nnsys/fnd_heap.h>
 
-extern void func_020067f8(void);        /* called on allocation failure */
+extern void Memory_DoNothing(void);        /* called on allocation failure */
 
 void *Memory_AllocForGroup(int size, int alignment, int group) {
     int irq = OS_DisableIrq();
@@ -19,7 +19,7 @@ void *Memory_AllocForGroup(int size, int alignment, int group) {
 
     gMemoryState.blocks++;
     if (block == 0) {
-        func_020067f8();
+        Memory_DoNothing();
     }
     return block;
 }

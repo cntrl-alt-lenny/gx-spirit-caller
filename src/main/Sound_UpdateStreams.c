@@ -13,8 +13,8 @@ void Sound_UpdateStreams(void) {
     int changed;
     int value;
 
-    if (data_0219d068.unk0 != 0) {
-        data_0219d068.unk0 = 0;
+    if (gSoundStreamWork.unk0 != 0) {
+        gSoundStreamWork.unk0 = 0;
     }
     for (i = 0; i < SOUND_STREAM_PLAYER_COUNT; i++, player++) {
         if (!(player->flags & SOUND_STREAM_IN_USE) || (player->flags & SOUND_STREAM_STOPPED) ||

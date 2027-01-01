@@ -9,9 +9,9 @@ Addresses are EUR. **Certain** = the game's own scene name, or its code, agrees 
 
 Main holds a table of 44 scenes at `0x020c4204`, listed at the end: {function, slot, second slot, Japanese name}. USA and JPN have the same table at `0x020c4124`, so the overlay numbers mean the same there.
 
-- **Mode number.** The scene runner `func_02001540` keeps the current mode in `data_021040ac` + 0xb64. Code usually requests a scene by writing the odd number before it; `func_02000f84` adds 1 and looks up the scene for that number in `gSceneModeTargets`.
+- **Mode number.** The scene runner `Scene_Run` keeps the current mode in `gSharedState.mode`. Code usually requests a scene by writing the odd number before it; `Scene_StartNext` adds 1, and `Scene_RequestByMode` looks up the scene for that number in `gSceneModeTargets`.
 - **Slots are not overlay numbers.** The list at `0x020c3e84` turns them round: slot 0 is overlay 1 and slot 1 is overlay 0. All others are equal. So "Map" {11, 1} loads overlays 11 and 0.
-- **Loading.** `func_020071a4` requests one or two overlays; `func_02006a38` unloads the old ones and loads the new ones.
+- **Loading.** `Overlay_Request` requests one or two overlays; `Overlay_LoadRequested` unloads the old ones and loads the new ones.
 
 Overlays share memory, so only one per address can be loaded:
 
@@ -23,11 +23,13 @@ Overlays share memory, so only one per address can be loaded:
 
 ## Overlays
 
-| Ov | What it is | Entry (`func_ovNNN_…`) | Evidence | Sure |
+The entry is an address. `config/eur/arm9/overlays/ovNNN/symbols.txt` has the name of the function there: `0229ad88` in overlay 2 is `Ov002_RunDuelScene`.
+
+| Ov | What it is | Entry | Evidence | Sure |
 |---|---|---|---|---|
 | 0 | Story base: event scripts, portraits, backgrounds, menus | none; called by main and 1, 4, 11, 12, 13 | 53 script commands (`DrawText`, `PlayBGM`, `SaveGame`); `/BSC/U%02d_S%04d_%s.bysc`; `bustup/` | certain |
 | 1 | Logo screens at start-up | `021ca2f8` | Scene "Logo"; `/logo/nintendo`, `konamilogo256` | certain |
-| 2 | The duel | `0229ad88` | Requested by scene "Duel" (`func_0201261c`); over 100 `/duel2d/` paths | certain |
+| 2 | The duel | `0229ad88` | Requested by scene "Duel" (`Duel_RunScene`); over 100 paths under `/duel2d/` or `/Duel2D/` | certain |
 | 3 | Decides who goes first, before a duel | `021ca1fc` | The duel scene requests it while the turn order is open, and it sets it; `/Janken/Coin_Obj` (janken = rock-paper-scissors), `SenkouBar` (first turn) | certain |
 | 4 | Wireless play and trading, Wi-Fi connection, Nintendo's Wi-Fi settings | `021cb518`, `021d6ed0`, `021dba08` | Scenes "Wireless communication", "Wi-Fi connection", "Wi-Fi settings"; `/WiFi/`, `dwc:/` | certain |
 | 5 | Shared screen parts: name keyboard, scrolling list, dialogs | none; called by eight overlays | Texts "Enter your name.", "Enter Deck name."; `/Name/`, `/Bin/BW_Text` (banned words) | certain |
@@ -46,9 +48,9 @@ Overlays share memory, so only one per address can be loaded:
 | 18 | Title screen; also deletes save data | `021ace14` | Scene "Title"; `/Title/`; "Are you sure you want to delete all saved data" | certain |
 | 19 | Duelist list | `021b26d0` | Scene "Duelist list"; "Duelist Info"; `Senseki` (record) pictures | certain |
 | 20 | Quiz, the promotion exam | `021ada1c`; `021ada6c` only returns 1 | Scene "Promotion exam"; `/Quiz/QUIZ_Exam`, `QUIZ_True`, `QUIZ_False` | certain |
-| 21 | Credits | `021aa4a0` | Scene "Credits"; "Producer:", staff names | certain |
+| 21 | Credits, with a game of matching pairs of cards beside them | `021aa4a0` | Scene "Credits"; "Producer:", staff names; "SCORE" counts the pairs found | certain |
 | 22 | Game over | `021ab460` | Scene "Game over"; `/Gameover/` | certain |
-| 23 | Asks for the player's name, then returns to the Wi-Fi connection | `021b2314` | Its three functions clear the name, open overlay 5's keyboard and request overlay 4 | certain |
+| 23 | Asks the player for a new name when the Wi-Fi service refuses the old one, then returns to the Wi-Fi connection | `021b2314` | Overlay 4 requests it after such a refusal; its three functions clear the name, open overlay 5's keyboard and request overlay 4 | certain |
 
 Do not take names from the archived map (tag `archive/pre-redesign-2026-09-23`): it is wrong about most overlays.
 
@@ -61,22 +63,25 @@ A range runs from its first to its last function. The compiler helps to place bo
 | `02000086` to `0200078a` | BIOS calls | Named functions | certain |
 | `02000c34` to `02001540` | `main`, scene table and scene runner | Reads the scene table | certain |
 | `020018d4` to `02005554` | Text drawing | Loads `/font/`, `/LCFont/`; overlays draw through it | certain |
+| `020055b4` to `02005e20` | Typed text, keys, VBlank callbacks, sorted arrays, sprite lists | Function names in `symbols.txt` | likely |
 | `02005ee0` to `02006264` | Touch input | Reads the SDK's touch channel | likely |
 | `02006394` to `020071c4` | Start-up, main loop, memory, file and overlay loading | Calls `FS_Init`; swaps overlays | certain |
 | `02007230` to `0200962c` | Saving: game, recipes, friends | Used by scenes "Save" and "Load"; marks `YuGiOhSS`, `YGDT`, `YGRC`, `YGFR`, checksum | certain |
+| `0200974c` to `0200a9f4` | Whether the game was cleared, player titles, packs on sale, mail, tutorials, puzzles; start, stop and update of the sound | Function names in `symbols.txt` | likely |
 | `0200aa00` to `0200ac3c` | Small scenes without an overlay | Scene table | certain; that many are test tools, likely |
 | `0200ac44` to `020116ec` | 3D effect engine | 3D registers; used by effect loader `Script_LoadModel` (`ARC:/%s`) | likely |
 | `0201174c` to `020138b8` | Duel set-up: opponents, decks, puzzles, duel test menu | `deck/*.ydc`, `puzzle/*.ydq`; scene "Duel" | certain |
-| `0201397c` to `0201c6a0` | Story progress and choice of the next event | Script names `ACDM_…`, `SYSMSG_GOTO_SCHOOL`; called by 11, 12, 13 | certain; likely for `02018a2c` to `0201a5c0`, game state that other screens read too |
+| `0201397c` to `0201c6a0` | Story progress and choice of the next event | `Story_DispatchChapter` picks one of 45 handlers by the saved chapter, and picks again if the handler asks for it; script names `ACDM_…`, `SYSMSG_GOTO_SCHOOL`; called by 11, 12, 13 | certain; likely for `02018a2c` to `0201a5c0`, game state that other screens read too |
 | `0201c99c` to `0201d428` | Local wireless, the game's side | Runs the manager below; `WH_SYSSTATE_…` | certain |
 | `0201d47c` to `0201f090` | Loading pictures into video memory | Blocks `PALT`, `BGDT`, `OBJD`; used by 21 overlays | certain |
 | `0201f0f4` to `02020d00` | Local wireless manager | Messages `WH_StateInStartParent…` | certain |
 | `02021064` to `0202acec` | Display of cards, 3D monsters and effects | Loads `/card128/`, `/monmini/`; used by 2, 4, 6, 7, 8, 9, 21 | likely |
-| `0202adf8` to `0202c6ac` | Card data, game text, pack text | `CARD_Prop`, `GAME_Text`, `PACK_Name`; game text is `func_0202c0c0` | certain |
+| `0202adf8` to `0202c6ac` | Card data, game text, pack text | `CARD_Prop`, `GAME_Text`, `PACK_Name`; game text is `GameText_Get` | certain |
 | `0202c730` to `0202d9f8` | Card information panel | "ATK/%4d", `/Duel2D/attr16_%s` | certain |
+| `0202de9c` to `0202e340` | Frame, equal names and kind of a card | Function names in `symbols.txt` | likely |
 | `0202e358` to `02031838` | Tests by card number, nearly all for the duel | Lists of card numbers | certain |
 | `020318a4` to `02034754` | The game's side of Wi-Fi play | `yugiohgx2ds`; called by overlay 4 | certain |
-| `02034784` to `020349ec` | One layer over local and Wi-Fi play | `func_02034784` returns 1 or 2 for the kind, the others pass calls on; used by 2, 3, 4, 5, 6 | certain |
+| `02034784` to `020349ec` | One layer over local and Wi-Fi play | `Link_GetKind` returns 1 or 2 for the kind and 0 for anything else, the others pass calls on; used by 2, 3, 4, 5, 6 | certain |
 | `02034a84` to `0203c70c` | Sound | Opens the three `.sdat` files | certain; end likely |
 | `0203c730` to `0206ba4c` | Nintendo Wi-Fi (DWC) with GameSpy | `nas.nintendowifi.net`; `darray.c`, `gpi*.c`, `gt2*.c`, `sb_*.c` | certain; start likely |
 | `0206bab0` to `0207cfbc` | Network stack with encryption | `NintendoDS` host name, `CLNT`/`SRVR`, MD5 or SHA-1 constants | likely |
@@ -86,11 +91,9 @@ A range runs from its first to its last function. The compiler helps to place bo
 
 ## Not known
 
-- Whether players can reach overlay 7 (mode 40). No code found writes 39 or 40 as a constant, but the script command `SetNextMode` and computed values were not ruled out.
+- Whether players can reach overlay 7 (mode 40). No code found writes 39 or 40 as a constant. The script command `SetNextMode` stores a number. `Scene_FollowStoryFromMapOrRoom` and `Scene_FollowStoryFromAcademy` turn 1 to 10 into a scene, and neither names mode 40. Computed values, such as the return to an earlier scene, were not ruled out.
 - 15 scenes have no mode number, so the runner cannot start them by number. Whether they are all test tools is not proven.
-- 44 functions, `02013aa0` to `02018358`, are picked by a number and mostly build event numbers from it. Whether the number stands for a character is open.
-- When overlay 4 chooses overlay 23, and why the credits also have a text "SCORE".
-- Main between the ranges above, among them `020055b4` to `02005e20`, `0200974c` to `0200a994` (at least player titles) and `0202de9c` to `0202e340`.
+- Main in the short gaps between the ranges above.
 
 ## Scene table
 

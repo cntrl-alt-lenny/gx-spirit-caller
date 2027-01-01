@@ -3,7 +3,7 @@
 #include <nitro/os_sync.h>
 #include "game/card_service.h"
 
-extern void func_02000b60(void *unused); /* empty */
+extern void BuildInfo_IgnoreLibraryTag(void *unused); /* empty */
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
 
 /* Carries out the backup operation that CARDi_RequestStreamCommand set up, in pieces no larger
@@ -15,7 +15,7 @@ void CARDi_RequestStreamCommandCore(CardService *service) {
     unsigned int limit = sizeof(service->buffer);
     unsigned int size;
 
-    func_02000b60((void *)0x02000c1c);
+    BuildInfo_IgnoreLibraryTag((void *)0x02000c1c);
     if (request == 11) {
         limit = CARD_GetBackupSectorSize();
     }

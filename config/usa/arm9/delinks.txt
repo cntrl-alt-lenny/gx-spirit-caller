@@ -72,7 +72,7 @@ src/usa/main/AutoloadCallback.c:
 src/usa/main/func_02000a78.s:
     complete
     .text start:0x02000a78 end:0x02000b60
-libs/nitro/func_02000b60.legacy.c:
+libs/nitro/BuildInfo_IgnoreLibraryTag.legacy.c:
     complete
     .text start:0x02000b60 end:0x02000b64
 libs/nitro/Runtime_BeforeStaticInitStub.legacy.c:
@@ -447,7 +447,7 @@ src/usa/main/VBlank_HandleInterrupt.c:
 src/usa/main/Main_RunLoop.c:
     complete
     .text start:0x0200658c end:0x020067dc
-src/usa/main/func_020067dc.legacy.c:
+libs/nitro/Memory_DoNothing.legacy.c:
     complete
     .text start:0x020067dc end:0x020067e0
 src/usa/main/Memory_AllocForGroup.c:
@@ -12776,7 +12776,7 @@ src/usa/main/Runtime_ExitProcess.c:
     complete
     .text start:0x020b4220 end:0x020b422c
 
-src/usa/main/data/data_020b422c.c:
+src/usa/main/data/gFunctionInfo_Pformatter.c:
     complete
     .rodata start:0x020b422c end:0x020b425c
 
@@ -23604,7 +23604,7 @@ src/usa/main/data/gPopupSpriteResetOffsets.c:
     complete
     .data start:0x020fe368 end:0x020fe37c
 
-src/usa/main/data_020b45ac.c:
+src/usa/main/gNibbleBits.c:
     complete
     .rodata start:0x020b45ac end:0x020b45c4
 
@@ -23904,7 +23904,7 @@ src/usa/main/data/gSharedCardModels.c:
     complete
     .data start:0x020fa030 end:0x020fa370
 
-src/usa/main/data_020b45c4.c:
+src/usa/main/gNibbleBits_From6.c:
     complete
     .rodata start:0x020b45c4 end:0x020b45ec
 

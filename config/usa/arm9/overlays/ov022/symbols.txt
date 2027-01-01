@@ -38,5 +38,5 @@ gOv022_LowerColours kind:bss addr:0x021ac48c
 gOv022_ShownUpperColours kind:bss addr:0x021ac68c
 data_ov022_021ac7f4 kind:bss addr:0x021ac7f4 ambiguous
 gOv022_ShownLowerColours kind:bss addr:0x021ac88c
-data_ov022_021ac9c0 kind:bss addr:0x021ac9c0
+gOv022_GameOver_ColoursChangedBase kind:bss addr:0x021ac9c0
 gOv022_LetterColours kind:bss addr:0x021acb28

@@ -59,7 +59,7 @@ extern struct {
     char pad000[0x198];
     u32 coloursChanged : 1;
     u32 : 31;
-} data_ov022_021acaa0;
+} gOv022_GameOver_ColoursChangedBase;
 
 /* The files. */
 enum {

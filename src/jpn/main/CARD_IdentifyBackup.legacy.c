@@ -3,7 +3,7 @@
 #include <nitro/os_sync.h>
 #include "../game/card_service.h"
 
-extern void func_02000b60(void *unused); /* empty */
+extern void BuildInfo_IgnoreLibraryTag(void *unused); /* empty */
 extern void OS_HaltForever(void);
 extern void Cartridge_SetBackupParameters(int backupType);
 
@@ -16,7 +16,7 @@ int CARD_IdentifyBackup(int type) {
     void (*callback)(void *);
     void *argument;
 
-    func_02000b60((void *)0x02000c1c);
+    BuildInfo_IgnoreLibraryTag((void *)0x02000c1c);
     if (type == 0) {
         OS_HaltForever();
     }

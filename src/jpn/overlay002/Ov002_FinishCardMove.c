@@ -7,7 +7,7 @@
 void Ov002_FinishCardMove(Ov002BoardCard *card) {
     card->moveTicks = 0;
     gOv002_CardInfo.dirty = 1;
-    data_ov002_022d1830.relations[0][0] = 0xffff;
+    gOv002_BoardView_MarkersBase.relations[0][0] = 0xffff;
     gOv002_BoardView.unusable = -1;
     gOv002_BoardView.attackerMask = -1;
 }

@@ -6,7 +6,7 @@ struct Ov002Dialog;
 
 /* Declared const here only. A writable declaration changes which selection bits
  * are reloaded after the menu update. Ov002_StartScreenCommand writes this record. */
-extern const Ov002BoardSelection data_ov002_022d1830;
+extern const Ov002BoardSelection gOv002_BoardView_MarkersBase;
 extern void Touch_GetPoint(int *, int *);
 extern void Touch_GetStartPoint(int *, int *);
 extern unsigned int Touch_IsReleased(void);
@@ -21,14 +21,14 @@ static inline int busy(void) {
 
 void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
     if (menu->active != 0) {
-        Ov002Selection selection = data_ov002_022d1830.cursor;
-        if (menu->selection.raw != data_ov002_022d1830.cursor.raw) {
+        Ov002Selection selection = gOv002_BoardView_MarkersBase.cursor;
+        if (menu->selection.raw != gOv002_BoardView_MarkersBase.cursor.raw) {
             menu->selection = selection;
             menu->current = -1;
             Ov002_BuildActionMenu(menu,
-                    Ov002_GetSelectionActionMask(data_ov002_022d1830.cursor.location.player,
-                    data_ov002_022d1830.cursor.location.area,
-                    data_ov002_022d1830.cursor.location.index));
+                    Ov002_GetSelectionActionMask(gOv002_BoardView_MarkersBase.cursor.location.player,
+                    gOv002_BoardView_MarkersBase.cursor.location.area,
+                    gOv002_BoardView_MarkersBase.cursor.location.index));
             {
                 int delay = gOv002_DuelScene.inputDelay;
                 if (delay < 1) {

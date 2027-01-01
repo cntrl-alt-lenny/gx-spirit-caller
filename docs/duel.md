@@ -9,7 +9,7 @@ requests, summons, actions and chains before checking for a winner.
 **Where is the card?** [`Ov002_ResetDuelState`](../src/overlay002/Ov002_ResetDuelState.c) clears [`Ov002Duel`](../include/game/ov002_duel.h).
 Its two `Ov002Player` records hold life points, piles and twelve slots each.
 An `Ov002Slot` tracks the card, battle position, face-up state, counter, flags and list head.
-The [field constants](../include/game/ov002_field.h) distinguish monster slots
+The [field constants](../include/game/ov002_areas.h) distinguish monster slots
 0–4, back row 5–9, Field Spell 10 and player effects 11.
 For [`Ov002_GetCardWord`](../src/overlay002/Ov002_GetCardWord.c), **area** 11 means hand. Areas 12–15 are the Fusion Deck,
 Deck, Graveyard and removed cards.
@@ -83,7 +83,7 @@ and records the chosen location and copy.
 [`Ov002_RunChainsAndEvents`](../src/overlay002/Ov002_RunChainsAndEvents.c) checks the field and handles pending effects before event replies.
 
 [`Ov002_StartPendingChain`](../src/overlay002/Ov002_StartPendingChain.c) copies pending effects into the active chain (see [case 3](original-bugs.md) for the full-chain fault).
-[`Ov002Chain`](../include/game/ov002_chain.h) has room for 32 pending effects and
+[`Ov002Chain`](../include/game/ov002_chain_state.h) has room for 32 pending effects and
 16 links. Each `Ov002Effect` carries the source, event, copy, targets and a value.
 
 [`Ov002_BuildChain`](../src/overlay002/Ov002_BuildChain.c) runs Start and Choose, dropping failed links. Normally the other

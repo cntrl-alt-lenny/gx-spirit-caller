@@ -5,26 +5,17 @@ Read it in a minute. It holds **no live state**: what is in flight, merged or
 failing comes from `python3 tools/fw.py status` and git, every session. Its
 word budget is checked by `tools/fw.py check`.
 
-## Where we are going
+## Where we are
 
-The project is becoming a lean "matching factory": a script, not people,
-drives the matching of functions to C, and the byte-identical rebuild of all
-three ROMs (EUR, USA, JPN) is the reviewer. Rounds exist to improve the
-factory, run readability passes, and deal with the functions it gives up on.
-The redesign is five reviewed rounds, each guarded by the three-ROM check:
+The aim is a lean "matching factory": a script, not people, drives the
+matching of functions to C, and the byte-identical rebuild of all three ROMs
+(EUR, USA, JPN) is the reviewer. Work runs as batches, as
+[`AGENTS.md`](../AGENTS.md) describes.
 
-- **A** Framework 3.0.0 and retiring the old process.
-- **B** Housekeeping: research corpus and retired logs out of `main`, `tools/`
-  cut to what the build, gate, matching loop and CI use, comment-only CI jobs
-  dropped, and one short compiler-quirks reference distilled from the research.
-- **C** A trustworthy checker: the gate's exit status, a check that every call
-  and data reference points at the right symbol, a lint rule against fake
-  matches, and Claude Code and Codex settings that stop agents editing
-  checksums, the original ROMs or generated files.
-- **D** One source tree with per-region configuration, instead of `src/`,
-  `src/usa/` and `src/jpn/`.
-- **E** The factory: an unattended `cmatch_loop.py` runner and a one-week pilot,
-  measured against the baseline under Historical anchors.
+The redesign of September 2026 was planned as five rounds: framework,
+housekeeping, checker, one source tree for all regions, factory. That plan is
+history ([`docs/rounds/`](rounds/)). The single source tree was not built: EUR is
+the source, and `tools/region_sync.py` carries it to `src/usa/` and `src/jpn/`.
 
 ## Light-workflow trial (owner decision, 2026-10-06)
 
@@ -43,9 +34,8 @@ factory rounds wait meanwhile. Evaluated at the end on:
    review; no lost match, symbol or baseline entry.
 4. **Failures kept:** every attempted but unshipped function has a ledger row.
 
-## Scorecard
-
-2026-10-20: natural-C 17.4% to 36.8%, 2,120 functions; see `docs/batches/trial-2026-10-scorecard.md`.
+The trial is over and its workflow is now the framework's default. Measures and
+result: [the scorecard](batches/trial-2026-10-scorecard.md).
 
 ## Owner decisions (2026-09-23)
 
@@ -70,17 +60,8 @@ factory rounds wait meanwhile. Evaluated at the end on:
 
 ## Parked, and why
 
-- **Data-carve residue, deferred indefinitely** (none of it moves the headline
-  metric): the 14.8 KB `gCardModels`, `data_ov002_022ccc2e`, 34 odd-aligned
-  ov004 data symbols, USA and JPN cross-region apply of brief 182 (its +36 B
-  cascade exceeds `MAX_SHIFT_BYTES = 4`), cluster C/D cross-region apply at scale,
-  brief 190 saturation chains (waiting for a recipe) and brief 188 epilogue
-  orphans (2 picks).
-- **Frontier above 376 B:** 1/20 = 5.0% at 377-512 B and 0/15 above 512 B;
-  near-misses stop at compiler-internal register allocation. The 257-320 B band
-  (ov002 sub-pool 6/30 = 20% on 2026-09-04) is the only pocket above 10%.
-- **USA and JPN ports are finished** (15.85% each); only EUR movement changes
-  the picture now.
+- **Some USA and JPN data is not in C yet** although EUR's is, such as the table
+  `gOv000_BackButtonDraws`. The code percentage does not count data.
 - **Rewriting history to scrub `.wine-lane` blobs was declined:** it changes
   every commit hash for about 74 MB. Revive only between rounds, both machines
   synced, with citations remapped.
@@ -92,12 +73,8 @@ factory rounds wait meanwhile. Evaluated at the end on:
   `.githooks/pre-push` as a seed and `"hooks": true` (framework issue 25), but
   the 3.1.0 adopter reports the file `gone` and does not re-create it. The stale
   manifest entry is framework feedback, not ours to edit.
-- **Checker rounds 007 and 008 paused for the trial:** both stopped
-  without a production change; Brain's review and a draft round 009 are on the
-  round 008 branches, kept on GitHub. Resume after the trial if the owner
-  chooses.
-- **Tool defect reported 2026-09-08, not re-checked:** `m2ctx.py` needing a
-  `gcc` the Windows PC lacks. Re-verify in rounds C and E.
+- **Checker rounds 007 and 008** stopped without a production change. Brain's
+  review and a draft round 009 are on the round 008 branches, kept on GitHub.
 
 ## Pointers
 
@@ -113,12 +90,7 @@ factory rounds wait meanwhile. Evaluated at the end on:
 
 - 2026-09-23: the tag `archive/pre-redesign-2026-09-23` points at
   `5ad1a7a2a9733b191d5c838a36593d429bd7a841`, `main` before the redesign.
-- 2026-09-23, pilot baseline: EUR natural-C is 17.38% (414,738 B) by
-  `python3.13 tools/progress.py --version eur`. The one-week pilot is measured
-  against the EUR natural-C gain made between 19 August and 1 September:
-  16.79% (400,530 B) at `555c2aeac`, the last `main` commit of 19 August, to
-  17.38% (414,738 B) at `722d7b385`, the last of 1 September, which is 0.59
-  points (14,208 B) in 13 days.
-- 2026-10-06, trial start: EUR natural-C is 17.38% (414,738 B) at
-  `5a660035d` by `python tools/progress.py --version eur`, unchanged since
-  1 September.
+- 2026-09-23, pilot baseline: the one-week pilot is measured against the EUR
+  natural-C gain from 16.79% (400,530 B) at `555c2aeac`, the last `main` commit
+  of 19 August, to 17.38% (414,738 B) at `722d7b385`, the last of 1 September.
+- 2026-10-06, trial start: unchanged at `5a660035d`.

@@ -53,7 +53,7 @@ void Main_Init(void) {
     Sound_Start();
     Memory_Init();
     Wifi_InitSavedSettingsWithCallbacks();
-    data_02186afc = 0;
+    gObject3dState_Objects = 0;
     Task_InitQueues();
     Task_SetAllocator(Memory_AllocIrqOff);
     Task_SetRemovalCallback(Memory_FreeBlockIrqOff);

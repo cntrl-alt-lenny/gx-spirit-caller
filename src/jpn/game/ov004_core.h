@@ -419,8 +419,8 @@ extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);
 
 typedef struct DwcUserData WifiUserRecord;
 /* Where scenes leave results for others, at the end of gSharedState. */
-extern struct { char pad00[0x60]; u16 newCard; } data_02104ccc;
-#include "duel_rewards.h"
+extern struct { char pad00[0x60]; u16 newCard; } gSharedState_NewCardBase;
+#include "duel_deposit.h"
 
 /* Save_Write  saves the game */
 extern int Save_HasError(void);                 /* not 0: that did not work */
